@@ -1,13 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>MBOSHubAttendScanWeb</title>
+  <title>AttendScan</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- viewport-fit=cover: en iPhone instalado usa toda la pantalla (incluida la zona del notch). -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Registro de asistencia por código QR — M-BOS">
+  <meta name="theme-color" content="#1d3456" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1522" media="(prefers-color-scheme: dark)">
+  <!-- iOS no lee todo del manifest: estas etiquetas hacen que se instale como app a pantalla completa. -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AttendScan">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+  <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
   <app-root></app-root>
+  <noscript>Activa JavaScript para usar AttendScan.</noscript>
 </body>
 </html>

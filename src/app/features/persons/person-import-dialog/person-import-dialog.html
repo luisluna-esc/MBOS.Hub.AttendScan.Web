@@ -1,0 +1,78 @@
+<app-dialog
+  [title]="'personImport.title' | translate"
+  size="large"
+  [saveDisabled]="!canCommit()"
+  [saveLabel]="(preview()?.committed ? 'dialog.close' : 'personImport.commit') | translate"
+  (save)="preview()?.committed ? close() : onCommit()"
+  (cancel)="close()"
+>
+  <div class="flex flex-col gap-4">
+    <p class="text-sm text-muted-foreground">{{ 'personImport.hint' | translate }}</p>
+
+    <label
+      class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border bg-surface px-4 py-6 text-sm font-medium text-foreground transition-colors hover:bg-background"
+      [class.opacity-50]="busy()"
+    >
+      <input type="file" class="sr-only" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" [disabled]="busy()" (change)="onFileSelected($event)" />
+      @if (busy()) {
+        {{ 'personImport.reading' | translate }}
+      } @else if (file(); as f) {
+        {{ f.name }} · {{ 'personImport.change' | translate }}
+      } @else {
+        {{ 'personImport.choose' | translate }}
+      }
+    </label>
+
+    @if (preview(); as p) {
+      @if (p.committed) {
+        <div class="rounded-xl border-2 border-success bg-success/10 p-4 text-sm font-medium text-foreground">
+          {{ 'personImport.done' | translate: { count: p.newCount } }}
+        </div>
+      } @else if (p.errorCount > 0) {
+        <div class="rounded-xl border-2 border-danger bg-danger/10 p-4 text-sm font-medium text-foreground">
+          {{ 'personImport.hasErrors' | translate: { count: p.errorCount } }}
+        </div>
+      } @else if (p.newCount === 0) {
+        <div class="rounded-xl border border-border bg-surface p-4 text-sm text-foreground">
+          {{ 'personImport.nothingNew' | translate }}
+        </div>
+      } @else {
+        <div class="rounded-xl border-2 border-warning bg-warning/10 p-4 text-sm font-medium text-foreground">
+          {{ 'personImport.ready' | translate: { count: p.newCount } }}
+        </div>
+      }
+
+      <!-- Resumen: también sirve de filtro. -->
+      <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        @for (item of [
+          { status: null, label: 'personImport.total', count: p.totalRows },
+          { status: 'New', label: 'personImport.status.New', count: p.newCount },
+          { status: 'Existing', label: 'personImport.status.Existing', count: p.existingCount },
+          { status: 'Error', label: 'personImport.status.Error', count: p.errorCount }
+        ]; track item.label) {
+          <button
+            type="button"
+            class="rounded-xl border bg-surface px-3 py-2 text-left transition-colors hover:bg-background"
+            [class.border-primary]="showOnly() === item.status"
+            [class.border-border]="showOnly() !== item.status"
+            (click)="filter($any(item.status))"
+          >
+            <span class="block text-xs font-semibold uppercase tracking-widest text-muted-foreground">{{ item.label | translate }}</span>
+            <span class="text-2xl font-bold text-foreground">{{ item.count }}</span>
+          </button>
+        }
+      </div>
+
+      <app-table
+        [columns]="columns()"
+        [rows]="pagedRows()"
+        [totalRecords]="visibleRows().length"
+        [pageNumber]="pageNumber()"
+        [pageSize]="pageSize()"
+        [emptyMessage]="'table.empty' | translate"
+        (pageChange)="pageNumber.set($event)"
+        (pageSizeChange)="onPageSizeChange($event)"
+      />
+    }
+  </div>
+</app-dialog>

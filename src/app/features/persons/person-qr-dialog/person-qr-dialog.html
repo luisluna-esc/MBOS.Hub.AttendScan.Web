@@ -1,0 +1,28 @@
+<app-dialog
+  [title]="'personQr.title' | translate"
+  [saveDisabled]="!imageUrl()"
+  [saveLabel]="'personQr.download' | translate"
+  [cancelLabel]="'dialog.close' | translate"
+  (save)="download()"
+  (cancel)="close()"
+>
+  <div class="flex flex-col items-center gap-3 text-center">
+    <div class="flex size-64 items-center justify-center rounded-xl bg-white p-2 shadow-inner sm:size-72">
+      @if (imageUrl(); as url) {
+        <img [src]="url" [alt]="data.person.cardCode" class="size-full [image-rendering:pixelated]" />
+      } @else if (failed()) {
+        <span class="text-sm text-danger">{{ 'personQr.error' | translate }}</span>
+      } @else {
+        <span class="text-sm text-muted-foreground">{{ 'common.loading' | translate }}</span>
+      }
+    </div>
+    <p class="text-lg font-bold leading-tight text-foreground">{{ data.person.fullName }}</p>
+    <p class="font-mono text-base tracking-wider text-foreground">{{ data.person.cardCode }}</p>
+    @if (data.person.district || data.person.delegateType) {
+      <p class="text-sm text-muted-foreground">
+        {{ data.person.district }}{{ data.person.district && data.person.delegateType ? ' · ' : '' }}{{ data.person.delegateType }}
+      </p>
+    }
+    <p class="max-w-xs text-xs text-muted-foreground">{{ 'personQr.hint' | translate }}</p>
+  </div>
+</app-dialog>

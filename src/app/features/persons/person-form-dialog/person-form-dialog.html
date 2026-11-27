@@ -1,0 +1,42 @@
+<app-dialog
+  [title]="(isEdit ? 'persons.form.editTitle' : 'persons.form.newTitle') | translate"
+  size="large"
+  [saveDisabled]="saveDisabled()"
+  (save)="onSave()"
+  (cancel)="onCancel()"
+>
+  <form [formGroup]="form" class="flex flex-col gap-4">
+    @if (cardCode) {
+      <div class="flex flex-col gap-1">
+        <span class="text-sm font-medium text-foreground">{{ 'persons.form.cardCode' | translate }}</span>
+        <span class="font-mono text-sm text-foreground">{{ cardCode }}</span>
+        <span class="text-xs text-muted-foreground">{{ 'persons.form.cardCodeHint' | translate }}</span>
+      </div>
+    } @else {
+      <p class="text-xs text-muted-foreground">{{ 'persons.form.newCardHint' | translate }}</p>
+    }
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <app-input formControlName="paternalSurname" [label]="'persons.form.paternal' | translate" [required]="true" [maxLength]="80" />
+      <app-input formControlName="maternalSurname" [label]="'persons.form.maternal' | translate" [maxLength]="80" />
+      <app-input formControlName="givenNames" [label]="'persons.form.givenNames' | translate" [required]="true" [maxLength]="120" />
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <app-input formControlName="region" [label]="'persons.form.region' | translate" [maxLength]="50" />
+      <app-input formControlName="district" [label]="'persons.form.district' | translate" [maxLength]="100" />
+      <app-input formControlName="church" [label]="'persons.form.church' | translate" [maxLength]="150" />
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <app-input formControlName="position" [label]="'persons.form.position' | translate" [maxLength]="200" />
+      <app-input formControlName="delegateType" [label]="'persons.form.delegateType' | translate" [maxLength]="50" />
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <app-input formControlName="listNumber" type="number" [label]="'persons.form.listNumber' | translate" [decimals]="0" />
+      <app-input formControlName="age" type="number" [label]="'persons.form.age' | translate" [decimals]="0" />
+      <app-select formControlName="gender" [label]="'persons.form.gender' | translate" [options]="genderOptions()" />
+    </div>
+  </form>
+</app-dialog>

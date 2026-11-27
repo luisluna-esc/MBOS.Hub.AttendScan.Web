@@ -1,0 +1,53 @@
+<div class="flex flex-col gap-4">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-baseline gap-3">
+      <h1 class="text-xl font-semibold text-foreground">{{ 'persons.title' | translate }}</h1>
+      <span class="text-sm text-muted-foreground">{{ 'persons.count' | translate: { count: totalRecords() } }}</span>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <button
+        type="button"
+        class="rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-background disabled:opacity-50"
+        [disabled]="downloadingZip() || totalRecords() === 0"
+        (click)="downloadAllQr()"
+      >
+        {{ (downloadingZip() ? 'persons.qrZipDownloading' : 'persons.qrZip') | translate }}
+      </button>
+      <button
+        type="button"
+        class="rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-background"
+        (click)="openImport()"
+      >
+        {{ 'persons.import' | translate }}
+      </button>
+      <button
+        type="button"
+        class="rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90"
+        (click)="openForm(null)"
+      >
+        {{ 'persons.new' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <app-filters [fields]="filterFields()" (search)="onSearch($event)" (clear)="onClear()" />
+
+  @if (errorCode()) {
+    <div class="rounded-lg border border-border">
+      <app-error-state [code]="errorCode()!" />
+    </div>
+  } @else {
+    <app-table
+      [columns]="columns()"
+      [rows]="rows()"
+      [actions]="actions()"
+      [totalRecords]="totalRecords()"
+      [pageNumber]="pageNumber()"
+      [pageSize]="pageSize()"
+      [emptyMessage]="'table.empty' | translate"
+      [loading]="loading()"
+      (pageChange)="onPageChange($event)"
+      (pageSizeChange)="onPageSizeChange($event)"
+    />
+  }
+</div>

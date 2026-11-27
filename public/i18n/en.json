@@ -1,0 +1,2458 @@
+{
+  "issueEdits": {
+    "back": "Back",
+    "title": "Issue Corrections",
+    "description": "Correcting a recorded issue goes through here: the requester explains the reason and the Accountant approves or rejects it.",
+    "statusFilter": "Status",
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "loading": "Loading...",
+    "empty": "There are no corrections with this status.",
+    "note": "No. {{note}}",
+    "requestedBy": "Requested by {{name}} on {{date}}",
+    "reviewedBy": "Reviewed by {{name}} on {{date}}",
+    "reason": "Reason",
+    "product": "Product",
+    "quantity": "Quantity",
+    "price": "Unit cost (Bs.)",
+    "added": "new",
+    "removed": "removed",
+    "notes": "Note (required to reject)",
+    "approve": "Approve correction",
+    "reject": "Reject",
+    "waiting": "Waiting for review by the Accountant, the Treasurer or M-BOS.",
+    "ownRequest": "You requested it: another user reviews it (Accountant, Treasurer or M-BOS), never the requester.",
+    "notesRequired": "Write why you reject it.",
+    "approved": "Correction approved. The issue becomes a new version and must be signed again.",
+    "rejected": "Correction rejected.",
+    "error": "The correction could not be reviewed.",
+    "fields": {
+      "issueDate": "Issue date",
+      "issueType": "Issue type",
+      "client": "Client",
+      "description": "Note"
+    }
+  },
+  "shortcuts": {
+    "keySpace": "Space",
+    "filterEnter": "In filters: search right away",
+    "switchToggle": "Switch (Yes / No): toggle it",
+    "dateOpen": "Date: open the calendar (move with arrows)",
+    "dateMonth": "Open calendar: previous or next month",
+    "dateDay": "Date: one day more or less",
+    "dateToday": "Date: today",
+    "dateType": "Date: type it (13102026, 13/10/26 or 13/10)",
+    "selectPick": "Open list: choose (Tab also moves to the next field)",
+    "selectMove": "Open list: move between options",
+    "selectType": "Option list: type the first letters to choose",
+    "selectOpen": "Option list: open it",
+    "prevField": "Go back to the previous field",
+    "nextField": "Go to the next field",
+    "groupFields": "Fields and filters",
+    "or": "or",
+    "title": "Keyboard shortcuts",
+    "onMac": "Mac keys",
+    "onWindows": "Windows keys",
+    "then": "then",
+    "footer": "Letter shortcuts do not work while typing in a field; Save, Esc and Ctrl/⌘ shortcuts do.",
+    "groupGeneral": "General",
+    "groupForms": "Forms",
+    "groupLists": "Lists",
+    "groupGoTo": "Go to",
+    "palette": "Search a screen and go to it",
+    "help": "Show this shortcut list",
+    "sidebar": "Show or hide the side menu",
+    "cancel": "Close the open window",
+    "save": "Save (or Continue, in the header)",
+    "new": "New record (product, issue, transfer...)",
+    "addLine": "Add a product",
+    "enterPrice": "In the price: add another line",
+    "productArrows": "In the product: choose from the list",
+    "productTab": "In the product: confirm and move to the next field",
+    "search": "Go to the list search box",
+    "nextPage": "Next page",
+    "prevPage": "Previous page",
+    "goHome": "Home",
+    "goInbox": "Inbox",
+    "goReceipts": "Receipts",
+    "goIssues": "Issues",
+    "goTransfers": "Transfers",
+    "goProducts": "Products",
+    "paletteSearch": "Type the name of a screen...",
+    "paletteEmpty": "No screens with that name.",
+    "paletteHint": "↑ ↓ to choose, Enter to open, Esc to close",
+    "goScan": "Go to Scan"
+  },
+  "transferVoids": {
+    "title": "Transfer Voids",
+    "description": "Voiding a transfer returns its products from the destination warehouse to the source, at the same cost. If they were already used at the destination, it cannot be voided.",
+    "empty": "No requests with this status.",
+    "approve": "Approve void",
+    "approved": "Transfer voided. The products went back to the source warehouse.",
+    "rejected": "Request rejected.",
+    "error": "The void could not be completed.",
+    "dialog": {
+      "title": "Request transfer void",
+      "hint": "The Accountant must approve it. Once approved, the products go back to the source warehouse.",
+      "success": "Request sent. The Accountant must approve it."
+    }
+  },
+  "receiptEdits": {
+    "back": "Back",
+    "title": "Receipt Corrections",
+    "description": "Correcting a recorded receipt goes through here: the requester explains why and the Accountant approves or rejects it. If products from the receipt were already issued, the quantity cannot go below what was issued.",
+    "statusFilter": "Status",
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "loading": "Loading...",
+    "empty": "No corrections with this status.",
+    "note": "Note {{note}}",
+    "requestedBy": "Requested by {{name}} on {{date}}",
+    "reviewedBy": "Reviewed by {{name}} on {{date}}",
+    "reason": "Reason",
+    "product": "Product",
+    "quantity": "Quantity",
+    "price": "Unit price (Bs.)",
+    "added": "new",
+    "removed": "removed",
+    "notes": "Note (required to reject)",
+    "approve": "Approve correction",
+    "reject": "Reject",
+    "waiting": "Waiting for review by the Accountant, the Treasurer or M-BOS.",
+    "ownRequest": "You requested it: another user reviews it (Accountant, Treasurer or M-BOS), never the requester.",
+    "notesRequired": "Write why you reject it.",
+    "approved": "Correction approved. The note becomes a new version and must be signed again.",
+    "rejected": "Correction rejected.",
+    "error": "The correction could not be reviewed.",
+    "fields": {
+      "issueDate": "Entry date",
+      "purchaseDate": "Purchase date",
+      "invoiceNumber": "Invoice or document No.",
+      "taxId": "Tax ID / ID card",
+      "invoiceTotal": "Purchase total",
+      "description": "Note"
+    }
+  },
+  "inbox": {
+    "toast": {
+      "unread": "You have {{count}} unread answer(s) in your Inbox",
+      "new": "{{count}} new answer(s) arrived in your Inbox",
+      "hint": "Check them in Inbox, Answers tab.",
+      "copy": "Copy No.",
+      "copied": "Copied",
+      "copyHint": "Copy the number and search it in History or the Inbox."
+    },
+    "alreadySeen": "Already seen",
+    "newMark": "New",
+    "emptyTabs": {
+      "signed": "You have not signed or authorized anything yet.",
+      "answers": "No answers to your requests yet.",
+      "pending": "Nothing pending.",
+      "unread": "You have no new answers.",
+      "seen": "No seen answers yet."
+    },
+    "actions": {
+      "open": "Open",
+      "markSeen": "Mark as seen",
+      "markAllSeen": "Mark all as seen",
+      "reviewQueue": "Review one by one"
+    },
+    "columns": {
+      "kind": "Type",
+      "document": "Document",
+      "detail": "Detail",
+      "date": "Date",
+      "result": "Result"
+    },
+    "documentTypes": {
+      "receipt": "Receipt",
+      "issue": "Issue",
+      "transfer": "Transfer"
+    },
+    "filters": {
+      "search": "No. or detail",
+      "kind": "Type",
+      "document": "Document",
+      "dateFrom": "From",
+      "dateTo": "To"
+    },
+    "tabHints": {
+      "signed": "What you verified, approved or rejected",
+      "answers": "How your requests and documents ended",
+      "pending": "To sign or authorize",
+      "unread": "New answers to your requests",
+      "seen": "Answers you already checked"
+    },
+    "tabs": {
+      "signed": "What I signed",
+      "answers": "Answers",
+      "pending": "Pending",
+      "unread": "Unread",
+      "seen": "Seen"
+    },
+    "title": "Inbox",
+    "description": "What you have to sign or authorize, and the answers to your requests.",
+    "loading": "Loading...",
+    "allDone": "You have nothing pending.",
+    "empty": "Nothing here.",
+    "more": "And {{count}} more.",
+    "sections": {
+      "toVerify": "To verify and sign",
+      "toApprove": "To approve and sign",
+      "voidRequests": "Voids to authorize",
+      "receiptEdits": "Corrections to authorize",
+      "myResults": "My requests (last 15 days)"
+    },
+    "kinds": {
+      "issueEdit": "Issue correction",
+      "reviewSigned": "Signature",
+      "reviewApproved": "Document approved",
+      "toVerify": "Entered, needs verification",
+      "toApprove": "Verified, needs approval",
+      "voidRequest": "Void",
+      "receiptEdit": "Receipt correction",
+      "reviewRejected": "Document rejected"
+    },
+    "results": {
+      "reabierto": "You reopened",
+      "rechazado": "You rejected",
+      "aprobado": "You approved",
+      "verificado": "You verified",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "documents": {
+      "receipt": "Note {{number}}",
+      "issue": "No. {{number}}",
+      "transfer": "Transfer {{number}}"
+    }
+  },
+  "initialInventory": {
+    "title": "Initial Inventory",
+    "description": "Loaded once per warehouse from an Excel file. It is recorded as a receipt note of type \"Initial Inventory\".",
+    "step1": "Download the template: it lists every active product. Fill in QUANTITY and UNIT_COST for what is in the warehouse.",
+    "step2": "Pick the warehouse, upload the Excel file and review it before loading.",
+    "downloadTemplate": "Download template",
+    "warehouse": "Warehouse",
+    "file": "Excel file",
+    "chooseFile": "Choose file (.xlsx)",
+    "review": "Review file",
+    "confirm": "Load initial inventory",
+    "errorsTitle": "There are {{count}} problem(s) in the file. Fix them and review again:",
+    "summary": "{{count}} products",
+    "done": "Initial inventory loaded. Receipt note {{note}}.",
+    "missing": "Pick the warehouse and the file.",
+    "templateError": "The template could not be downloaded.",
+    "error": "The file could not be reviewed.",
+    "code": "Code",
+    "product": "Product",
+    "quantity": "Quantity",
+    "unitCost": "Unit cost (Bs.)",
+    "total": "Total (Bs.)"
+  },
+  "review": {
+    "state": {
+      "label": "Status",
+      "all": "All",
+      "updated": "Up to date",
+      "outdated": "Outdated"
+    },
+    "signatureInvalid": "Invalid signature: the document changed after it was signed",
+    "signatureValid": "Valid signature",
+    "signConfirm": "Sign",
+    "batchNote": "Batch issue: this signature applies to all {{count}} issues in the batch, one per pastor.",
+    "notesOptional": "Note (optional)",
+    "passwordRequired": "Type your password to sign.",
+    "password": "Your password (digital signature)",
+    "done": {
+      "verify": "Document verified and signed.",
+      "approve": "Document approved and signed.",
+      "reject": "Document rejected.",
+      "reopen": "Document reopened."
+    },
+    "signHint": {
+      "verify": "You sign as the one who checked the document was entered correctly. The Accountant approves it next.",
+      "approve": "Your digital signature approves the document and replaces the paper signature.",
+      "reject": "The document goes back to whoever entered it to be corrected, as a new version. The reason stays in the history.",
+      "reopen": "The approved document goes back to entered as a new version. Earlier signatures stay in the history."
+    },
+    "sign": {
+      "verify": "Verify and sign",
+      "approve": "Approve and sign",
+      "reject": "Reject",
+      "reopen": "Reopen"
+    },
+    "title": "Review",
+    "column": "Review",
+    "open": "Review",
+    "actions": {
+      "corregido": "Corrected",
+      "rechazado": "Rejected",
+      "digitado": "Entered",
+      "verificado": "Verified",
+      "aprobado": "Approved",
+      "reabierto": "Reopened"
+    },
+    "loading": "Loading...",
+    "currentStatus": "Current status",
+    "voided": "Voided",
+    "status": {
+      "anterior": "Before digital signature",
+      "digitado": "Entered",
+      "verificado": "Verified",
+      "aprobado": "Approved"
+    },
+    "verify": "Verify",
+    "approve": "Approve",
+    "reopen": "Reopen",
+    "reopenHint": "Reopening sets the document back to entered and starts a new version. The reason stays in the history.",
+    "reason": "Reason",
+    "confirmReopen": "Reopen with this reason",
+    "reasonRequired": "Write the reason to reopen.",
+    "history": "Review history",
+    "empty": "No records.",
+    "verified": "Document verified.",
+    "approved": "Document approved.",
+    "reopened": "Document reopened.",
+    "error": "The review could not be completed.",
+    "lines": {
+      "title": "Document products",
+      "viewPdf": "View PDF",
+      "empty": "This document has no products.",
+      "product": "Product",
+      "quantity": "Quantity",
+      "unitCost": "Unit cost",
+      "total": "Total",
+      "sum": "Total",
+      "pdfError": "Could not open the PDF."
+    },
+    "queue": {
+      "title": "Review one by one",
+      "accepted": "Accepted: {{count}} of {{total}}",
+      "clear": "Clear selection",
+      "position": "Document {{current}} of {{total}}",
+      "previous": "Previous",
+      "skip": "Next without accepting",
+      "accept": "Accept",
+      "acceptNext": "Accept and next",
+      "unaccept": "Remove acceptance",
+      "signed": "Signed",
+      "signAll": "Sign the {{count}} accepted",
+      "signedCount": "{{count}} documents were signed."
+    }
+  },
+  "productPhoto": {
+    "enlarge": "View photo",
+    "none": "No photo"
+  },
+  "productSearch": {
+    "placeholder": "Name or code",
+    "loading": "Searching...",
+    "noResults": "No products with that name or code."
+  },
+  "language": {
+    "select": "Language",
+    "es": "Spanish",
+    "en": "English",
+    "pt": "Portuguese"
+  },
+  "shell": {
+    "collapseMenu": "Collapse menu",
+    "expandMenu": "Expand menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "nav": {
+    "reportsIssueHistory": "Issue History",
+    "issueEditRequests": "Issue Corrections",
+    "reportsAccounting": "Accounting",
+    "reportsReceiptsAccounting": "Receipts for Accounting",
+    "reportsIssuesAccounting": "Issues for Accounting",
+    "transferVoidRequests": "Transfer Voids",
+    "receiptEditRequests": "Receipt Corrections",
+    "settingsInitialInventory": "Initial Inventory",
+    "reportsTransfers": "Warehouse Transfers",
+    "authorizations": "Authorizations",
+    "reportsReceiptHistory": "Receipt History",
+    "home": "Home",
+    "receipts": "Receipts",
+    "pendingReceipts": "Pending Invoice",
+    "issues": "Issues",
+    "issueVoidRequests": "Issue Voids",
+    "receiptVoidRequests": "Receipt Voids",
+    "stockAdjustment": "Stock Adjustment",
+    "issueReturns": "Returns",
+    "accountReceivables": "Accounts Receivable",
+    "reports": "Reports",
+    "reportsStock": "Stock - Warehouse",
+    "reportsStockByDepartment": "Stock - Department",
+    "reportsKardex": "Valued Physical Kardex",
+    "reportsInventoryCount": "Inventory Count",
+    "reportsIssues": "Warehouse Issues",
+    "reportsReceipts": "Warehouse Receipts",
+    "reportsKardexByProduct": "Kardex by Item",
+    "reportsPastorField": "Pastor Field",
+    "reportsAccountReceivables": "Accounts Receivable Portfolio",
+    "myAccount": "My Account",
+    "transfers": "Transfers",
+    "transfersNew": "New Transfer",
+    "transfersSent": "Sent",
+    "transfersReceived": "Received",
+    "geography": "Geography",
+    "districts": "Districts",
+    "churches": "Churches",
+    "admin": "Administration",
+    "roles": "Roles",
+    "permissions": "Permissions",
+    "users": "Users",
+    "catalogs": "Third Parties and Products",
+    "suppliers": "Suppliers",
+    "products": "Products",
+    "clients": "Clients",
+    "pastors": "Pastors",
+    "settings": "System Settings",
+    "settingsCountries": "Countries",
+    "settingsDocumentTypes": "Document Types",
+    "settingsChurchTypes": "Church Types",
+    "settingsPrintTypes": "Print Types",
+    "settingsIssueTypes": "Issue Types",
+    "settingsReceiptTypes": "Receipt Types",
+    "settingsMediaTypes": "Media Types",
+    "settingsDepartments": "Departments",
+    "settingsSubDepartments": "Sub-departments",
+    "settingsMissions": "Missions",
+    "settingsProvinces": "Provinces",
+    "settingsSpecialCases": "Special Cases",
+    "settingsVoidReasons": "Void Reasons",
+    "settingsWarehouses": "Warehouses",
+    "settingsWarehousePeriods": "Warehouse Periods",
+    "scan": "Scan",
+    "attendance": "Attendance",
+    "persons": "People",
+    "events": "Events"
+  },
+  "partySearch": {
+    "loading": "Searching...",
+    "taxId": "Tax ID",
+    "noResults": "No results.",
+    "minChars": "Type at least {{count}} characters to search.",
+    "mostUsed": "Most used",
+    "purchases": "{{count}} purchases",
+    "purchaseOne": "1 purchase",
+    "issues": "{{count}} issues",
+    "issueOne": "1 issue"
+  },
+  "productPicker": {
+    "keyboardHint": "Type the name or code, move with ↑ ↓ and choose with Enter. Products already on another line are marked.",
+    "title": "Select product",
+    "alreadyAdded": "already added",
+    "filters": {
+      "name": "Product name or code",
+      "code": "Code"
+    },
+    "columns": {
+      "code": "Code",
+      "name": "Product name"
+    },
+    "create": "Create product"
+  },
+  "products": {
+    "photoUploadError": "The photo could not be uploaded.",
+    "photoUploaded": "Photo of {{name}} saved.",
+    "photoUpload": "Upload or change the photo (max. 5 MB)",
+    "title": "Products",
+    "new": "New product",
+    "filters": {
+      "search": "Search by product name or code",
+      "department": "Department",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "columns": {
+      "photo": "Photo",
+      "code": "Code",
+      "name": "Product name",
+      "department": "Department",
+      "status": "Status"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "form": {
+      "photoError": "The product was saved, but the photo was not.",
+      "photoTooLarge": "The photo is larger than 5 MB.",
+      "photoInvalid": "The file is not an image.",
+      "photoHint": "JPG, PNG or WEBP up to 5 MB.",
+      "removePhoto": "Remove photo",
+      "changePhoto": "Change photo",
+      "choosePhoto": "Choose photo",
+      "noPhoto": "No photo",
+      "photo": "Product photo",
+      "newTitle": "New product",
+      "editTitle": "Edit product",
+      "code": "Code",
+      "name": "Product name",
+      "department": "Department",
+      "subDepartment": "Sub-department",
+      "mediaType": "Product type",
+      "isActive": "Active",
+      "success": "Product saved successfully.",
+      "error": "The product could not be saved.",
+      "similarTitle": "Products with a similar name already exist:",
+      "similarHint": "Check it is not one of these. The same name cannot be repeated in the same department and sub-department.",
+      "useExisting": "Use this one"
+    },
+    "delete": {
+      "title": "Delete product",
+      "message": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+      "success": "Product deleted successfully.",
+      "error": "The product could not be deleted."
+    }
+  },
+  "districts": {
+    "title": "Districts",
+    "new": "New district",
+    "filters": {
+      "search": "Search by name",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "columns": {
+      "code": "Code",
+      "name": "Name",
+      "status": "Status"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "form": {
+      "newTitle": "New district",
+      "editTitle": "Edit district",
+      "code": "Code",
+      "name": "Name",
+      "mission": "Branch",
+      "province": "Province",
+      "isActive": "Active",
+      "success": "District saved successfully.",
+      "error": "The district could not be saved."
+    },
+    "delete": {
+      "title": "Delete district",
+      "message": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+      "success": "District deleted successfully.",
+      "error": "The district could not be deleted."
+    }
+  },
+  "churches": {
+    "title": "Churches",
+    "new": "New church",
+    "filters": {
+      "search": "Search by name",
+      "district": "District",
+      "type": "Type",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "columns": {
+      "code": "Code",
+      "name": "Name",
+      "district": "District",
+      "type": "Type",
+      "status": "Status"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "form": {
+      "newTitle": "New church",
+      "editTitle": "Edit church",
+      "code": "Code",
+      "name": "Name",
+      "district": "District",
+      "type": "Type",
+      "isActive": "Active",
+      "success": "Church saved successfully.",
+      "error": "The church could not be saved."
+    },
+    "delete": {
+      "title": "Delete church",
+      "message": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+      "success": "Church deleted successfully.",
+      "error": "The church could not be deleted."
+    }
+  },
+  "lookupCatalogs": {
+    "new": "New",
+    "active": "Active",
+    "inactive": "Inactive",
+    "closed": "Closed",
+    "open": "Open",
+    "closedReason": "This period is already closed.",
+    "columns": {
+      "code": "Code",
+      "name": "Name",
+      "address": "Address",
+      "status": "Status"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "close": "Close"
+    },
+    "close": {
+      "title": "Close period",
+      "message": "Are you sure you want to close period \"{{name}}\"? Once closed it can no longer be edited, deleted, or reopened, and no more Receipts or Issues can be recorded in it.",
+      "success": "Period closed successfully.",
+      "error": "Could not close the period."
+    },
+    "form": {
+      "code": "Code",
+      "name": "Name",
+      "nameInvalid": "Invalid format.",
+      "address": "Address",
+      "isActive": "Active",
+      "newTitle": "New: {{title}}",
+      "editTitle": "Edit: {{title}}",
+      "success": "Saved successfully.",
+      "error": "Could not save."
+    },
+    "delete": {
+      "title": "Delete record",
+      "message": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+      "success": "Deleted successfully.",
+      "error": "Could not delete. It may be in use elsewhere."
+    },
+    "countries": {
+      "title": "Countries"
+    },
+    "documentTypes": {
+      "title": "Document Types"
+    },
+    "churchTypes": {
+      "title": "Church Types"
+    },
+    "printTypes": {
+      "title": "Print Types"
+    },
+    "issueTypes": {
+      "title": "Issue Types"
+    },
+    "receiptTypes": {
+      "title": "Receipt Types"
+    },
+    "mediaTypes": {
+      "title": "Media Types"
+    },
+    "departments": {
+      "title": "Departments",
+      "code": "Accounting code",
+      "codeHint": "SubAccountCode of the accounting file (e.g. 106)."
+    },
+    "subDepartments": {
+      "title": "Sub-departments"
+    },
+    "missions": {
+      "title": "Missions"
+    },
+    "provinces": {
+      "title": "Provinces"
+    },
+    "specialCases": {
+      "title": "Special Cases"
+    },
+    "voidReasons": {
+      "title": "Void Reasons"
+    },
+    "warehouses": {
+      "title": "Warehouses"
+    },
+    "warehousePeriods": {
+      "title": "Warehouse Periods",
+      "nameHint": "Format \"YYYY-MM\" (e.g. 2026-10). The system uses this value as a date to know which periods are currently active."
+    }
+  },
+  "roles": {
+    "title": "Roles",
+    "new": "New role",
+    "filters": {
+      "search": "Search by name",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "columns": {
+      "name": "Name",
+      "description": "Description",
+      "status": "Status"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "permissions": "Permissions",
+      "menus": "Menus"
+    },
+    "form": {
+      "newTitle": "New role",
+      "editTitle": "Edit role",
+      "name": "Name",
+      "description": "Description",
+      "isActive": "Active",
+      "success": "Role saved successfully.",
+      "error": "The role could not be saved."
+    },
+    "delete": {
+      "title": "Delete role",
+      "message": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+      "success": "Role deleted successfully.",
+      "error": "The role could not be deleted."
+    },
+    "permissions": {
+      "title": "Permissions",
+      "loading": "Loading...",
+      "empty": "No permissions available.",
+      "error": "The permission could not be updated.",
+      "locked": "The M-BOS role always keeps full access; its permissions cannot be changed."
+    },
+    "menus": {
+      "title": "Visible menus",
+      "general": "General",
+      "loading": "Loading...",
+      "empty": "No menu items available.",
+      "error": "The menu could not be updated.",
+      "hint": "Check the modules this role can see. A module with no role checked is not visible to anyone."
+    }
+  },
+  "permissions": {
+    "title": "Permissions",
+    "new": "New permission",
+    "filters": {
+      "search": "Search by name",
+      "module": "Module",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "columns": {
+      "code": "Code",
+      "name": "Name",
+      "module": "Module",
+      "description": "Description",
+      "status": "Status"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "form": {
+      "newTitle": "New permission",
+      "editTitle": "Edit permission",
+      "code": "Code",
+      "name": "Name",
+      "module": "Module",
+      "description": "Description",
+      "isActive": "Active",
+      "success": "Permission saved successfully.",
+      "error": "The permission could not be saved."
+    },
+    "delete": {
+      "title": "Delete permission",
+      "message": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+      "success": "Permission deleted successfully.",
+      "error": "The permission could not be deleted."
+    }
+  },
+  "users": {
+    "title": "Users",
+    "new": "New user",
+    "filters": {
+      "search": "Search by name, username, or email",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "columns": {
+      "name": "Name",
+      "username": "Username",
+      "email": "Email",
+      "status": "Status"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "roles": "Roles"
+    },
+    "form": {
+      "newTitle": "New user",
+      "editTitle": "Edit user",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "emailInvalid": "Email must include an \"@\".",
+      "username": "Username",
+      "password": "Password",
+      "passwordHint": "Leave blank to keep the current password.",
+      "confirmPassword": "Confirm password",
+      "passwordMismatch": "Passwords do not match.",
+      "isActive": "Active",
+      "success": "User saved successfully.",
+      "error": "The user could not be saved."
+    },
+    "delete": {
+      "title": "Delete user",
+      "message": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+      "success": "User deleted successfully.",
+      "error": "The user could not be deleted."
+    },
+    "roles": {
+      "title": "Roles",
+      "loading": "Loading...",
+      "empty": "No roles available.",
+      "error": "The role could not be updated."
+    }
+  },
+  "common": {
+    "logout": "Sign out",
+    "loading": "Loading..."
+  },
+  "home": {
+    "greeting": "Hi, {{username}}",
+    "placeholder": "This is the dashboard's starting point. Soon you'll be able to navigate to inventory, finances, and more.",
+    "dashboard": {
+      "issuesThisMonth": "Issues this month",
+      "receiptsThisMonth": "Receipts this month",
+      "pendingReceivable": "Pending receivable",
+      "paymentsThisMonth": "Collections this month",
+      "issuesChartTitle": "Issues in the last six months",
+      "receivableChartTitle": "Accounts Receivable: pending vs paid",
+      "departmentChartTitle": "Issues this month by department",
+      "departmentChartEmpty": "No issues this month."
+    },
+    "yourRole": "Your role: {{role}}",
+    "whatYouDo": "What you are in charge of",
+    "roles": {
+      "mbos": {
+        "summary": "You manage the whole system: users, roles and the menus each one sees. You can see every warehouse and account movement.",
+        "tasks": [
+          "Create users and assign their role",
+          "Decide which menus each role sees",
+          "Review the financial summary and all reports"
+        ]
+      },
+      "tesorero": {
+        "summary": "You look after the money and authorize changes. You follow the warehouse and the accounts, and approve or reject the edits and voids others request.",
+        "tasks": [
+          "Approve or reject edits and voids of receipts and issues",
+          "Follow accounts receivable and this month's collections",
+          "Check inventory and finance reports"
+        ]
+      },
+      "contador": {
+        "summary": "You keep the warehouse accounting: what comes in, what goes out and what it is worth. You also authorize the edits and voids the Accounting Assistant requests.",
+        "tasks": [
+          "Record material receipts and issues",
+          "Authorize edits and voids",
+          "Review the kardex, stock and reports"
+        ]
+      },
+      "auxiliar": {
+        "summary": "You record the warehouse day to day: purchases and receipts, issues to pastors and transfers between warehouses. You keep clients, suppliers and products up to date.",
+        "tasks": [
+          "Record receipts, issues and transfers",
+          "Add and correct clients, suppliers and products",
+          "Ask the Accountant or Treasurer to edit or void a record"
+        ]
+      },
+      "pastor": {
+        "summary": "You check your own account: the material you were given and what you still owe.",
+        "tasks": [
+          "See the material you received",
+          "Check your pending balance"
+        ]
+      },
+      "caja": {
+        "summary": "You receive accounts receivable payments and record each deposit, product by product.",
+        "tasks": [
+          "Record accounts receivable deposits",
+          "See which accounts are still pending"
+        ]
+      }
+    },
+    "yourRoleLabel": "Your role",
+    "scanCta": "Scan attendance",
+    "scanHint": "Open the camera and point it at the QR code."
+  },
+  "dialog": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm": "Confirm"
+  },
+  "table": {
+    "moreActions": "More options",
+    "empty": "No data to display.",
+    "previous": "Previous",
+    "next": "Next",
+    "pageInfo": "Page {{page}} of {{total}}",
+    "pageSize": "Per page:",
+    "actions": "Options"
+  },
+  "filters": {
+    "clear": "Clear"
+  },
+  "errorState": {
+    "400": {
+      "title": "Invalid request",
+      "description": "The request could not be processed. Check the data and try again."
+    },
+    "401": {
+      "title": "Unauthorized",
+      "description": "You need to sign in to access this content."
+    },
+    "403": {
+      "title": "Access denied",
+      "description": "You don't have permission to view this section."
+    },
+    "404": {
+      "title": "Page not found",
+      "description": "The content you're looking for doesn't exist or was moved."
+    },
+    "500": {
+      "title": "Server error",
+      "description": "Something unexpected happened. Please try again later."
+    },
+    "503": {
+      "title": "Service unavailable",
+      "description": "The service isn't available right now. Please try again later."
+    },
+    "default": {
+      "title": "An error occurred",
+      "description": "Something went wrong. Please try again."
+    }
+  },
+  "receipts": {
+    "correction": {
+      "entryDateHint": "Only within the note month, up to today.",
+      "notFound": "The note to correct was not found.",
+      "title": "Correct note {{note}}",
+      "hint": "The correction is not saved directly: it goes to the Accountant with the reason. If products from this receipt were already issued, the quantity cannot go below what was issued.",
+      "reason": "Reason for the correction",
+      "send": "Send correction",
+      "sent": "Correction sent. The Accountant must approve it.",
+      "error": "The correction could not be sent."
+    },
+    "view": {
+      "pendingSignature": "Waiting for signature",
+      "signatures": "Digital signatures",
+      "title": "Receipt note No.",
+      "loading": "Loading...",
+      "registeredBy": "Entered by {{name}}",
+      "taxId": "Tax ID / ID card",
+      "document": "Invoice or document No.",
+      "price": "Price",
+      "cost": "Cost",
+      "total": "Total"
+    },
+    "history": {
+      "title": "Receipt History",
+      "description": "Find a receipt note by number, supplier or invoice to view or reprint it."
+    },
+    "motives": {
+      "byType": {
+        "invoice": "Material bought from a supplier, with an invoice.",
+        "retention": "Material bought without an invoice: the cost is the price divided by 0.92.",
+        "return": "Material coming back from an issue already recorded.",
+        "adjustment": "Stock corrections, for example after a physical count.",
+        "donation": "Material received as a donation. Choose the donor and the estimated value of each product.",
+        "initial": "Load of the inventory the system starts with.",
+        "pending": "Material that arrived without an invoice. It does not count in stock or reports until the invoice is attached.",
+        "withoutInvoice": "Material bought without an invoice (for example, with a receipt). The cost is the price."
+      },
+      "typeDescription": "Record a receipt of type {{type}}.",
+      "question": "Why is the material coming in? Choose the receipt type.",
+      "soon": "Coming soon",
+      "pending": {
+        "title": "Preliminary receipt (invoice pending)"
+      },
+      "purchases": {
+        "title": "Purchases",
+        "description": "Material bought from a supplier, with invoice or with withholding."
+      },
+      "transfers": {
+        "title": "Warehouse transfers",
+        "description": "Material moving from one of our warehouses to another."
+      },
+      "returns": {
+        "title": "Returns",
+        "description": "Material coming back from an issue already recorded."
+      },
+      "donations": {
+        "title": "Donations",
+        "description": "Material received as a donation. Pick the donor and the estimated value of each product."
+      },
+      "adjustments": {
+        "title": "Other / Adjustments",
+        "description": "Stock corrections, for example after a physical count."
+      }
+    },
+    "title": "Receipts",
+    "new": "New receipt",
+    "supplierPicker": {
+      "donorDescription": "Search the donor by name or tax ID. If they are not listed, create them as a supplier.",
+      "donorTitle": "Who is donating?",
+      "title": "Select supplier",
+      "description": "Search for the supplier by name, legal name, or tax ID to continue registering the receipt.",
+      "search": "Name, legal name, or tax ID",
+      "taxId": "Tax ID / ID card",
+      "fullName": "Legal name / Name",
+      "createSupplier": "Create supplier"
+    },
+    "filters": {
+      "receiptNumber": "Note No. (e.g. I 15-10-26)",
+      "warehouse": "Warehouse",
+      "supplier": "Supplier",
+      "receiptType": "Receipt type",
+      "invoiceNumber": "Invoice or document No."
+    },
+    "columns": {
+      "rowNumber": "No.",
+      "voucherNumber": "Note No.",
+      "issueDate": "Entry Date",
+      "createdAt": "Registration Date",
+      "invoiceNumber": "Invoice / Document No.",
+      "warehouse": "Warehouse",
+      "supplier": "Supplier",
+      "invoiceTotal": "Purchase Total (Bs.)",
+      "createdBy": "User",
+      "status": "Status",
+      "statusPending": "Correction pending",
+      "statusNormal": "Normal",
+      "statusVoided": "Voided",
+      "statusVoidPending": "Void pending",
+      "statusVoidedTooltip": "Reason for voiding: {{reason}}",
+      "statusVoidPendingTooltip": "Reason for the request: {{reason}}"
+    },
+    "actions": {
+      "correctionReturn": "A return cannot be corrected: void it and record it again",
+      "correctionPending": "There is already a pending correction for this receipt",
+      "requestCorrection": "Request correction",
+      "viewWithPhotos": "View with photos",
+      "viewDetails": "View details",
+      "print": "Print",
+      "requestVoid": "Request void",
+      "requestVoidDisabledVoided": "This receipt is already voided",
+      "requestVoidDisabledPending": "There is already a pending void request for this receipt",
+      "viewOriginIssue": "View originating issue",
+      "viewOriginIssueDisabled": "This receipt is not a return"
+    },
+    "printError": "The printable voucher could not be generated.",
+    "form": {
+      "addProduct": "Add product",
+      "taxIdMissing": "The supplier has no tax ID registered: type it here.",
+      "taxIdFromSupplier": "Comes from the supplier record. If it is wrong, fix it in Suppliers.",
+      "estimatedValue": "Estimated Unit Value (Bs.)",
+      "donor": "Donor",
+      "donationTitle": "New donation",
+      "keyboardHint": "Type part of the name or code, pick with the arrows and move on with Tab. Enter on the price of the last line opens the window to add another product.",
+      "retentionNote": "Purchase with withholding: each product enters the inventory at its price divided by 0.92, and 100% of the purchase is the total value divided by 0.92.",
+      "retentionBase": "100% with withholding: {{total}} Bs. (total value ÷ 0.92)",
+      "lineTotal": "Total (Bs.)",
+      "unitCostRetention": "Unit Cost ÷ 0.92 (Bs.)",
+      "unitPrice": "Unit Price (Bs.)",
+      "entryDateHint": "From last month or this month, up to today.",
+      "entryDate": "Entry date",
+      "purchaseDate": "Purchase date",
+      "purchaseTotal": "Purchase total",
+      "ci": "ID card (CI)",
+      "documentNumber": "Document No. (optional)",
+      "withRetention": "With withholding",
+      "withInvoice": "With invoice",
+      "purchaseType": "Purchase type",
+      "title": "New purchase",
+      "print": "Print",
+      "warehouse": "Warehouse",
+      "warehousePeriod": "Warehouse Period",
+      "supplier": "Supplier",
+      "receiptType": "Receipt type",
+      "invoiceNumber": "Invoice No.",
+      "taxId": "Tax ID (NIT)",
+      "changeSupplier": "Change",
+      "supplierLocked": "Chosen in the previous step.",
+      "invoiceTotal": "Invoice total",
+      "issueDate": "Issue Date",
+      "description": "General note",
+      "continue": "Continue",
+      "lines": "Lines",
+      "addLine": "Add line",
+      "removeLine": "Remove",
+      "noLines": "Add at least one line.",
+      "selectProduct": "Select product",
+      "rowNumber": "No.",
+      "totalCost": "Total Cost (Bs.)",
+      "detail": "Detail",
+      "totalMismatch": "The sum of the lines must equal the Invoice total.",
+      "totalMismatchOver": "The lines add up to {{lines}} Bs. and the purchase total is {{invoice}} Bs.: {{difference}} Bs. too much. Fix the quantities or prices, or the total.",
+      "totalMismatchUnder": "The lines add up to {{lines}} Bs. and the purchase total is {{invoice}} Bs.: {{difference}} Bs. missing. Fix the quantities or prices, or the total.",
+      "linesTotal": "Total",
+      "product": "Product name",
+      "quantity": "Quantity",
+      "unitCost": "Unit cost (Bs.)",
+      "workOrder": "Work order",
+      "success": "Receipt created successfully.",
+      "error": "The receipt could not be created.",
+      "withoutInvoice": "Without invoice",
+      "supportDocument": "Supporting document (optional)",
+      "supportDocumentHint": "Invoice or receipt number, if any.",
+      "requestedBy": "Material requested by (optional)",
+      "requestedByPlaceholder": "E.g. Youth Department",
+      "editHeader": "Edit purchase details"
+    },
+    "details": {
+      "title": "Receipt details",
+      "loading": "Loading...",
+      "empty": "This receipt has no lines.",
+      "rowNumber": "#",
+      "product": "Product",
+      "quantity": "Quantity",
+      "unitCost": "Unit cost (Bs.)",
+      "unitPrice": "Purchase price (Bs.)",
+      "subtotal": "Subtotal (Bs.)",
+      "workOrder": "Work order",
+      "detail": "Detail",
+      "grandTotal": "Grand total (Bs.)",
+      "totalQuantity": "Total units",
+      "summary": "{{count}} products"
+    },
+    "draft": {
+      "title": "You have an unfinished receipt",
+      "detail": "From {{supplier}}, with {{count}} products, saved on {{date}}. Do you want to continue it?",
+      "continue": "Continue",
+      "discard": "Discard"
+    },
+    "supplierInput": {
+      "hint": "If it does not exist, it is created here with just the name.",
+      "create": "Create supplier \"{{name}}\"",
+      "created": "Supplier \"{{name}}\" created. Phone and email can be added later in Suppliers.",
+      "createError": "The supplier could not be created",
+      "reused": "Supplier \"{{name}}\" already existed: that one is used, no duplicate is created."
+    },
+    "regularize": {
+      "title": "Is this invoice for material that already arrived?",
+      "detail": "There are {{count}} note(s) of material that arrived without an invoice. If this invoice is for that material, register it on the note so it is not counted twice.",
+      "action": "See material without invoice"
+    },
+    "saved": {
+      "title": "Receipt saved",
+      "message": "The receipt was registered. What do you want to do now?",
+      "home": "Go to home",
+      "another": "Register another receipt"
+    }
+  },
+  "issues": {
+    "batch": {
+      "pdfError": "The batch signature sheet could not be generated.",
+      "printSheet": "Print signature sheet",
+      "pastorsTitle": "Batch issue: choose the pastors",
+      "pastorsDescription": "Check all pastors, some or just one. The search and the district only filter the list; checked pastors stay checked.",
+      "search": "Search pastor",
+      "district": "District",
+      "allDistricts": "All districts",
+      "selectAll": "Select all ({{count}})",
+      "selectAllFiltered": "Select the listed ones ({{count}})",
+      "selectedCount": "{{count}} selected",
+      "clearSelection": "Clear selection",
+      "loadingPastors": "Loading pastors...",
+      "noPastors": "No pastors match this filter.",
+      "pastor": "Pastor",
+      "continueWith": "Continue with {{count}} pastors",
+      "title": "Batch issue",
+      "pastorCount": "{{count}} pastors",
+      "headerHint": "These details and the payment terms apply to every pastor in the batch.",
+      "description": "Batch note",
+      "sendToAccountsReceivable": "Send to Accounts Receivable (each pastor gets their own account)",
+      "sheetTitle": "Materials and quantity per pastor",
+      "addMaterial": "Add material",
+      "sheetHint": "Each column is a material. \"Same for all\" fills the whole column; then fix only who takes a different quantity. Enter moves to the next pastor. Empty or 0: that pastor does not take that material.",
+      "searchInSheet": "Find pastor in the table",
+      "searchInSheetPlaceholder": "Surname, name or district",
+      "showing": "Showing {{shown}} of {{total}} pastors",
+      "noPastorMatch": "No pastor matches the search.",
+      "sameForAll": "Same for all",
+      "allPlaceholder": "Qty",
+      "removeMaterial": "Remove material",
+      "removePastor": "Remove pastor from the batch",
+      "cost": "Cost (Bs.)",
+      "total": "Total",
+      "available": "Available:",
+      "exceeds": "The batch total exceeds the available stock of:",
+      "noMaterials": "Add the first material of the batch.",
+      "emptyPastors": "{{count}} pastors have no quantity: no issue is recorded for them.",
+      "willCreate": "{{count}} issues will be recorded, one per pastor.",
+      "save": "Save batch",
+      "saving": "Saving...",
+      "saved": "Batch recorded.",
+      "error": "The batch could not be recorded.",
+      "loading": "Loading batch...",
+      "viewTitle": "Batch {{number}}",
+      "issueNumber": "No.",
+      "toHistory": "Issue History",
+      "downloadExcel": "Download Excel",
+      "excelError": "The batch Excel could not be downloaded.",
+      "viewHint": "The signature sheet is printed so each pastor signs by hand on receipt. Each pastor also has their own issue: open it by its number."
+    },
+    "correction": {
+      "title": "Correct No. {{note}}",
+      "issueDateHint": "Only within the month of the issue, up to today.",
+      "notFound": "The issue to correct was not found.",
+      "hint": "The correction is not saved directly: it goes to the Accountant with the reason. If the issue has a receivable with payments or returns, it cannot be corrected.",
+      "reason": "Reason for the correction",
+      "send": "Send correction",
+      "sent": "Correction sent. The Accountant must approve it.",
+      "error": "The correction could not be sent."
+    },
+    "view": {
+      "loading": "Loading issue...",
+      "title": "No.",
+      "registeredBy": "Recorded by {{name}}",
+      "cost": "Cost",
+      "total": "Total",
+      "signatures": "Signatures"
+    },
+    "history": {
+      "title": "Issue History",
+      "description": "All recorded issues: view with photos, print, sign, request a correction or a void."
+    },
+    "motives": {
+      "batch": {
+        "title": "Batch issue",
+        "description": "Material for several pastors at once: all, some or one."
+      },
+      "question": "Why is the material going out? Choose the issue type.",
+      "loading": "Loading...",
+      "typeDescription": "Record an issue of type {{type}}.",
+      "transfers": {
+        "title": "Transfer",
+        "description": "Send products to another warehouse."
+      }
+    },
+    "correctHint": {
+      "title": "How is an issue corrected?",
+      "body": "An issue is not edited: request its void (the Accountant approves it and the stock goes back to the warehouse) and record it again correctly. This keeps receivables and payments in order."
+    },
+    "title": "Issues",
+    "new": "New issue",
+    "clientPicker": {
+      "title": "Select client",
+      "description": "Search for the client by name to continue with the issue registration.",
+      "search": "Name",
+      "taxId": "Tax ID",
+      "fullName": "Surnames and names",
+      "email": "Email",
+      "createClient": "Create client"
+    },
+    "filters": {
+      "noteNumber": "No.",
+      "warehouse": "Warehouse",
+      "client": "Client",
+      "issueType": "Issue type"
+    },
+    "columns": {
+      "statusCorrectionPending": "Correction pending",
+      "rowNumber": "No.",
+      "voucherNumber": "Voucher Number",
+      "issueDate": "Issue Date",
+      "createdAt": "Registration Date",
+      "warehouse": "Warehouse",
+      "client": "Client",
+      "description": "Description",
+      "total": "Total (Bs.)",
+      "createdBy": "User",
+      "status": "Status",
+      "statusNormal": "Normal",
+      "statusVoided": "Voided",
+      "statusVoidPending": "Void pending",
+      "statusVoidedTooltip": "Reason for voiding: {{reason}}",
+      "statusVoidPendingTooltip": "Reason for the request: {{reason}}"
+    },
+    "actions": {
+      "notInBatch": "This issue is not part of a batch",
+      "viewBatch": "View batch",
+      "correctionPending": "There is already a pending correction for this issue",
+      "requestCorrection": "Request correction",
+      "viewWithPhotos": "View with photos",
+      "viewDetails": "View details",
+      "print": "Print",
+      "requestVoid": "Request void",
+      "requestVoidDisabledVoided": "This issue is already voided",
+      "requestVoidDisabledPending": "There is already a pending void request for this issue"
+    },
+    "printError": "The printable voucher could not be generated.",
+    "printDialog": {
+      "title": "Print voucher",
+      "printType": "Print type",
+      "confirm": "Print"
+    },
+    "form": {
+      "addProduct": "Add product",
+      "keyboardHint": "Enter on the product button opens the list; once chosen, it moves to the quantity. Enter on the last line quantity opens the window to add another product.",
+      "issueDateHint": "From last month or this month, up to today.",
+      "title": "New issue",
+      "print": "Print",
+      "warehouse": "Warehouse",
+      "warehousePeriod": "Warehouse Period",
+      "client": "Client",
+      "changeClient": "Change",
+      "clientLocked": "Client selected.",
+      "documentType": "Document Type",
+      "clientTaxId": "ID Number",
+      "email": "Email",
+      "issueType": "Issue type",
+      "printType": "Print type",
+      "complement": "Complement",
+      "issueDate": "Issue Date",
+      "description": "Description",
+      "sendToAccountsReceivable": "Send to accounts receivable",
+      "clientRequiredForAr": "You must select a client to send this to accounts receivable.",
+      "paymentType": "Payment type",
+      "paymentTypes": {
+        "cash": "Cash",
+        "credit": "Credit",
+        "installments": "Installments"
+      },
+      "paymentDetail": "Description (optional)",
+      "dueDate": "Due date",
+      "continue": "Continue",
+      "editHeader": "Edit",
+      "lines": "Lines",
+      "addLine": "Add line",
+      "removeLine": "Remove",
+      "noLines": "Add at least one line.",
+      "selectProduct": "Select product",
+      "rowNumber": "No.",
+      "available": "Available",
+      "exceedsStock": "The quantity exceeds the available stock.",
+      "exceedsNotice": "There is not enough stock to save. Check the quantity of:",
+      "exceedsNoticeItem": "{{name}} (requested {{requested}}, available {{available}})",
+      "reservedStock": "{{count}} units are reserved by a pending receipt void or correction. They cannot be taken out until the Accountant approves or rejects it. The number shown already excludes them.",
+      "reservedStockTitle": "Reserved stock",
+      "reservedNotice": "Some products have units reserved by pending receipt voids or corrections. The stock shown already excludes them, and they cannot be taken out until the Accountant resolves them:",
+      "sector": "Department",
+      "stock": "Stock",
+      "code": "Code",
+      "unitCost": "Unit Cost (Bs.)",
+      "totalCost": "Total (Bs.)",
+      "product": "Product",
+      "quantity": "Quantity",
+      "success": "Issue created successfully.",
+      "error": "The issue could not be created."
+    },
+    "details": {
+      "title": "Issue details",
+      "loading": "Loading...",
+      "empty": "This issue has no lines.",
+      "rowNumber": "#",
+      "product": "Product",
+      "quantity": "Quantity",
+      "unitCost": "Unit cost (Bs.)",
+      "unitPrice": "Unit price (Bs.)",
+      "subtotal": "Subtotal (Bs.)",
+      "workOrder": "Work order",
+      "detail": "Detail",
+      "grandTotal": "Grand total (Bs.)",
+      "totalQuantity": "Total units",
+      "summary": "{{count}} products"
+    }
+  },
+  "issueVoidRequests": {
+    "title": "Issue Voids",
+    "info": {
+      "title": "What is an Issue void?",
+      "body": "Lets you cancel an Issue that was already recorded (for example, if something was charged or delivered by mistake). Any user can request it with a reason; the Accountant or M-BOS must approve or reject it. Once approved, the Issue is marked as voided and the stock that was deducted is automatically returned to the warehouse. This is always safe: it can never leave inventory negative."
+    },
+    "filters": {
+      "status": "Status",
+      "reason": "Reason",
+      "requestedBy": "Requested by",
+      "dateFrom": "Requested from",
+      "dateTo": "Requested to"
+    },
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "columns": {
+      "issue": "No.",
+      "issueDate": "Issue date",
+      "client": "Client",
+      "reason": "Reason",
+      "detail": "Detail",
+      "requestedBy": "Requested by",
+      "requestedAt": "Requested at",
+      "status": "Status"
+    },
+    "actions": {
+      "viewIssue": "View issue",
+      "approve": "Approve",
+      "reject": "Reject"
+    },
+    "dialog": {
+      "title": "Request void",
+      "reason": "Reason",
+      "detail": "Detail (optional)",
+      "reasonRequired": "Choose a reason to continue.",
+      "success": "Void request submitted.",
+      "error": "The request could not be submitted."
+    },
+    "review": {
+      "approveTitle": "Approve void",
+      "rejectTitle": "Reject void",
+      "approveHint": "Approving marks the issue as voided and restores the stock it had discounted.",
+      "rejectHint": "Rejecting leaves the issue as is. State the reason for rejecting.",
+      "notesRequired": "Rejection reason",
+      "notesOptional": "Notes (optional)",
+      "approveSuccess": "Void approved. Stock was restored.",
+      "rejectSuccess": "Request rejected.",
+      "error": "The review could not be processed."
+    }
+  },
+  "stockAdjustment": {
+    "addProduct": "Add product",
+    "title": "Stock Adjustment",
+    "info": {
+      "title": "What is a Stock Adjustment?",
+      "body": "Used to correct system stock when it doesn't match what's physically in the warehouse (after a count). For each product, you compare the current quantity against the counted quantity: if you counted more, the system automatically generates a Receipt for the difference; if you counted less, it automatically generates an Issue for the difference. Once saved, stock matches the count."
+    },
+    "warehouse": "Warehouse",
+    "reason": "Reason",
+    "lines": "Lines",
+    "addLine": "Add line",
+    "removeLine": "Remove",
+    "noLines": "Add at least one line.",
+    "selectProduct": "Select product",
+    "product": "Product",
+    "currentQuantity": "Current quantity",
+    "countedQuantity": "Counted quantity",
+    "difference": "Difference",
+    "save": "Save adjustment",
+    "success": "Adjustment registered successfully.",
+    "error": "The adjustment could not be registered."
+  },
+  "issueReturns": {
+    "returnDate": "Return date",
+    "title": "Returns",
+    "info": {
+      "title": "What is a Return?",
+      "body": "Lets you return to the warehouse part or all of what was delivered in an already recorded Issue (for example, if the client returns products). You pick the original Issue and, for each product, enter how much is being returned; the system won't let you return more than what was issued minus what was already returned. Once saved, that quantity is added back to the warehouse stock."
+    },
+    "select": "Select",
+    "selectDisabledVoided": "This issue is already voided",
+    "selectedIssue": "No.",
+    "changeIssue": "Change issue",
+    "loading": "Loading...",
+    "empty": "This issue has no lines.",
+    "product": "Product",
+    "quantityToReturn": "Quantity to return",
+    "issuedContext": "{{quantity}} units went out on this issue.",
+    "max": "Maximum to return: {{max}}.",
+    "maxWithHistory": "Maximum to return: {{max}} (you already returned {{returned}}).",
+    "exceedsReturnable": "You cannot return more than what is returnable for {{product}}.",
+    "noLines": "Enter at least one quantity to return.",
+    "save": "Register return",
+    "success": "Return registered successfully.",
+    "error": "The return could not be registered."
+  },
+  "receiptVoidRequests": {
+    "title": "Receipt Voids",
+    "info": {
+      "title": "What is a Receipt void?",
+      "body": "Lets you cancel a Receipt that was already recorded (for example, if it was entered by mistake). Any user can request it with a reason; the Accountant or M-BOS must approve or reject it. Once approved, the Receipt is marked as voided and the system deducts from the warehouse the stock that receipt had added. If part of that stock was already used by a later Issue or Transfer and there isn't enough left to reverse it, the void is automatically rejected so inventory is never left negative."
+    },
+    "filters": {
+      "status": "Status",
+      "reason": "Reason",
+      "requestedBy": "Requested by",
+      "dateFrom": "Requested from",
+      "dateTo": "Requested to"
+    },
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "columns": {
+      "receipt": "Receipt",
+      "receiptDate": "Receipt date",
+      "supplier": "Supplier",
+      "reason": "Reason",
+      "detail": "Detail",
+      "requestedBy": "Requested by",
+      "requestedAt": "Requested at",
+      "status": "Status"
+    },
+    "actions": {
+      "viewReceipt": "View receipt",
+      "approve": "Approve",
+      "reject": "Reject"
+    },
+    "dialog": {
+      "title": "Request void",
+      "reason": "Reason",
+      "detail": "Detail (optional)",
+      "reasonRequired": "Choose a reason to continue.",
+      "success": "Void request submitted.",
+      "error": "The request could not be submitted."
+    },
+    "review": {
+      "approveTitle": "Approve void",
+      "rejectTitle": "Reject void",
+      "approveHint": "Approving marks the receipt as voided and reverses the stock it had added.",
+      "rejectHint": "Rejecting leaves the receipt as is. State the reason for rejecting.",
+      "notesRequired": "Rejection reason",
+      "notesOptional": "Notes (optional)",
+      "approveSuccess": "Void approved. Stock was reversed.",
+      "rejectSuccess": "Request rejected.",
+      "error": "The review could not be processed."
+    }
+  },
+  "accountReceivables": {
+    "title": "Accounts Receivable",
+    "filters": {
+      "client": "Client",
+      "status": "Status"
+    },
+    "status": {
+      "pending": "Pending",
+      "late": "Late payment",
+      "paid": "Paid"
+    },
+    "paymentTypes": {
+      "cash": "Cash",
+      "credit": "Credit",
+      "installments": "Installments"
+    },
+    "columns": {
+      "issue": "No.",
+      "issueDate": "Issue date",
+      "client": "Client",
+      "paymentType": "Payment type",
+      "paymentDetail": "Description",
+      "dueDate": "Due date",
+      "total": "Total",
+      "paid": "Payments",
+      "outstandingBalance": "Outstanding balance",
+      "status": "Status"
+    },
+    "actions": {
+      "viewDetails": "View details",
+      "registerPayment": "Register payment",
+      "alreadyPaid": "This account is already paid",
+      "latePayment": "Late payment: deposits can no longer be recorded, it will be deducted from salary",
+      "readOnlyRole": "Your role is read-only, you cannot register payments"
+    },
+    "payment": {
+      "title": "Register payment",
+      "loadingLines": "Loading products...",
+      "linesError": "The account products could not be loaded.",
+      "byProductHint": "Enter how much is deposited for each product. Leave blank the ones not paid now.",
+      "product": "Product",
+      "quantity": "Qty",
+      "lineTotal": "Total cost (Bs.)",
+      "linePaid": "Paid (Bs.)",
+      "lineRemaining": "Remaining (Bs.)",
+      "lineAmount": "Amount to deposit (Bs.)",
+      "fillRemaining": "All",
+      "linePaidOff": "Paid",
+      "depositTotal": "Deposit total",
+      "lineExceeds": "{{name}}: only {{amount}} Bs. remaining.",
+      "noProductsHint": "This account has no products: the total amount is recorded.",
+      "outstandingHint": "Outstanding balance: {{amount}}",
+      "amount": "Amount",
+      "amountRequired": "Enter a valid amount.",
+      "method": "Payment method",
+      "methodRequired": "Select the payment method.",
+      "methodTransfer": "Transfer",
+      "methodCash": "Cash",
+      "notes": "Notes",
+      "success": "Payment registered.",
+      "error": "The payment could not be registered."
+    },
+    "detailError": "The account receivable voucher could not be generated.",
+    "views": {
+      "pastor": "By pastor",
+      "issue": "By issue number"
+    },
+    "pastor": {
+      "search": "Search pastor",
+      "prompt": "Choose a pastor to see everything owed, from all their issues.",
+      "empty": "This pastor has no accounts receivable.",
+      "showPaid": "Also show paid issues",
+      "total": "Total",
+      "totalPaid": "Total paid",
+      "totalPending": "Total pending",
+      "pay": "Register payment",
+      "allPaid": "Nothing is owed.",
+      "nothingPayable": "What is pending is late: it is deducted from salary.",
+      "lateNote": "{{count}} issues are late: they are not collected at the cash desk, they are deducted from salary.",
+      "issue": "Issue",
+      "linePaid": "Paid",
+      "linePartial": "Partly paid",
+      "linePending": "Pending",
+      "noProducts": "Account without products. Pending: {{amount}} Bs.",
+      "payTitle": "Pastor payment",
+      "payHint": "Pending across all issues: {{amount}} Bs. Enter how much is paid for each item.",
+      "payAll": "Pay everything",
+      "paid": "Payment registered on {{count}} issues.",
+      "loadError": "Could not load the pastor accounts."
+    }
+  },
+  "portal": {
+    "myAccount": {
+      "title": "My Account",
+      "intro": "Here you see what you received on credit, how much you paid for each product and how much you still owe.",
+      "loading": "Loading your account...",
+      "summary": {
+        "totalOwed": "Total you owe",
+        "totalPaid": "Total you paid",
+        "openAccounts": "Accounts to pay"
+      },
+      "lateNotice": "You have {{count}} account(s) with late payment. Deposits are no longer accepted for them: the balance will be deducted from your salary.",
+      "filter": {
+        "open": "To pay",
+        "paid": "Paid",
+        "all": "All"
+      },
+      "empty": {
+        "open": "You have no accounts to pay. You are up to date.",
+        "paid": "You have no paid accounts yet.",
+        "all": "You have no registered accounts."
+      },
+      "account": {
+        "title": "No. {{number}}",
+        "issueDate": "Received on {{date}}",
+        "dueDate": "pay by {{date}}",
+        "noDueDate": "no due date",
+        "total": "Total"
+      },
+      "columns": {
+        "product": "Product",
+        "quantity": "Qty",
+        "value": "Total cost (Bs.)",
+        "paid": "You paid (Bs.)",
+        "owed": "You owe (Bs.)"
+      },
+      "payments": {
+        "title": "Recorded payments",
+        "none": "There are no payments recorded for this account yet."
+      }
+    }
+  },
+  "reports": {
+    "txt": {
+      "download": "Download TXT",
+      "downloading": "Downloading...",
+      "error": "The TXT could not be generated."
+    },
+    "receiptsAccounting": {
+      "title": "Receipts for Accounting",
+      "description": "One row per product of each receipt, in the format imported into the accounting system, with a positive value. Voided receipts are not included.",
+      "infoBody": "AccountCode 1146002, SubAccountCode = accounting code of the product department, FundCode 10, FunctionCode 0000, RestrictionCode 0A, EntityValue = line total as a positive number, SendMemo False and Description \"Invoice N° (if any) - quantity Uds. product\" (the note N° has its own column).",
+      "receiptType": "Receipt type",
+      "allTypes": "All types",
+      "summary": "{{rows}} rows from {{documents}} receipt notes.",
+      "empty": "No receipts in that range.",
+      "error": "The report could not be loaded."
+    },
+    "issuesAccounting": {
+      "title": "Issues for Accounting",
+      "description": "One row per product of each issue, in the format imported into the accounting system. Voided issues are not included.",
+      "infoTitle": "How each row is built",
+      "infoBody": "AccountCode 1146002, SubAccountCode = accounting code of the product department, FundCode 10, FunctionCode 0000, RestrictionCode 0A, EntityValue = line total as a negative number, SendMemo False and Description \"issue N° - quantity Uds. product\" (e.g. S 3-10-26 - 58 Uds. product).",
+      "missingCode": "Some products belong to departments without an accounting code; they will have no SubAccountCode in the file. Set it in System Settings / Departments:",
+      "summary": "{{rows}} rows from {{documents}} issues.",
+      "total": "Total:",
+      "empty": "No issues in that range.",
+      "error": "The report could not be loaded.",
+      "noDepartment": "Products without department"
+    },
+    "transfers": {
+      "title": "Warehouse Transfers",
+      "description": "Transfers between our own warehouses: quantity, product and cost, grouped by transfer.",
+      "source": "Source warehouse",
+      "destination": "Destination warehouse",
+      "selectPrompt": "Pick the filters to generate the report.",
+      "error": "The transfers report could not be generated."
+    },
+    "pdf": {
+      "download": "Download PDF"
+    },
+    "excel": {
+      "download": "Download Excel",
+      "downloading": "Generating Excel...",
+      "error": "The Excel file could not be generated."
+    },
+    "title": "Reports",
+    "filters": {
+      "warehouse": "Warehouse",
+      "allWarehouses": "General (all warehouses)"
+    },
+    "stock": {
+      "title": "Stock - Warehouse",
+      "description": "Balance of each product at the end date, valued at average cost. With a start date, only products that moved since then are listed. Products with no balance are left out.",
+      "hint": "Receipts minus Issues plus Transfers, grouped by Category and Sub-category.",
+      "warehouse": "Warehouse",
+      "dateFrom": "Start date",
+      "dateTo": "End date",
+      "selectPrompt": "Select a warehouse to generate the report.",
+      "error": "Could not generate the report. Please try again."
+    },
+    "stockByDepartment": {
+      "view": "View",
+      "viewDetail": "Detail by product",
+      "viewSummary": "Summary by department",
+      "title": "Stock - Department",
+      "description": "Balance of each product at the end date, valued at average cost. With a start date, only products that moved since then are listed. Products with no balance are left out.",
+      "hint": "Receipts minus Issues plus Transfers, grouped by Sub-category and filterable by Category.",
+      "warehouse": "Warehouse",
+      "department": "Category",
+      "dateFrom": "Start date",
+      "dateTo": "Balance as of",
+      "selectPrompt": "Select a warehouse to generate the report.",
+      "error": "Could not generate the report. Please try again."
+    },
+    "kardex": {
+      "title": "Valued Physical Kardex",
+      "description": "Opening balance, Receipts, Issues and Closing balance per product in the period.",
+      "hint": "Valued at weighted average cost, grouped by Sub-category.",
+      "warehouse": "Warehouse",
+      "dateFrom": "Start date",
+      "dateTo": "End date",
+      "selectPrompt": "Select a warehouse to generate the report.",
+      "error": "Could not generate the report. Please try again."
+    },
+    "inventoryCount": {
+      "title": "Inventory Count",
+      "mode": "Report type",
+      "modeTemplate": "Blank template (for counting)",
+      "modeResult": "Count result",
+      "descriptionTemplate": "Blank template to count physically on paper.",
+      "hintTemplate": "Code, Description and system Quantity already filled in. Physical Quantity and Difference are filled by hand; it doesn't create a count yet.",
+      "descriptionResult": "System vs. physical quantity and difference for the current count.",
+      "hintResult": "Grouped by Category and Sub-category, for the filtered warehouse and period.",
+      "warehouse": "Warehouse",
+      "dateFrom": "Start date",
+      "dateTo": "Balance as of",
+      "selectPrompt": "Select a warehouse to generate the report.",
+      "error": "Could not generate the report. Please try again."
+    },
+    "issues": {
+      "title": "Warehouse Issues",
+      "description": "Detail of every Issue line in the period.",
+      "hint": "Not grouped by product: each row is an individual movement, grouped by Category and Sub-category.",
+      "warehouse": "Warehouse",
+      "dateFrom": "Start date",
+      "dateTo": "End date",
+      "selectPrompt": "Select a warehouse to generate the report.",
+      "error": "Could not generate the report. Please try again."
+    },
+    "receipts": {
+      "title": "Warehouse Receipts",
+      "description": "Detail of every Receipt line in the period.",
+      "hint": "Not grouped by product: each row is an individual movement, grouped by Category and Sub-category.",
+      "warehouse": "Warehouse",
+      "dateFrom": "Start date",
+      "dateTo": "End date",
+      "selectPrompt": "Select a warehouse to generate the report.",
+      "error": "Could not generate the report. Please try again."
+    },
+    "kardexByProduct": {
+      "allProducts": "All products",
+      "title": "Kardex by Item",
+      "description": "Kardex ledger for one product: every Receipt and Issue with its running balance.",
+      "hint": "Does not include Transfers. The opening balance and every row are explained only by Receipts and Issues of the product in the selected warehouse.",
+      "product": "Product",
+      "selectProduct": "Select product",
+      "changeProduct": "Change",
+      "warehouse": "Warehouse",
+      "dateFrom": "Start date",
+      "dateTo": "End date",
+      "selectPrompt": "Select a product and a warehouse to generate the kardex.",
+      "error": "Could not generate the report. Please try again."
+    },
+    "pastorField": {
+      "title": "Pastor Field",
+      "description": "Printable record for one pastor/client: their accounts receivable and their history of deliveries and deposits.",
+      "hint": "\"Deposit\" here is a Payment against an Account Receivable, same as in the Pastor's self-service screen. The date filter only affects the Deliveries and Deposits tables; Accounts Receivable are always shown in full.",
+      "client": "Pastor / Client",
+      "changeClient": "Change",
+      "dateFrom": "Start date",
+      "dateTo": "End date",
+      "selectPrompt": "Select a pastor or client to generate the report.",
+      "error": "Could not generate the report. Please try again."
+    },
+    "accountReceivables": {
+      "title": "Accounts Receivable Portfolio",
+      "general": "General report",
+      "generatePrompt": "Pick a client or turn on \"General report\" to see everyone.",
+      "description": "Full accounts receivable portfolio across all clients, with client, status, and due date filters.",
+      "client": "Client",
+      "allClients": "All clients",
+      "changeClient": "Change",
+      "status": "Status",
+      "openStatuses": "To collect (pending and late)",
+      "allStatuses": "All statuses",
+      "dateFrom": "From",
+      "dateTo": "Cut-off date",
+      "error": "Could not generate the report. Please try again."
+    }
+  },
+  "transfers": {
+    "correctHint": {
+      "title": "How is a transfer corrected?",
+      "body": "A transfer is not edited: request its void (the Accountant approves it and the products go back to the source warehouse) and record it again correctly."
+    },
+    "titleSent": "Transfers Sent",
+    "titleReceived": "Transfers Received",
+    "new": "New transfer",
+    "receiverPicker": {
+      "title": "Select receiver",
+      "description": "Search for the client by name to continue with the transfer registration.",
+      "search": "Name",
+      "taxId": "Tax ID",
+      "fullName": "Full name",
+      "email": "Email",
+      "createClient": "Create client"
+    },
+    "filters": {
+      "sourceWarehouse": "Source warehouse",
+      "destinationWarehouse": "Destination warehouse",
+      "allWarehouses": "All",
+      "status": "Status",
+      "dateFrom": "From",
+      "dateTo": "To"
+    },
+    "columns": {
+      "statusNormal": "Normal",
+      "statusVoidPending": "Void pending",
+      "statusVoided": "Voided",
+      "rowNumber": "No.",
+      "voucherNumber": "Transfer No.",
+      "sourceWarehouse": "Source warehouse",
+      "destinationWarehouse": "Destination warehouse",
+      "sender": "Sent by",
+      "receiver": "Received by",
+      "transferDate": "Date",
+      "notes": "Notes",
+      "status": "Status",
+      "statusApproved": "Approved",
+      "statusPending": "Pending approval"
+    },
+    "actions": {
+      "requestVoidDisabledPending": "There is already a pending void request",
+      "requestVoidDisabledVoided": "This transfer is already voided",
+      "requestVoid": "Request void",
+      "viewDetails": "View details",
+      "print": "Print",
+      "approve": "Approve",
+      "approveConfirmTitle": "Approve record",
+      "approveConfirmMessage": "By approving, you confirm you reviewed this record. This does not change stock or the product's cost in any way, it's only marked as reviewed.",
+      "approveSuccess": "Record approved.",
+      "approveError": "The transfer could not be approved."
+    },
+    "printError": "The printable voucher could not be generated.",
+    "form": {
+      "addProduct": "Add product",
+      "unitCost": "Unit Cost (Bs.)",
+      "title": "New transfer",
+      "print": "Print",
+      "sourceWarehouse": "Source warehouse",
+      "destinationWarehouse": "Destination warehouse",
+      "receiver": "Receiver",
+      "changeReceiver": "Change",
+      "receiverLocked": "Receiver selected.",
+      "sentBy": "Sent by",
+      "notes": "Notes",
+      "continue": "Continue",
+      "editHeader": "Edit",
+      "lines": "Lines",
+      "addLine": "Add line",
+      "removeLine": "Remove",
+      "noLines": "Add at least one line.",
+      "selectProduct": "Select product",
+      "rowNumber": "No.",
+      "available": "Available",
+      "product": "Product",
+      "quantity": "Quantity",
+      "exceedsStock": "The quantity exceeds the available stock.",
+      "exceedsNotice": "There is not enough stock to save. Check the quantity of:",
+      "exceedsNoticeItem": "{{name}} (requested {{requested}}, available {{available}})",
+      "reservedStock": "{{count}} units are reserved by a pending receipt void or correction. They cannot be taken out until the Accountant approves or rejects it. The number shown already excludes them.",
+      "reservedStockTitle": "Reserved stock",
+      "reservedNotice": "Some products have units reserved by pending receipt voids or corrections. The stock shown already excludes them, and they cannot be taken out until the Accountant resolves them:",
+      "unitPrice": "Unit Price (Bs.)",
+      "total": "Total (Bs.)",
+      "success": "Transfer created successfully.",
+      "error": "The transfer could not be created."
+    },
+    "receiveForm": {
+      "new": "Register receipt",
+      "title": "Register received transfer",
+      "destinationWarehouse": "Destination warehouse",
+      "sender": "Sent by",
+      "senderHint": "Describe who sent this shipment (not part of this system).",
+      "success": "Receipt registered successfully.",
+      "error": "The receipt could not be registered."
+    },
+    "details": {
+      "title": "Transfer details",
+      "loading": "Loading...",
+      "empty": "This transfer has no lines.",
+      "rowNumber": "#",
+      "product": "Product",
+      "quantity": "Quantity",
+      "unitCost": "Unit cost (Bs.)",
+      "unitPrice": "Unit cost (Bs.)",
+      "subtotal": "Subtotal (Bs.)",
+      "workOrder": "Work order",
+      "detail": "Detail",
+      "grandTotal": "Grand total (Bs.)",
+      "totalQuantity": "Total units",
+      "summary": "{{count}} products",
+      "pendingNotice": "This record hasn't been reviewed yet. A received transfer is only an informational record: it never changes stock or the product's cost."
+    }
+  },
+  "clients": {
+    "title": "Clients",
+    "new": "New client",
+    "portalAccess": {
+      "grant": "Grant portal access",
+      "error": "Could not grant access.",
+      "grantedTitle": "Access granted",
+      "grantedMessage": "Portal access was granted to \"{{name}}\".",
+      "username": "Username",
+      "temporaryPassword": "Temporary password",
+      "manualDeliveryNote": "We don't send this by email automatically yet. Copy it and hand it to the pastor manually.",
+      "reusedAccountNote": "An account with this email already existed, it was linked directly instead of creating a new one."
+    },
+    "filters": {
+      "search": "Search by name",
+      "district": "District",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "columns": {
+      "taxId": "ID Number",
+      "name": "Surnames and names",
+      "email": "Email",
+      "mobilePhone": "Mobile",
+      "status": "Status"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "form": {
+      "churchTaken": "Already has a pastor: {{name}}",
+      "districtTaken": "Already has a pastor: {{name}}",
+      "taxIdTaken": "Already registered: {{name}}",
+      "newTitle": "New client",
+      "editTitle": "Edit client",
+      "name": "Surnames and names",
+      "documentType": "Document Type",
+      "taxId": "ID Number",
+      "complement": "Complement",
+      "complementHint": "Only applies when the document type is NIT.",
+      "specialCase": "Special Cases",
+      "specialCaseNone": "None",
+      "specialCasePlaceholder": "Choose a special case",
+      "specialCaseEmpty": "There are no special cases registered in the system. Ask the administrator to load them, or go back and register a new client.",
+      "email": "Email",
+      "mobilePhone": "Mobile",
+      "mobilePhoneInvalid": "Mobile phone cannot contain letters.",
+      "district": "District",
+      "church": "Church",
+      "isActive": "Active",
+      "isPastor": "Is Pastor",
+      "success": "Client saved successfully.",
+      "successWithSupplier": "Client saved successfully. Also registered as Supplier.",
+      "error": "The client could not be saved.",
+      "continue": "Continue",
+      "editDecisions": "Edit",
+      "choiceNew": "New client",
+      "choiceLink": "Already exists as a Supplier",
+      "choiceSpecial": "Special case",
+      "back": "Back",
+      "linkSectionTitle": "Is this also a Supplier?",
+      "linkSectionHint": "A Supplier and a Client can be the same person or company. If you link or register them here, they share the same Name, Tax ID, Email and Phone: editing one side updates the other too.",
+      "linkExistingSupplier": "Already exists as a Supplier? Select to link",
+      "linkedToSupplier": "This will link to Supplier \"{{name}}\": same Name, Tax ID, Email and Phone.",
+      "unlink": "Remove link",
+      "alsoSupplier": "Also registered as Supplier: \"{{name}}\"",
+      "alsoRegisterAsSupplier": "Also register as Supplier",
+      "supplierCountry": "Country (Supplier)",
+      "supplierLegalName": "Legal Name (Supplier)"
+    },
+    "delete": {
+      "title": "Delete client",
+      "message": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+      "success": "Client deleted successfully.",
+      "error": "The client could not be deleted."
+    }
+  },
+  "pastors": {
+    "title": "Pastors",
+    "description": "Clients marked as Pastor: edit them, grant portal access, or reset their password.",
+    "empty": "No pastors registered.",
+    "filters": {
+      "access": "Portal access"
+    },
+    "columns": {
+      "access": "Portal access",
+      "accessGranted": "Has access",
+      "accessPending": "No access"
+    },
+    "actions": {
+      "resetPassword": "Reset password"
+    },
+    "resetConfirm": {
+      "title": "Reset password",
+      "message": "A new temporary password will be generated for \"{{name}}\" and the previous one will stop working. Continue?"
+    },
+    "resetSuccess": {
+      "title": "Password reset",
+      "message": "A new temporary password was generated for \"{{name}}\"."
+    },
+    "resetError": "Could not reset the password."
+  },
+  "suppliers": {
+    "title": "Suppliers",
+    "new": "New supplier",
+    "filters": {
+      "search": "Search by name",
+      "country": "Country",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "columns": {
+      "code": "Code",
+      "legalName": "Legal Name",
+      "taxId": "Tax ID",
+      "country": "Country",
+      "email": "Email",
+      "status": "Status",
+      "name": "Name"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "form": {
+      "alreadyClientHint": "Already registered in Clients as \"{{name}}\".",
+      "clientHint": "If you choose Yes, it is also registered in Clients with the same data.",
+      "clientQuestion": "Is it also a client?",
+      "clientSectionTitle": "Client",
+      "churchHint": "Only records the district and church this supplier belongs to. It does not register them as a client.",
+      "churchQuestion": "Is a member of the Adventist Church?",
+      "churchSectionTitle": "Church",
+      "alreadyClient": "Already registered as a Client",
+      "alsoClientHint": "Also registered as a Client with the same Name, Tax ID, Email, Phone and church.",
+      "alsoClientQuestion": "Also a client?",
+      "isAdventistHint": "Their district and church are saved on the supplier.",
+      "no": "No",
+      "yes": "Yes",
+      "isAdventist": "Adventist?",
+      "newTitle": "New supplier",
+      "editTitle": "Edit supplier",
+      "name": "Contact name",
+      "code": "Code",
+      "legalName": "Legal name",
+      "taxId": "Tax ID",
+      "taxIdTaken": "This Tax ID is already registered to another supplier or client.",
+      "country": "Country",
+      "mobilePhone": "Mobile phone",
+      "mobilePhoneInvalid": "Mobile phone cannot contain letters.",
+      "email": "Email",
+      "address": "Address",
+      "notes": "Notes",
+      "isActive": "Active",
+      "success": "Supplier saved successfully.",
+      "successWithClient": "Supplier saved successfully. Also registered as Client.",
+      "error": "The supplier could not be saved.",
+      "continue": "Continue",
+      "editDecisions": "Edit",
+      "choiceNew": "New supplier",
+      "choiceLink": "Copy data from a Client",
+      "back": "Back",
+      "linkSectionTitle": "Church and client",
+      "linkSectionHint": "If they are Adventist, their district and church are recorded. They are also registered as a Client with the same Name, Tax ID, Email and Phone.",
+      "linkExistingClient": "Already exists as a Client? Select to link",
+      "linkedToClient": "This will link to Client \"{{name}}\": same Name, Tax ID, Email and Phone.",
+      "unlink": "Remove link",
+      "alsoClient": "Also registered as Client: \"{{name}}\"",
+      "alsoRegisterAsClient": "Also register as Client",
+      "clientDistrict": "District",
+      "clientChurch": "Church"
+    },
+    "delete": {
+      "title": "Delete supplier",
+      "message": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+      "success": "Supplier deleted successfully.",
+      "error": "The supplier could not be deleted."
+    }
+  },
+  "login": {
+    "title": "Sign in",
+    "welcomeTitle": "Welcome back",
+    "welcomeDescription": "Record attendance by scanning the QR on the ID card, fast and without duplicates.",
+    "usernameOrEmail": "Username or email",
+    "password": "Password",
+    "submit": "Sign in",
+    "error": "Sign-in failed."
+  },
+  "pendingReceipts": {
+    "title": "Receipts pending invoice",
+    "subtitle": "Material that arrived before its invoice. It does not count in stock until you register its invoice: then it becomes a regular receipt.",
+    "new": "Register material without invoice",
+    "print": "Print list",
+    "printNote": "Print note",
+    "joinInvoice": "Register invoice",
+    "selectHint": "Check the notes covered by the invoice (same warehouse) and press Attach invoice.",
+    "selectNote": "Check note {{note}}",
+    "empty": "No notes match these filters.",
+    "loadError": "Could not load the notes",
+    "actionError": "Could not complete the action",
+    "notFound": "Note not found.",
+    "receivedOn": "Received on {{date}}",
+    "createdBy": "entered by {{name}}",
+    "validatedAs": "Receipt {{receipt}} · Invoice {{invoice}}",
+    "issueAs": "Issue {{issue}}",
+    "deliveries": "Material already issued",
+    "deliver": "Take out material",
+    "void": "Void note",
+    "voidDelivery": "Void this issue",
+    "voidTitle": "Void note",
+    "voidMessage": "Void note {{note}}? It will not be possible to attach an invoice to it.",
+    "voidDeliveryTitle": "Void issue",
+    "voidDeliveryMessage": "Void this issue from note {{note}}? The material goes back to the note.",
+    "voided": "Note voided",
+    "deliveryVoided": "Issue voided",
+    "filters": {
+      "warehouse": "Warehouse",
+      "allWarehouses": "All",
+      "status": "Status",
+      "noteNumber": "Note No.",
+      "search": "Search"
+    },
+    "status": {
+      "pendiente": "Waiting for invoice",
+      "validado": "Invoice registered",
+      "anulado": "Voided",
+      "all": "All"
+    },
+    "columns": {
+      "code": "Code",
+      "material": "Material",
+      "received": "Arrived",
+      "delivered": "Already issued",
+      "remaining": "Left"
+    },
+    "form": {
+      "title": "Material without invoice",
+      "hint": "Record what arrived. It does not count in stock or reports until the invoice is attached.",
+      "warehouse": "Warehouse",
+      "receivedDate": "Received date",
+      "receivedDateHint": "The day the material arrived: it is entered with this date when the invoice is attached.",
+      "supplier": "Sent by",
+      "supplierHint": "Optional: the final supplier is the one on the invoice.",
+      "changeSupplier": "Change",
+      "description": "Note",
+      "descriptionPlaceholder": "E.g. 60 of 70 arrived, the rest comes later",
+      "lines": "Materials received",
+      "addProduct": "Add material",
+      "noLines": "Add the materials that arrived and their quantity.",
+      "removeLine": "Remove material",
+      "save": "Save",
+      "saving": "Saving…",
+      "saveAndPrint": "Save and print",
+      "success": "Note saved",
+      "error": "Could not save the note"
+    },
+    "delivery": {
+      "title": "Take out material from note {{note}}",
+      "hint": "To give a pastor or client material that has no invoice yet. It is deducted from stock when you register the note's invoice.",
+      "date": "Issue date",
+      "issueType": "Issue type",
+      "client": "Client or pastor",
+      "lines": "Material going out",
+      "quantity": "Quantity going out",
+      "all": "All",
+      "exceeds": "A quantity exceeds what remains in the note.",
+      "noClient": "Issue",
+      "save": "Save issue",
+      "success": "Issue registered",
+      "error": "The issue could not be saved",
+      "notPending": "The note is no longer pending."
+    },
+    "validate": {
+      "title": "Register invoice for",
+      "hint": "Fill in the invoice data and the cost of each material. When saved, the note becomes a regular receipt.",
+      "purchaseType": "Purchase type",
+      "supplier": "Invoice supplier",
+      "nit": "Tax ID (NIT)",
+      "ci": "ID (CI)",
+      "invoiceNumber": "Invoice No.",
+      "documentNumber": "Document No.",
+      "purchaseDate": "Purchase date",
+      "invoiceTotal": "Purchase total",
+      "lines": "Cost of each material",
+      "linesHint": "Type the unit cost from the invoice. If the invoice shows another quantity, correct it.",
+      "note": "Note",
+      "quantity": "Quantity (invoice)",
+      "unitPrice": "Unit cost",
+      "subtotal": "Total",
+      "sum": "Total",
+      "mismatch": "The sum of products ({{lines}}) does not match the purchase total ({{invoice}}).",
+      "linesMissing": "A material price is missing, or a quantity is lower than what was delivered.",
+      "save": "Save invoice",
+      "success": "Invoice registered: the note is now a receipt",
+      "error": "The invoice could not be registered",
+      "nothing": "There are no pending notes to attach.",
+      "otherNotes": "Does this invoice also cover other notes?",
+      "otherNotesHint": "If the same invoice includes material from other notes of this warehouse, check them here."
+    },
+    "pendingDays": "Pending for {{count}} days",
+    "pendingOneDay": "Pending for 1 day"
+  },
+  "profile": {
+    "title": "My profile",
+    "fullName": "Name",
+    "username": "Username",
+    "email": "Email",
+    "roles": "Roles"
+  },
+  "scanner": {
+    "title": "Scan attendance",
+    "pause": "Pause",
+    "resume": "Resume",
+    "flashOn": "Flashlight",
+    "flashOff": "Light off",
+    "switchCamera": "Switch camera",
+    "lastRead": "Last read",
+    "waiting": "Point the camera at a QR code.",
+    "recent": "Previous reads",
+    "retry": "Retry",
+    "state": {
+      "starting": "Starting the camera…",
+      "scanning": "",
+      "paused": "Scanning paused.",
+      "denied": "Camera permission was denied. Allow it in your browser settings and retry.",
+      "no-camera": "No camera is available on this device.",
+      "insecure": "The camera only works over a secure connection (HTTPS).",
+      "error": "Could not start the camera."
+    },
+    "session": "Session",
+    "chooseSession": "Choose the session",
+    "chooseSessionFirst": "Choose the session to start registering.",
+    "noOpenSessions": "There are no open sessions. Create or open one in Events.",
+    "checking": "Checking…",
+    "count": "{{count}} attendees",
+    "registeredAt": "Registered at {{time}}",
+    "alreadyAt": "Already checked in at {{time}}. Not duplicated.",
+    "outcome": {
+      "Registered": "Attendance registered",
+      "AlreadyRegistered": "Already registered",
+      "UnknownCard": "Card not found",
+      "InvalidCode": "Not a valid card",
+      "Error": "Could not register"
+    },
+    "hint": {
+      "UnknownCard": "The code is valid but does not belong to anyone in the system.",
+      "InvalidCode": "This QR is not an AttendScan card.",
+      "Error": "No connection to the server. Scan the card again."
+    }
+  },
+  "attendance": {
+    "title": "Attendance",
+    "refresh": "Refresh",
+    "session": "Session",
+    "chooseSession": "Choose the session",
+    "total": "Attendees",
+    "noSessions": "There are no sessions yet. Create them in Events.",
+    "empty": "Nobody registered in this session yet.",
+    "filters": {
+      "search": "Search by name or code"
+    },
+    "columns": {
+      "time": "Time",
+      "name": "Name",
+      "cardCode": "Card code",
+      "district": "District",
+      "delegateType": "Type"
+    }
+  },
+  "persons": {
+    "title": "People",
+    "new": "New person",
+    "filters": {
+      "search": "Search by name, district or code",
+      "delegateType": "Delegate type"
+    },
+    "columns": {
+      "cardCode": "Card code",
+      "paternal": "Paternal surname",
+      "maternal": "Maternal surname",
+      "givenNames": "Given names",
+      "district": "District",
+      "delegateType": "Type"
+    },
+    "actions": {
+      "edit": "Edit",
+      "qr": "View QR"
+    },
+    "form": {
+      "newTitle": "New person",
+      "editTitle": "Edit person",
+      "cardCode": "Card code",
+      "cardCodeHint": "Permanent: it is printed on the card and never changes.",
+      "newCardHint": "The card code is generated on save and cannot be changed afterwards.",
+      "success": "Person saved.",
+      "error": "Could not save the person.",
+      "paternal": "Paternal surname",
+      "maternal": "Maternal surname",
+      "givenNames": "Given names",
+      "region": "Region",
+      "district": "District",
+      "church": "Church",
+      "position": "Role",
+      "delegateType": "Delegate type",
+      "listNumber": "List number",
+      "age": "Age",
+      "gender": "Gender",
+      "male": "M",
+      "female": "F"
+    },
+    "count": "{{count}} people",
+    "import": "Import Excel",
+    "qrZip": "Download all QR codes",
+    "qrZipDownloading": "Preparing…",
+    "qrZipError": "Could not download the QR codes."
+  },
+  "events": {
+    "title": "Events",
+    "new": "New event",
+    "filters": {
+      "search": "Search event",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "columns": {
+      "name": "Event",
+      "startDate": "From",
+      "endDate": "To",
+      "status": "Status"
+    },
+    "actions": {
+      "sessions": "Sessions",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "form": {
+      "newTitle": "New event",
+      "editTitle": "Edit event",
+      "name": "Name",
+      "description": "Description",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "isActive": "Active",
+      "success": "Event saved.",
+      "error": "Could not save the event."
+    },
+    "delete": {
+      "title": "Delete event",
+      "message": "Delete the event {{name}}?",
+      "success": "Event deleted.",
+      "error": "Could not delete the event."
+    }
+  },
+  "sessions": {
+    "title": "Sessions of {{event}}",
+    "hint": "Each person checks in only once per session.",
+    "new": "New session",
+    "empty": "This event has no sessions.",
+    "open": "Open",
+    "closed": "Closed",
+    "columns": {
+      "name": "Session",
+      "date": "Date",
+      "status": "Status",
+      "attendance": "Attendees"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "form": {
+      "newTitle": "New session",
+      "editTitle": "Edit session",
+      "name": "Name",
+      "namePlaceholder": "E.g. Day 1 - Morning",
+      "date": "Date",
+      "isOpen": "Open (accepts scans)",
+      "success": "Session saved.",
+      "error": "Could not save the session."
+    },
+    "delete": {
+      "title": "Delete session",
+      "message": "Delete the session {{name}}?",
+      "success": "Session deleted.",
+      "error": "Could not delete the session."
+    }
+  },
+  "personImport": {
+    "title": "Import people list",
+    "hint": "Upload the list Excel (names_revisado.xlsx). A preview is shown first; nothing is saved until you confirm.",
+    "choose": "Choose the Excel file (.xlsx)",
+    "change": "choose another",
+    "reading": "Reading the Excel…",
+    "commit": "Import and generate cards",
+    "ready": "All good: {{count}} people will be created, each with a card code.",
+    "hasErrors": "{{count}} rows have errors. Fix the Excel and upload it again: nothing is imported while there are errors.",
+    "nothingNew": "Everyone in this Excel is already loaded. Nothing new to import.",
+    "done": "Done: {{count}} people imported with their card code.",
+    "success": "{{count}} people imported.",
+    "error": "Could not import the Excel.",
+    "total": "Rows",
+    "status": {
+      "New": "New",
+      "Existing": "Already exist",
+      "Error": "With errors"
+    },
+    "columns": {
+      "row": "Row",
+      "status": "Status",
+      "name": "Name",
+      "district": "District",
+      "detail": "Code / detail"
+    }
+  },
+  "personQr": {
+    "title": "Card QR",
+    "download": "Download PNG",
+    "error": "Could not load the QR.",
+    "hint": "The QR contains only the card code. It is permanent: it never expires or changes."
+  }
+}

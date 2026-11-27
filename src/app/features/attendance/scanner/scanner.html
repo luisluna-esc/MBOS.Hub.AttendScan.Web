@@ -1,0 +1,158 @@
+<div class="mx-auto flex w-full max-w-md flex-col gap-4">
+  <div class="flex items-center justify-between gap-2">
+    <h1 class="text-xl font-semibold text-foreground">{{ 'scanner.title' | translate }}</h1>
+    @if (attendanceCount() !== null) {
+      <span class="rounded-full bg-primary px-3 py-1 text-sm font-semibold text-primary-foreground">
+        {{ 'scanner.count' | translate: { count: attendanceCount()! } }}
+      </span>
+    }
+  </div>
+
+  <!-- Dónde se toma la asistencia: sin sesión no se registra nada. -->
+  <app-select
+    [label]="'scanner.session' | translate"
+    [placeholder]="'scanner.chooseSession' | translate"
+    [options]="sessionOptions()"
+    [ngModel]="sessionId()"
+    (ngModelChange)="onSessionChange($event)"
+  />
+  @if (sessionsLoaded() && sessionOptions().length === 0) {
+    <p class="-mt-2 text-sm text-danger">{{ 'scanner.noOpenSessions' | translate }}</p>
+  }
+
+  <!-- Visor: cuadrado, ocupa todo el ancho en el celular. El borde se pinta según el resultado. -->
+  <div
+    class="relative aspect-square w-full overflow-hidden rounded-2xl bg-black shadow-lg ring-4 transition-colors duration-200"
+    [class.ring-transparent]="!flash()"
+    [class.ring-success]="flash() === 'Registered'"
+    [class.ring-warning]="flash() === 'AlreadyRegistered'"
+    [class.ring-danger]="flash() && flash() !== 'Registered' && flash() !== 'AlreadyRegistered'"
+  >
+    <video #video class="size-full object-cover" playsinline muted></video>
+
+    @if (state() === 'scanning') {
+      <!-- Marco guía: solo esquinas, para no tapar el código. -->
+      <div class="pointer-events-none absolute inset-[14%]">
+        <span class="absolute left-0 top-0 size-10 rounded-tl-xl border-l-4 border-t-4 border-white/90"></span>
+        <span class="absolute right-0 top-0 size-10 rounded-tr-xl border-r-4 border-t-4 border-white/90"></span>
+        <span class="absolute bottom-0 left-0 size-10 rounded-bl-xl border-b-4 border-l-4 border-white/90"></span>
+        <span class="absolute bottom-0 right-0 size-10 rounded-br-xl border-b-4 border-r-4 border-white/90"></span>
+      </div>
+
+      @if (!sessionId()) {
+        <div class="absolute inset-x-0 bottom-0 bg-black/70 px-4 py-3 text-center text-sm text-white">
+          {{ 'scanner.chooseSessionFirst' | translate }}
+        </div>
+      } @else if (busy()) {
+        <div class="absolute inset-x-0 bottom-0 bg-black/60 px-4 py-2 text-center text-sm text-white">
+          {{ 'scanner.checking' | translate }}
+        </div>
+      }
+    }
+
+    @if (state() !== 'scanning') {
+      <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/75 p-6 text-center text-white">
+        <p class="text-sm leading-relaxed">{{ 'scanner.state.' + state() | translate }}</p>
+        @if (state() === 'denied' || state() === 'error') {
+          <button
+            type="button"
+            class="rounded-full bg-white px-4 py-2 text-sm font-medium text-brand-900"
+            (click)="retry()"
+          >
+            {{ 'scanner.retry' | translate }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Resultado del último escaneo: lo más visible de la pantalla. Se anuncia a lectores de pantalla. -->
+  <div aria-live="polite">
+    @if (last(); as view) {
+      <div
+        class="flex flex-col gap-1 rounded-xl border-2 p-4"
+        [class.border-success]="view.outcome === 'Registered'"
+        [class.bg-success/10]="view.outcome === 'Registered'"
+        [class.border-warning]="view.outcome === 'AlreadyRegistered'"
+        [class.bg-warning/10]="view.outcome === 'AlreadyRegistered'"
+        [class.border-danger]="view.outcome !== 'Registered' && view.outcome !== 'AlreadyRegistered'"
+        [class.bg-danger/10]="view.outcome !== 'Registered' && view.outcome !== 'AlreadyRegistered'"
+      >
+        <span
+          class="text-xs font-bold uppercase tracking-widest"
+          [class.text-success]="view.outcome === 'Registered'"
+          [class.text-warning]="view.outcome === 'AlreadyRegistered'"
+          [class.text-danger]="view.outcome !== 'Registered' && view.outcome !== 'AlreadyRegistered'"
+        >
+          {{ 'scanner.outcome.' + view.outcome | translate }}
+        </span>
+        @if (view.fullName) {
+          <p class="text-2xl font-bold leading-tight text-foreground">{{ view.fullName }}</p>
+        }
+        @if (view.outcome === 'Registered') {
+          <p class="text-sm text-muted-foreground">{{ 'scanner.registeredAt' | translate: { time: (view.time | date: 'HH:mm:ss') ?? '' } }}</p>
+        } @else if (view.outcome === 'AlreadyRegistered') {
+          <p class="text-sm text-muted-foreground">{{ 'scanner.alreadyAt' | translate: { time: (view.time | date: 'HH:mm:ss') ?? '' } }}</p>
+        } @else {
+          <p class="text-sm text-muted-foreground">{{ view.message ?? ('scanner.hint.' + view.outcome | translate) }}</p>
+          <p class="break-all font-mono text-xs text-muted-foreground">{{ view.code }}</p>
+        }
+      </div>
+    } @else {
+      <div class="rounded-xl border border-border bg-surface p-4">
+        <p class="text-sm text-muted-foreground">{{ 'scanner.waiting' | translate }}</p>
+      </div>
+    }
+  </div>
+
+  <!-- Controles grandes, pensados para el pulgar. -->
+  <div class="grid grid-cols-3 gap-2">
+    <button
+      type="button"
+      class="rounded-xl border border-border bg-surface px-3 py-3 text-sm font-medium text-foreground transition-colors hover:bg-background disabled:opacity-40"
+      [disabled]="state() !== 'scanning' && state() !== 'paused'"
+      (click)="togglePause()"
+    >
+      {{ (state() === 'paused' ? 'scanner.resume' : 'scanner.pause') | translate }}
+    </button>
+    <button
+      type="button"
+      class="rounded-xl border border-border bg-surface px-3 py-3 text-sm font-medium text-foreground transition-colors hover:bg-background disabled:opacity-40"
+      [disabled]="!hasFlash() || state() !== 'scanning'"
+      [attr.aria-pressed]="flashOn()"
+      (click)="toggleFlash()"
+    >
+      {{ (flashOn() ? 'scanner.flashOff' : 'scanner.flashOn') | translate }}
+    </button>
+    <button
+      type="button"
+      class="rounded-xl border border-border bg-surface px-3 py-3 text-sm font-medium text-foreground transition-colors hover:bg-background disabled:opacity-40"
+      [disabled]="!canSwitchCamera() || state() !== 'scanning'"
+      (click)="switchCamera()"
+    >
+      {{ 'scanner.switchCamera' | translate }}
+    </button>
+  </div>
+
+  @if (recent().length > 1) {
+    <div class="flex flex-col gap-2">
+      <span class="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{{ 'scanner.recent' | translate }}</span>
+      <ul class="flex flex-col divide-y divide-border rounded-xl border border-border bg-surface">
+        @for (item of recent().slice(1); track $index) {
+          <li class="flex items-center justify-between gap-3 px-4 py-2 text-sm">
+            <span class="flex min-w-0 items-center gap-2">
+              <span
+                class="size-2 shrink-0 rounded-full"
+                [class.bg-success]="item.outcome === 'Registered'"
+                [class.bg-warning]="item.outcome === 'AlreadyRegistered'"
+                [class.bg-danger]="item.outcome !== 'Registered' && item.outcome !== 'AlreadyRegistered'"
+              ></span>
+              <span class="truncate text-foreground">{{ item.fullName ?? ('scanner.outcome.' + item.outcome | translate) }}</span>
+            </span>
+            <span class="shrink-0 text-xs text-muted-foreground">{{ item.time | date: 'HH:mm:ss' }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</div>

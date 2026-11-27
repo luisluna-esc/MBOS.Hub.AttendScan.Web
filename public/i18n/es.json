@@ -1,0 +1,2458 @@
+{
+  "issueEdits": {
+    "back": "Atrás",
+    "title": "Correcciones de Salidas",
+    "description": "Corregir una salida ya registrada pasa por aquí: quien la pide explica el motivo y el Contador la aprueba o la rechaza.",
+    "statusFilter": "Estado",
+    "status": {
+      "pending": "Pendiente",
+      "approved": "Aprobada",
+      "rejected": "Rechazada"
+    },
+    "loading": "Cargando...",
+    "empty": "No hay correcciones con este estado.",
+    "note": "N° {{note}}",
+    "requestedBy": "Pedida por {{name}} el {{date}}",
+    "reviewedBy": "Revisada por {{name}} el {{date}}",
+    "reason": "Motivo",
+    "product": "Producto",
+    "quantity": "Cantidad",
+    "price": "Costo unit. (Bs.)",
+    "added": "nuevo",
+    "removed": "se quita",
+    "notes": "Observación (obligatoria para rechazar)",
+    "approve": "Aprobar corrección",
+    "reject": "Rechazar",
+    "waiting": "Esperando la revisión del Contador, el Tesorero o M-BOS.",
+    "ownRequest": "La pediste tú: la revisa otro usuario (Contador, Tesorero o M-BOS), nunca quien la pidió.",
+    "notesRequired": "Escribe por qué la rechazas.",
+    "approved": "Corrección aprobada. La salida queda como una versión nueva y hay que volver a firmarla.",
+    "rejected": "Corrección rechazada.",
+    "error": "No se pudo revisar la corrección.",
+    "fields": {
+      "issueDate": "Fecha de salida",
+      "issueType": "Tipo de salida",
+      "client": "Cliente",
+      "description": "Observación"
+    }
+  },
+  "shortcuts": {
+    "keySpace": "Espacio",
+    "filterEnter": "En los filtros: buscar al instante",
+    "switchToggle": "Interruptor (Sí / No): cambiarlo",
+    "dateOpen": "Fecha: abrir el calendario (se recorre con flechas)",
+    "dateMonth": "Calendario abierto: mes anterior o siguiente",
+    "dateDay": "Fecha: un día más o menos",
+    "dateToday": "Fecha: hoy",
+    "dateType": "Fecha: escribirla (13102026, 13/10/26 o 13/10)",
+    "selectPick": "Lista abierta: elegir (con Tab, además pasa al siguiente campo)",
+    "selectMove": "Lista abierta: moverse entre opciones",
+    "selectType": "Lista de opciones: escribir las primeras letras para elegir",
+    "selectOpen": "Lista de opciones: abrirla",
+    "prevField": "Volver al campo anterior",
+    "nextField": "Pasar al siguiente campo",
+    "groupFields": "Campos y filtros",
+    "or": "o",
+    "title": "Atajos de teclado",
+    "onMac": "Teclas de Mac",
+    "onWindows": "Teclas de Windows",
+    "then": "y luego",
+    "footer": "Los atajos de letras no funcionan mientras escribes en un campo; Guardar, Esc y los de Ctrl/⌘ sí.",
+    "groupGeneral": "General",
+    "groupForms": "Formularios",
+    "groupLists": "Listas",
+    "groupGoTo": "Ir a",
+    "palette": "Buscar una pantalla e ir a ella",
+    "help": "Ver esta lista de atajos",
+    "sidebar": "Mostrar u ocultar el menú lateral",
+    "cancel": "Cerrar la ventana abierta",
+    "save": "Guardar (o Continuar, en el encabezado)",
+    "new": "Nuevo registro (producto, salida, transferencia...)",
+    "addLine": "Agregar un producto",
+    "enterPrice": "En el precio: agregar otra línea",
+    "productArrows": "En el producto: elegir de la lista",
+    "productTab": "En el producto: confirmar y pasar al siguiente campo",
+    "search": "Ir al buscador de la lista",
+    "nextPage": "Página siguiente",
+    "prevPage": "Página anterior",
+    "goHome": "Inicio",
+    "goInbox": "Buzón",
+    "goReceipts": "Entradas",
+    "goIssues": "Salidas",
+    "goTransfers": "Transferencias",
+    "goProducts": "Productos",
+    "paletteSearch": "Escribe el nombre de una pantalla...",
+    "paletteEmpty": "No hay pantallas con ese nombre.",
+    "paletteHint": "↑ ↓ para elegir, Enter para abrir, Esc para cerrar",
+    "goScan": "Ir a Escanear"
+  },
+  "transferVoids": {
+    "title": "Anulaciones de Transferencias",
+    "description": "Anular una transferencia devuelve sus productos del almacén de destino al de origen, con el mismo costo. Si en el destino ya se usaron, no se puede anular.",
+    "empty": "No hay solicitudes con este estado.",
+    "approve": "Aprobar anulación",
+    "approved": "Transferencia anulada. Los productos volvieron al almacén de origen.",
+    "rejected": "Solicitud rechazada.",
+    "error": "No se pudo completar la anulación.",
+    "dialog": {
+      "title": "Solicitar anulación de transferencia",
+      "hint": "El Contador debe aprobarla. Al aprobarse, los productos vuelven al almacén de origen.",
+      "success": "Solicitud enviada. El Contador debe aprobarla."
+    }
+  },
+  "receiptEdits": {
+    "back": "Atrás",
+    "title": "Correcciones de Entradas",
+    "description": "Corregir una entrada ya registrada pasa por aquí: quien la pide explica el motivo y el Contador la aprueba o la rechaza. Si de la entrada ya salieron productos, la cantidad no puede bajar de lo que ya salió.",
+    "statusFilter": "Estado",
+    "status": {
+      "pending": "Pendiente",
+      "approved": "Aprobada",
+      "rejected": "Rechazada"
+    },
+    "loading": "Cargando...",
+    "empty": "No hay correcciones con este estado.",
+    "note": "Nota {{note}}",
+    "requestedBy": "Pedida por {{name}} el {{date}}",
+    "reviewedBy": "Revisada por {{name}} el {{date}}",
+    "reason": "Motivo",
+    "product": "Producto",
+    "quantity": "Cantidad",
+    "price": "Precio unit. (Bs.)",
+    "added": "nuevo",
+    "removed": "se quita",
+    "notes": "Observación (obligatoria para rechazar)",
+    "approve": "Aprobar corrección",
+    "reject": "Rechazar",
+    "waiting": "Esperando la revisión del Contador, el Tesorero o M-BOS.",
+    "ownRequest": "La pediste tú: la revisa otro usuario (Contador, Tesorero o M-BOS), nunca quien la pidió.",
+    "notesRequired": "Escribe por qué la rechazas.",
+    "approved": "Corrección aprobada. La nota queda como una versión nueva y hay que volver a firmarla.",
+    "rejected": "Corrección rechazada.",
+    "error": "No se pudo revisar la corrección.",
+    "fields": {
+      "issueDate": "Fecha de ingreso",
+      "purchaseDate": "Fecha de compra",
+      "invoiceNumber": "N° de factura o documento",
+      "taxId": "NIT / CI",
+      "invoiceTotal": "Valor total de la compra",
+      "description": "Observación"
+    }
+  },
+  "inbox": {
+    "toast": {
+      "unread": "Tienes {{count}} respuesta(s) sin leer en tu Buzón",
+      "new": "Llegaron {{count}} respuesta(s) nuevas a tu Buzón",
+      "hint": "Revísalas en Buzón, pestaña Respuestas.",
+      "copy": "Copiar N°",
+      "copied": "Copiado",
+      "copyHint": "Copia el N° y búscalo en el Historial o en el Buzón."
+    },
+    "alreadySeen": "Ya la viste",
+    "newMark": "Nueva",
+    "emptyTabs": {
+      "signed": "Todavía no firmaste ni autorizaste nada.",
+      "answers": "Todavía no hay respuestas a tus solicitudes.",
+      "pending": "No tienes nada pendiente.",
+      "unread": "No tienes respuestas nuevas.",
+      "seen": "Todavía no hay respuestas vistas."
+    },
+    "actions": {
+      "open": "Abrir",
+      "markSeen": "Marcar como visto",
+      "markAllSeen": "Marcar todo como visto",
+      "reviewQueue": "Revisar uno por uno"
+    },
+    "columns": {
+      "kind": "Tipo",
+      "document": "Documento",
+      "detail": "Detalle",
+      "date": "Fecha",
+      "result": "Resultado"
+    },
+    "documentTypes": {
+      "receipt": "Entrada",
+      "issue": "Salida",
+      "transfer": "Transferencia"
+    },
+    "filters": {
+      "search": "N° o detalle",
+      "kind": "Tipo",
+      "document": "Documento",
+      "dateFrom": "Desde",
+      "dateTo": "Hasta"
+    },
+    "tabHints": {
+      "signed": "Lo que verificaste, aprobaste o rechazaste",
+      "answers": "Cómo terminó lo que pediste o digitaste",
+      "pending": "Por firmar o autorizar",
+      "unread": "Respuestas nuevas a tus solicitudes",
+      "seen": "Respuestas que ya revisaste"
+    },
+    "tabs": {
+      "signed": "Lo que firmé",
+      "answers": "Respuestas",
+      "pending": "Pendientes",
+      "unread": "Sin leer",
+      "seen": "Vistos"
+    },
+    "title": "Buzón",
+    "description": "Lo que tienes por firmar o autorizar, y las respuestas a tus solicitudes.",
+    "loading": "Cargando...",
+    "allDone": "No tienes nada pendiente.",
+    "empty": "Nada por aquí.",
+    "more": "Y {{count}} más.",
+    "sections": {
+      "toVerify": "Por verificar y firmar",
+      "toApprove": "Por aprobar y firmar",
+      "voidRequests": "Anulaciones por autorizar",
+      "receiptEdits": "Correcciones por autorizar",
+      "myResults": "Mis solicitudes (últimos 15 días)"
+    },
+    "kinds": {
+      "issueEdit": "Corrección de salida",
+      "reviewSigned": "Firma",
+      "reviewApproved": "Documento aprobado",
+      "toVerify": "Digitado, falta verificar",
+      "toApprove": "Verificado, falta aprobar",
+      "voidRequest": "Anulación",
+      "receiptEdit": "Corrección de entrada",
+      "reviewRejected": "Documento rechazado"
+    },
+    "results": {
+      "reabierto": "Reabriste",
+      "rechazado": "Rechazaste",
+      "aprobado": "Aprobaste",
+      "verificado": "Verificaste",
+      "approved": "Aprobada",
+      "rejected": "Rechazada"
+    },
+    "documents": {
+      "receipt": "Nota {{number}}",
+      "issue": "N° {{number}}",
+      "transfer": "Transferencia {{number}}"
+    }
+  },
+  "initialInventory": {
+    "title": "Inventario Inicial",
+    "description": "Se carga una sola vez por almacén, desde un Excel. Entra como una nota de ingreso de tipo \"Inventario Inicial\".",
+    "step1": "Descarga la plantilla: trae todos los productos activos. Llena CANTIDAD y COSTO_UNITARIO de lo que hay en el almacén.",
+    "step2": "Elige el almacén, sube el Excel y revísalo antes de cargarlo.",
+    "downloadTemplate": "Descargar plantilla",
+    "warehouse": "Almacén",
+    "file": "Archivo Excel",
+    "chooseFile": "Elegir archivo (.xlsx)",
+    "review": "Revisar archivo",
+    "confirm": "Cargar inventario inicial",
+    "errorsTitle": "Hay {{count}} problema(s) en el archivo. Corrígelos y vuelve a revisar:",
+    "summary": "{{count}} productos",
+    "done": "Inventario inicial cargado. Nota de ingreso {{note}}.",
+    "missing": "Elige el almacén y el archivo.",
+    "templateError": "No se pudo descargar la plantilla.",
+    "error": "No se pudo revisar el archivo.",
+    "code": "Código",
+    "product": "Producto",
+    "quantity": "Cantidad",
+    "unitCost": "Costo unit. (Bs.)",
+    "total": "Total (Bs.)"
+  },
+  "review": {
+    "state": {
+      "label": "Estado",
+      "all": "Todos",
+      "updated": "Actualizado",
+      "outdated": "Desactualizado"
+    },
+    "signatureInvalid": "Firma no válida: el documento cambió después de firmado",
+    "signatureValid": "Firma válida",
+    "signConfirm": "Firmar",
+    "batchNote": "Salida por lote: esta firma se aplica a las {{count}} salidas del lote, una por pastor.",
+    "notesOptional": "Observación (opcional)",
+    "passwordRequired": "Escribe tu contraseña para firmar.",
+    "password": "Tu contraseña (firma digital)",
+    "done": {
+      "verify": "Documento verificado y firmado.",
+      "approve": "Documento aprobado y firmado.",
+      "reject": "Documento rechazado.",
+      "reopen": "Documento reabierto."
+    },
+    "signHint": {
+      "verify": "Firmas como quien revisó que el documento está bien cargado. Después lo aprueba el Contador.",
+      "approve": "Tu firma digital aprueba el documento y reemplaza a la firma en papel.",
+      "reject": "El documento vuelve a quien lo digitó para corregirlo, como una versión nueva. El motivo queda en el historial.",
+      "reopen": "El documento aprobado vuelve a digitado como una versión nueva. Las firmas anteriores quedan en el historial."
+    },
+    "sign": {
+      "verify": "Verificar y firmar",
+      "approve": "Aprobar y firmar",
+      "reject": "Rechazar",
+      "reopen": "Reabrir"
+    },
+    "title": "Revisión",
+    "column": "Revisión",
+    "open": "Revisión",
+    "actions": {
+      "corregido": "Corregido",
+      "rechazado": "Rechazado",
+      "digitado": "Digitado",
+      "verificado": "Verificado",
+      "aprobado": "Aprobado",
+      "reabierto": "Reabierto"
+    },
+    "loading": "Cargando...",
+    "currentStatus": "Estado actual",
+    "voided": "Anulado",
+    "status": {
+      "anterior": "Anterior a la firma digital",
+      "digitado": "Digitado",
+      "verificado": "Verificado",
+      "aprobado": "Aprobado"
+    },
+    "verify": "Verificar",
+    "approve": "Aprobar",
+    "reopen": "Reabrir",
+    "reopenHint": "Reabrir deja el documento otra vez como digitado y empieza una versión nueva. El motivo queda en el historial.",
+    "reason": "Motivo",
+    "confirmReopen": "Reabrir con este motivo",
+    "reasonRequired": "Escribe el motivo para reabrir.",
+    "history": "Historial de revisiones",
+    "empty": "Sin registros.",
+    "verified": "Documento verificado.",
+    "approved": "Documento aprobado.",
+    "reopened": "Documento reabierto.",
+    "error": "No se pudo completar la revisión.",
+    "lines": {
+      "title": "Productos del documento",
+      "viewPdf": "Ver PDF",
+      "empty": "Este documento no tiene productos.",
+      "product": "Producto",
+      "quantity": "Cantidad",
+      "unitCost": "Costo unitario",
+      "total": "Total",
+      "sum": "Total",
+      "pdfError": "No se pudo abrir el PDF."
+    },
+    "queue": {
+      "title": "Revisar uno por uno",
+      "accepted": "Aceptados: {{count}} de {{total}}",
+      "clear": "Limpiar selección",
+      "position": "Documento {{current}} de {{total}}",
+      "previous": "Anterior",
+      "skip": "Siguiente sin aceptar",
+      "accept": "Aceptar",
+      "acceptNext": "Aceptar y siguiente",
+      "unaccept": "Quitar aceptación",
+      "signed": "Firmado",
+      "signAll": "Firmar los {{count}} aceptados",
+      "signedCount": "Se firmaron {{count}} documentos."
+    }
+  },
+  "productPhoto": {
+    "enlarge": "Ver foto",
+    "none": "Sin foto"
+  },
+  "productSearch": {
+    "placeholder": "Nombre o código",
+    "loading": "Buscando...",
+    "noResults": "No hay productos con ese nombre o código."
+  },
+  "language": {
+    "select": "Idioma",
+    "es": "Español",
+    "en": "Inglés",
+    "pt": "Portugués"
+  },
+  "shell": {
+    "collapseMenu": "Contraer menú",
+    "expandMenu": "Expandir menú",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
+  },
+  "nav": {
+    "reportsIssueHistory": "Historial de Salidas",
+    "issueEditRequests": "Correcciones de Salidas",
+    "reportsAccounting": "Contabilidad",
+    "reportsReceiptsAccounting": "Ingresos para Contabilidad",
+    "reportsIssuesAccounting": "Salidas para Contabilidad",
+    "transferVoidRequests": "Anulaciones de Transferencias",
+    "receiptEditRequests": "Correcciones de Entradas",
+    "settingsInitialInventory": "Inventario Inicial",
+    "reportsTransfers": "Transferencias de Almacén",
+    "authorizations": "Autorizaciones",
+    "reportsReceiptHistory": "Historial de Entradas",
+    "home": "Inicio",
+    "receipts": "Entradas",
+    "pendingReceipts": "Pendientes de Factura",
+    "issues": "Salidas",
+    "issueVoidRequests": "Anulaciones de Salidas",
+    "receiptVoidRequests": "Anulaciones de Entradas",
+    "stockAdjustment": "Ajuste de Inventario",
+    "issueReturns": "Devoluciones",
+    "accountReceivables": "Cuentas por Cobrar",
+    "reports": "Reportes",
+    "reportsStock": "Stock - Almacén",
+    "reportsStockByDepartment": "Stock - Departamento",
+    "reportsKardex": "Kardex Físico Valorado",
+    "reportsInventoryCount": "Levantamiento de Inventario",
+    "reportsIssues": "Salidas de Almacén",
+    "reportsReceipts": "Ingresos de Almacén",
+    "reportsKardexByProduct": "Kardex por Material",
+    "reportsPastorField": "Campo Pastor",
+    "reportsAccountReceivables": "Cartera de Cuentas por Cobrar",
+    "myAccount": "Mi Cuenta",
+    "transfers": "Transferencias",
+    "transfersNew": "Nueva Transferencia",
+    "transfersSent": "Realizadas",
+    "transfersReceived": "Recibidas",
+    "geography": "Geografía",
+    "districts": "Distritos",
+    "churches": "Iglesias",
+    "admin": "Administración",
+    "roles": "Roles",
+    "permissions": "Permisos",
+    "users": "Usuarios",
+    "catalogs": "Terceros y Productos",
+    "suppliers": "Proveedores",
+    "products": "Productos",
+    "clients": "Clientes",
+    "pastors": "Pastores",
+    "settings": "Configuración del Sistema",
+    "settingsCountries": "Países",
+    "settingsDocumentTypes": "Tipos de Documento",
+    "settingsChurchTypes": "Tipos de Iglesia",
+    "settingsPrintTypes": "Tipos de Impresión",
+    "settingsIssueTypes": "Tipos de Salida",
+    "settingsReceiptTypes": "Tipos de Entrada",
+    "settingsMediaTypes": "Tipos de Medio",
+    "settingsDepartments": "Departamentos",
+    "settingsSubDepartments": "Subdepartamentos",
+    "settingsMissions": "Misiones",
+    "settingsProvinces": "Provincias",
+    "settingsSpecialCases": "Casos Especiales",
+    "settingsVoidReasons": "Motivos de Anulación",
+    "settingsWarehouses": "Almacenes",
+    "settingsWarehousePeriods": "Períodos de Almacén",
+    "scan": "Escanear",
+    "attendance": "Asistencia",
+    "persons": "Personas",
+    "events": "Eventos"
+  },
+  "partySearch": {
+    "loading": "Buscando...",
+    "taxId": "NIT",
+    "noResults": "Sin resultados.",
+    "minChars": "Escribe al menos {{count}} caracteres para buscar.",
+    "mostUsed": "Más usados",
+    "purchases": "{{count}} compras",
+    "purchaseOne": "1 compra",
+    "issues": "{{count}} salidas",
+    "issueOne": "1 salida"
+  },
+  "productPicker": {
+    "keyboardHint": "Escribe el nombre o el código, muévete con ↑ ↓ y elige con Enter. Los que ya están en otra línea aparecen marcados.",
+    "title": "Seleccionar producto",
+    "alreadyAdded": "ya agregado",
+    "filters": {
+      "name": "Nombre del producto o código",
+      "code": "Código"
+    },
+    "columns": {
+      "code": "Código",
+      "name": "Nombre del producto"
+    },
+    "create": "Crear producto"
+  },
+  "products": {
+    "photoUploadError": "No se pudo subir la foto.",
+    "photoUploaded": "Foto de {{name}} guardada.",
+    "photoUpload": "Subir o cambiar la foto (máx. 5 MB)",
+    "title": "Productos",
+    "new": "Nuevo producto",
+    "filters": {
+      "search": "Buscar por nombre del producto o código",
+      "department": "Departamento",
+      "status": "Estado",
+      "active": "Activo",
+      "inactive": "Inactivo"
+    },
+    "columns": {
+      "photo": "Foto",
+      "code": "Código",
+      "name": "Nombre del producto",
+      "department": "Departamento",
+      "status": "Estado"
+    },
+    "actions": {
+      "edit": "Editar",
+      "delete": "Eliminar"
+    },
+    "form": {
+      "photoError": "El producto se guardó, pero la foto no.",
+      "photoTooLarge": "La foto pesa más de 5 MB.",
+      "photoInvalid": "El archivo no es una imagen.",
+      "photoHint": "JPG, PNG o WEBP de hasta 5 MB.",
+      "removePhoto": "Quitar foto",
+      "changePhoto": "Cambiar foto",
+      "choosePhoto": "Elegir foto",
+      "noPhoto": "Sin foto",
+      "photo": "Foto del producto",
+      "newTitle": "Nuevo producto",
+      "editTitle": "Editar producto",
+      "code": "Código",
+      "name": "Nombre del producto",
+      "department": "Departamento",
+      "subDepartment": "Subdepartamento",
+      "mediaType": "Tipo de producto",
+      "isActive": "Activo",
+      "success": "Producto guardado correctamente.",
+      "error": "No se pudo guardar el producto.",
+      "similarTitle": "Ya existen productos con un nombre parecido:",
+      "similarHint": "Revisa que no sea uno de estos. No se puede repetir el mismo nombre en el mismo departamento y subdepartamento.",
+      "useExisting": "Usar este"
+    },
+    "delete": {
+      "title": "Eliminar producto",
+      "message": "¿Seguro que deseas eliminar \"{{name}}\"? Esta acción no se puede deshacer.",
+      "success": "Producto eliminado correctamente.",
+      "error": "No se pudo eliminar el producto."
+    }
+  },
+  "districts": {
+    "title": "Distritos",
+    "new": "Nuevo distrito",
+    "filters": {
+      "search": "Buscar por nombre",
+      "status": "Estado",
+      "active": "Activo",
+      "inactive": "Inactivo"
+    },
+    "columns": {
+      "code": "Código",
+      "name": "Nombre",
+      "status": "Estado"
+    },
+    "actions": {
+      "edit": "Editar",
+      "delete": "Eliminar"
+    },
+    "form": {
+      "newTitle": "Nuevo distrito",
+      "editTitle": "Editar distrito",
+      "code": "Código",
+      "name": "Nombre",
+      "mission": "Sucursal",
+      "province": "Provincia",
+      "isActive": "Activo",
+      "success": "Distrito guardado correctamente.",
+      "error": "No se pudo guardar el distrito."
+    },
+    "delete": {
+      "title": "Eliminar distrito",
+      "message": "¿Seguro que deseas eliminar \"{{name}}\"? Esta acción no se puede deshacer.",
+      "success": "Distrito eliminado correctamente.",
+      "error": "No se pudo eliminar el distrito."
+    }
+  },
+  "churches": {
+    "title": "Iglesias",
+    "new": "Nueva iglesia",
+    "filters": {
+      "search": "Buscar por nombre",
+      "district": "Distrito",
+      "type": "Tipo",
+      "status": "Estado",
+      "active": "Activo",
+      "inactive": "Inactivo"
+    },
+    "columns": {
+      "code": "Código",
+      "name": "Nombre",
+      "district": "Distrito",
+      "type": "Tipo",
+      "status": "Estado"
+    },
+    "actions": {
+      "edit": "Editar",
+      "delete": "Eliminar"
+    },
+    "form": {
+      "newTitle": "Nueva iglesia",
+      "editTitle": "Editar iglesia",
+      "code": "Código",
+      "name": "Nombre",
+      "district": "Distrito",
+      "type": "Tipo",
+      "isActive": "Activo",
+      "success": "Iglesia guardada correctamente.",
+      "error": "No se pudo guardar la iglesia."
+    },
+    "delete": {
+      "title": "Eliminar iglesia",
+      "message": "¿Seguro que deseas eliminar \"{{name}}\"? Esta acción no se puede deshacer.",
+      "success": "Iglesia eliminada correctamente.",
+      "error": "No se pudo eliminar la iglesia."
+    }
+  },
+  "lookupCatalogs": {
+    "new": "Nuevo",
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "closed": "Cerrado",
+    "open": "Abierto",
+    "closedReason": "Este período ya está cerrado.",
+    "columns": {
+      "code": "Código",
+      "name": "Nombre",
+      "address": "Dirección",
+      "status": "Estado"
+    },
+    "actions": {
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "close": "Cerrar"
+    },
+    "close": {
+      "title": "Cerrar período",
+      "message": "¿Seguro que deseas cerrar el período \"{{name}}\"? Una vez cerrado ya no se puede editar, eliminar ni volver a abrir, y no se podrán registrar Entradas ni Salidas en ese período.",
+      "success": "Período cerrado correctamente.",
+      "error": "No se pudo cerrar el período."
+    },
+    "form": {
+      "code": "Código",
+      "name": "Nombre",
+      "nameInvalid": "Formato inválido.",
+      "address": "Dirección",
+      "isActive": "Activo",
+      "newTitle": "Nuevo: {{title}}",
+      "editTitle": "Editar: {{title}}",
+      "success": "Guardado correctamente.",
+      "error": "No se pudo guardar."
+    },
+    "delete": {
+      "title": "Eliminar registro",
+      "message": "¿Seguro que deseas eliminar \"{{name}}\"? Esta acción no se puede deshacer.",
+      "success": "Eliminado correctamente.",
+      "error": "No se pudo eliminar. Puede estar en uso en otro registro."
+    },
+    "countries": {
+      "title": "Países"
+    },
+    "documentTypes": {
+      "title": "Tipos de Documento"
+    },
+    "churchTypes": {
+      "title": "Tipos de Iglesia"
+    },
+    "printTypes": {
+      "title": "Tipos de Impresión"
+    },
+    "issueTypes": {
+      "title": "Tipos de Salida"
+    },
+    "receiptTypes": {
+      "title": "Tipos de Entrada"
+    },
+    "mediaTypes": {
+      "title": "Tipos de Medio"
+    },
+    "departments": {
+      "title": "Departamentos",
+      "code": "Código contable",
+      "codeHint": "SubAccountCode del archivo para contabilidad (ej. 106)."
+    },
+    "subDepartments": {
+      "title": "Subdepartamentos"
+    },
+    "missions": {
+      "title": "Misiones"
+    },
+    "provinces": {
+      "title": "Provincias"
+    },
+    "specialCases": {
+      "title": "Casos Especiales"
+    },
+    "voidReasons": {
+      "title": "Motivos de Anulación"
+    },
+    "warehouses": {
+      "title": "Almacenes"
+    },
+    "warehousePeriods": {
+      "title": "Períodos de Almacén",
+      "nameHint": "Formato \"YYYY-MM\" (ej. 2026-10). El sistema usa este valor como fecha para saber qué períodos están vigentes."
+    }
+  },
+  "roles": {
+    "title": "Roles",
+    "new": "Nuevo rol",
+    "filters": {
+      "search": "Buscar por nombre",
+      "status": "Estado",
+      "active": "Activo",
+      "inactive": "Inactivo"
+    },
+    "columns": {
+      "name": "Nombre",
+      "description": "Descripción",
+      "status": "Estado"
+    },
+    "actions": {
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "permissions": "Permisos",
+      "menus": "Menús"
+    },
+    "form": {
+      "newTitle": "Nuevo rol",
+      "editTitle": "Editar rol",
+      "name": "Nombre",
+      "description": "Descripción",
+      "isActive": "Activo",
+      "success": "Rol guardado correctamente.",
+      "error": "No se pudo guardar el rol."
+    },
+    "delete": {
+      "title": "Eliminar rol",
+      "message": "¿Seguro que deseas eliminar \"{{name}}\"? Esta acción no se puede deshacer.",
+      "success": "Rol eliminado correctamente.",
+      "error": "No se pudo eliminar el rol."
+    },
+    "permissions": {
+      "title": "Permisos",
+      "loading": "Cargando...",
+      "empty": "No hay permisos disponibles.",
+      "error": "No se pudo actualizar el permiso.",
+      "locked": "El rol M-BOS siempre mantiene acceso completo; sus permisos no se pueden modificar."
+    },
+    "menus": {
+      "title": "Menús visibles",
+      "general": "General",
+      "loading": "Cargando...",
+      "empty": "No hay módulos de menú disponibles.",
+      "error": "No se pudo actualizar el menú.",
+      "hint": "Marca aquí los módulos que este rol puede ver. Un módulo sin ningún rol marcado no lo ve nadie."
+    }
+  },
+  "permissions": {
+    "title": "Permisos",
+    "new": "Nuevo permiso",
+    "filters": {
+      "search": "Buscar por nombre",
+      "module": "Módulo",
+      "status": "Estado",
+      "active": "Activo",
+      "inactive": "Inactivo"
+    },
+    "columns": {
+      "code": "Código",
+      "name": "Nombre",
+      "module": "Módulo",
+      "description": "Descripción",
+      "status": "Estado"
+    },
+    "actions": {
+      "edit": "Editar",
+      "delete": "Eliminar"
+    },
+    "form": {
+      "newTitle": "Nuevo permiso",
+      "editTitle": "Editar permiso",
+      "code": "Código",
+      "name": "Nombre",
+      "module": "Módulo",
+      "description": "Descripción",
+      "isActive": "Activo",
+      "success": "Permiso guardado correctamente.",
+      "error": "No se pudo guardar el permiso."
+    },
+    "delete": {
+      "title": "Eliminar permiso",
+      "message": "¿Seguro que deseas eliminar \"{{name}}\"? Esta acción no se puede deshacer.",
+      "success": "Permiso eliminado correctamente.",
+      "error": "No se pudo eliminar el permiso."
+    }
+  },
+  "users": {
+    "title": "Usuarios",
+    "new": "Nuevo usuario",
+    "filters": {
+      "search": "Buscar por nombre, usuario o correo",
+      "status": "Estado",
+      "active": "Activo",
+      "inactive": "Inactivo"
+    },
+    "columns": {
+      "name": "Nombre",
+      "username": "Usuario",
+      "email": "Correo",
+      "status": "Estado"
+    },
+    "actions": {
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "roles": "Roles"
+    },
+    "form": {
+      "newTitle": "Nuevo usuario",
+      "editTitle": "Editar usuario",
+      "firstName": "Nombre",
+      "lastName": "Apellido",
+      "email": "Correo",
+      "emailInvalid": "El correo debe incluir un \"@\".",
+      "username": "Usuario",
+      "password": "Contraseña",
+      "passwordHint": "Deja en blanco para mantener la contraseña actual.",
+      "confirmPassword": "Confirmar contraseña",
+      "passwordMismatch": "Las contraseñas no coinciden.",
+      "isActive": "Activo",
+      "success": "Usuario guardado correctamente.",
+      "error": "No se pudo guardar el usuario."
+    },
+    "delete": {
+      "title": "Eliminar usuario",
+      "message": "¿Seguro que deseas eliminar \"{{name}}\"? Esta acción no se puede deshacer.",
+      "success": "Usuario eliminado correctamente.",
+      "error": "No se pudo eliminar el usuario."
+    },
+    "roles": {
+      "title": "Roles",
+      "loading": "Cargando...",
+      "empty": "No hay roles disponibles.",
+      "error": "No se pudo actualizar el rol."
+    }
+  },
+  "common": {
+    "logout": "Cerrar sesión",
+    "loading": "Cargando..."
+  },
+  "home": {
+    "greeting": "Hola, {{username}}",
+    "placeholder": "Este es el punto de partida del panel. Pronto vas a poder navegar aquí a inventario, finanzas y más.",
+    "dashboard": {
+      "issuesThisMonth": "Salidas del mes",
+      "receiptsThisMonth": "Entradas del mes",
+      "pendingReceivable": "Pendiente por cobrar",
+      "paymentsThisMonth": "Cobranzas del mes",
+      "issuesChartTitle": "Salidas de los últimos seis meses",
+      "receivableChartTitle": "Cuentas por Cobrar: pendiente vs pagado",
+      "departmentChartTitle": "Salidas del mes por departamento",
+      "departmentChartEmpty": "No hay salidas este mes."
+    },
+    "yourRole": "Tu rol: {{role}}",
+    "whatYouDo": "De qué te encargas",
+    "roles": {
+      "mbos": {
+        "summary": "Administras el sistema completo: usuarios, roles y los menús que ve cada uno. Tienes a la vista todo el movimiento del almacén y de las cuentas.",
+        "tasks": [
+          "Crear usuarios y asignarles su rol",
+          "Definir qué menús ve cada rol",
+          "Revisar el resumen financiero y todos los reportes"
+        ]
+      },
+      "tesorero": {
+        "summary": "Cuidas el dinero y autorizas los cambios. Revisas cómo va el almacén y las cuentas, y apruebas o rechazas las ediciones y anulaciones que piden los demás.",
+        "tasks": [
+          "Aprobar o rechazar ediciones y anulaciones de entradas y salidas",
+          "Seguir las cuentas por cobrar y las cobranzas del mes",
+          "Consultar los reportes de inventario y finanzas"
+        ]
+      },
+      "contador": {
+        "summary": "Llevas el registro contable del almacén: lo que entra, lo que sale y cuánto vale. También autorizas las ediciones y anulaciones que pide el Auxiliar Contador.",
+        "tasks": [
+          "Registrar entradas y salidas de material",
+          "Autorizar ediciones y anulaciones",
+          "Revisar el kardex, el stock y los reportes"
+        ]
+      },
+      "auxiliar": {
+        "summary": "Registras el día a día del almacén: las compras y entradas, las salidas a pastores y los traspasos entre almacenes. Mantienes al día clientes, proveedores y productos.",
+        "tasks": [
+          "Registrar entradas, salidas y transferencias",
+          "Cargar y corregir clientes, proveedores y productos",
+          "Pedir al Contador o al Tesorero que edite o anule un registro"
+        ]
+      },
+      "pastor": {
+        "summary": "Consultas tu propia cuenta: el material que se te entregó y lo que tienes pendiente de pago.",
+        "tasks": [
+          "Ver el material que recibiste",
+          "Revisar tu saldo pendiente"
+        ]
+      },
+      "caja": {
+        "summary": "Recibes los pagos de las cuentas por cobrar y registras cada depósito, producto por producto.",
+        "tasks": [
+          "Registrar los depósitos de las cuentas por cobrar",
+          "Ver qué cuentas siguen pendientes"
+        ]
+      }
+    },
+    "yourRoleLabel": "Tu rol",
+    "scanCta": "Escanear asistencia",
+    "scanHint": "Abre la cámara y apunta al código QR."
+  },
+  "dialog": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "confirm": "Confirmar"
+  },
+  "table": {
+    "moreActions": "Más opciones",
+    "empty": "No hay datos para mostrar.",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "pageInfo": "Página {{page}} de {{total}}",
+    "pageSize": "Por página:",
+    "actions": "Opciones"
+  },
+  "filters": {
+    "clear": "Limpiar"
+  },
+  "errorState": {
+    "400": {
+      "title": "Solicitud inválida",
+      "description": "La solicitud no pudo ser procesada. Verifica los datos e inténtalo de nuevo."
+    },
+    "401": {
+      "title": "No autorizado",
+      "description": "Debes iniciar sesión para acceder a este contenido."
+    },
+    "403": {
+      "title": "Acceso denegado",
+      "description": "No tienes permisos para ver esta sección."
+    },
+    "404": {
+      "title": "Página no encontrada",
+      "description": "El contenido que buscas no existe o fue movido."
+    },
+    "500": {
+      "title": "Error del servidor",
+      "description": "Ocurrió un problema inesperado. Inténtalo más tarde."
+    },
+    "503": {
+      "title": "Servicio no disponible",
+      "description": "El servicio no está disponible en este momento. Inténtalo más tarde."
+    },
+    "default": {
+      "title": "Ocurrió un error",
+      "description": "Algo salió mal. Inténtalo de nuevo."
+    }
+  },
+  "receipts": {
+    "correction": {
+      "entryDateHint": "Solo dentro del mes de la nota, hasta hoy.",
+      "notFound": "No se encontró la nota a corregir.",
+      "title": "Corregir nota {{note}}",
+      "hint": "La corrección no se guarda directamente: va al Contador con el motivo. Si de esta entrada ya salieron productos, la cantidad no puede bajar de lo que ya salió.",
+      "reason": "Motivo de la corrección",
+      "send": "Enviar corrección",
+      "sent": "Corrección enviada. El Contador debe aprobarla.",
+      "error": "No se pudo enviar la corrección."
+    },
+    "view": {
+      "pendingSignature": "Pendiente de firma",
+      "signatures": "Firmas digitales",
+      "title": "Nota de ingreso N°",
+      "loading": "Cargando...",
+      "registeredBy": "Digitado por {{name}}",
+      "taxId": "NIT / CI",
+      "document": "N° de factura o documento",
+      "price": "Precio",
+      "cost": "Costo",
+      "total": "Total"
+    },
+    "history": {
+      "title": "Historial de Entradas",
+      "description": "Busca una nota de ingreso por su número, proveedor o factura para verla o reimprimirla."
+    },
+    "motives": {
+      "byType": {
+        "invoice": "Material comprado a un proveedor, con factura.",
+        "retention": "Material comprado con retención: el costo es el precio dividido entre 0,92.",
+        "return": "Material que vuelve de una salida ya registrada.",
+        "adjustment": "Correcciones de stock, por ejemplo después de un conteo físico.",
+        "donation": "Material recibido en donación. Se elige quién dona y el valor estimado de cada producto.",
+        "initial": "Carga del inventario con el que empieza el sistema.",
+        "pending": "El material llegó antes que la factura: se anota solo la cantidad y quién lo envió. No cuenta en el stock hasta unirle la factura.",
+        "withoutInvoice": "Material comprado sin factura (por ejemplo, con recibo). El costo es el precio."
+      },
+      "typeDescription": "Registrar una entrada de tipo {{type}}.",
+      "question": "¿Por qué entra el material al almacén? Elige el tipo de entrada.",
+      "soon": "Próximamente",
+      "pending": {
+        "title": "Ingreso preliminar (pendiente de factura)"
+      },
+      "purchases": {
+        "title": "Compras",
+        "description": "Material comprado a un proveedor: con factura, sin factura o con retención."
+      },
+      "transfers": {
+        "title": "Transferencias de almacén",
+        "description": "Material que pasa de un almacén propio a otro."
+      },
+      "returns": {
+        "title": "Devoluciones",
+        "description": "Material que vuelve de una salida ya registrada."
+      },
+      "donations": {
+        "title": "Donaciones",
+        "description": "Material recibido en donación. Se elige quién dona y el valor estimado de cada producto."
+      },
+      "adjustments": {
+        "title": "Otros / Ajustes",
+        "description": "Correcciones de stock, por ejemplo después de un conteo físico."
+      }
+    },
+    "title": "Entradas",
+    "new": "Nueva entrada",
+    "supplierPicker": {
+      "donorDescription": "Busca a quien hace la donación por nombre o NIT. Si no está, créalo como proveedor.",
+      "donorTitle": "¿Quién dona?",
+      "title": "Seleccionar proveedor",
+      "description": "Busca al proveedor por nombre, razón social o NIT para continuar con el registro de la entrada.",
+      "search": "Nombre, razón social o NIT",
+      "taxId": "NIT / CI",
+      "fullName": "Razón social / Nombre",
+      "createSupplier": "Crear proveedor"
+    },
+    "filters": {
+      "receiptNumber": "N° de nota (ej. I 15-10-26)",
+      "warehouse": "Almacén",
+      "supplier": "Proveedor",
+      "receiptType": "Tipo de entrada",
+      "invoiceNumber": "N° de factura o documento"
+    },
+    "columns": {
+      "rowNumber": "N°",
+      "voucherNumber": "N° de Nota",
+      "issueDate": "Fecha de Ingreso",
+      "createdAt": "Fecha Registro",
+      "invoiceNumber": "N° Factura / Documento",
+      "warehouse": "Almacén",
+      "supplier": "Proveedor",
+      "invoiceTotal": "Valor Total de la Compra (Bs.)",
+      "createdBy": "Usuario",
+      "status": "Estado",
+      "statusPending": "Corrección pendiente",
+      "statusNormal": "Normal",
+      "statusVoided": "Anulada",
+      "statusVoidPending": "Anulación pendiente",
+      "statusVoidedTooltip": "Motivo de la anulación: {{reason}}",
+      "statusVoidPendingTooltip": "Motivo de la solicitud: {{reason}}"
+    },
+    "actions": {
+      "correctionReturn": "Una devolución no se corrige: anúlala y regístrala de nuevo",
+      "correctionPending": "Ya hay una corrección pendiente para esta entrada",
+      "requestCorrection": "Solicitar corrección",
+      "viewWithPhotos": "Ver con fotos",
+      "viewDetails": "Ver detalle",
+      "print": "Imprimir",
+      "requestVoid": "Solicitar anulación",
+      "requestVoidDisabledVoided": "Esta entrada ya está anulada",
+      "requestVoidDisabledPending": "Ya hay una solicitud de anulación pendiente para esta entrada",
+      "viewOriginIssue": "Ver salida de origen",
+      "viewOriginIssueDisabled": "Esta entrada no es una devolución"
+    },
+    "printError": "No se pudo generar el comprobante de impresión.",
+    "form": {
+      "addProduct": "Agregar producto",
+      "taxIdMissing": "El proveedor no tiene NIT ni CI registrado: escríbelo aquí.",
+      "taxIdFromSupplier": "Viene de la ficha del proveedor. Si está mal, corrígelo en Proveedores.",
+      "estimatedValue": "Valor Unit. Estimado (Bs.)",
+      "donor": "Donante",
+      "donationTitle": "Nueva donación",
+      "keyboardHint": "Escribe parte del nombre o del código, elige con las flechas y pasa con Tab. Enter en el precio de la última línea abre la ventana para agregar otro producto.",
+      "retentionNote": "Compra con retención: el costo con el que entra cada producto al inventario es el precio dividido entre 0,92, y el 100% de la compra es el valor total dividido entre 0,92.",
+      "retentionBase": "100% con retención: {{total}} Bs. (valor total ÷ 0,92)",
+      "lineTotal": "Total (Bs.)",
+      "unitCostRetention": "Costo Unitario ÷ 0,92 (Bs.)",
+      "unitPrice": "Precio Unitario (Bs.)",
+      "entryDateHint": "Del mes anterior o del actual, hasta hoy.",
+      "entryDate": "Fecha de ingreso",
+      "purchaseDate": "Fecha de compra",
+      "purchaseTotal": "Valor total de la compra",
+      "ci": "CI",
+      "documentNumber": "N° de documento (opcional)",
+      "withRetention": "Con retención",
+      "withInvoice": "Con factura",
+      "purchaseType": "Tipo de compra",
+      "title": "Nueva compra",
+      "print": "Imprimir",
+      "warehouse": "Almacén",
+      "warehousePeriod": "Periodo de Almacén",
+      "supplier": "Proveedor",
+      "receiptType": "Tipo de entrada",
+      "invoiceNumber": "N° de factura",
+      "taxId": "NIT",
+      "changeSupplier": "Cambiar",
+      "supplierLocked": "Elegido en el paso anterior.",
+      "invoiceTotal": "Total de factura",
+      "issueDate": "Fecha de Emisión",
+      "description": "Observación general",
+      "continue": "Continuar",
+      "lines": "Líneas",
+      "addLine": "Agregar línea",
+      "removeLine": "Quitar",
+      "noLines": "Agrega al menos una línea.",
+      "selectProduct": "Seleccionar producto",
+      "rowNumber": "Nro.",
+      "totalCost": "Costo Total (Bs.)",
+      "detail": "Detalle",
+      "totalMismatch": "La suma de las líneas debe ser igual al Total de factura.",
+      "totalMismatchOver": "Las líneas suman {{lines}} Bs. y el valor total de la compra es {{invoice}} Bs.: sobran {{difference}} Bs. Corrige las cantidades o costos, o el valor total.",
+      "totalMismatchUnder": "Las líneas suman {{lines}} Bs. y el valor total de la compra es {{invoice}} Bs.: faltan {{difference}} Bs. Corrige las cantidades o costos, o el valor total.",
+      "linesTotal": "Total",
+      "product": "Nombre del producto",
+      "quantity": "Cantidad",
+      "unitCost": "Costo unitario (Bs.)",
+      "workOrder": "Orden de trabajo",
+      "success": "Entrada registrada correctamente.",
+      "error": "No se pudo registrar la entrada.",
+      "withoutInvoice": "Sin factura",
+      "supportDocument": "Documento de respaldo (opcional)",
+      "supportDocumentHint": "N° de factura o de recibo, si hay.",
+      "requestedBy": "Material solicitado por (opcional)",
+      "requestedByPlaceholder": "Ej. Departamento de Jóvenes",
+      "editHeader": "Editar datos de la compra"
+    },
+    "details": {
+      "title": "Detalle de la entrada",
+      "loading": "Cargando...",
+      "empty": "Esta entrada no tiene líneas.",
+      "rowNumber": "N°",
+      "product": "Producto",
+      "quantity": "Cantidad",
+      "unitCost": "Costo unitario (Bs.)",
+      "unitPrice": "Precio de compra (Bs.)",
+      "subtotal": "Subtotal (Bs.)",
+      "workOrder": "Orden de trabajo",
+      "detail": "Detalle",
+      "grandTotal": "Total general (Bs.)",
+      "totalQuantity": "Total de unidades",
+      "summary": "{{count}} productos"
+    },
+    "draft": {
+      "title": "Tienes una entrada sin terminar",
+      "detail": "De {{supplier}}, con {{count}} productos, guardada el {{date}}. ¿Quieres continuarla?",
+      "continue": "Continuar",
+      "discard": "Descartar"
+    },
+    "supplierInput": {
+      "hint": "Si no existe, se crea aquí mismo con solo el nombre.",
+      "create": "Crear proveedor «{{name}}»",
+      "created": "Proveedor «{{name}}» creado. El celular y el correo se completan después en Proveedores.",
+      "createError": "No se pudo crear el proveedor",
+      "reused": "Ya existía el proveedor «{{name}}»: se usa ese, no se crea otro."
+    },
+    "regularize": {
+      "title": "¿Esta factura es de material que ya llegó?",
+      "detail": "Hay {{count}} nota(s) de material que llegó sin factura. Si esta factura es de ese material, regístrala en la nota para no contarlo dos veces.",
+      "action": "Ver material sin factura"
+    },
+    "saved": {
+      "title": "Entrada guardada",
+      "message": "La entrada quedó registrada. ¿Qué quieres hacer ahora?",
+      "home": "Ir al inicio",
+      "another": "Registrar otra entrada"
+    }
+  },
+  "issues": {
+    "batch": {
+      "pdfError": "No se pudo generar la hoja de firmas del lote.",
+      "printSheet": "Imprimir hoja de firmas",
+      "pastorsTitle": "Salida por lote: elige los pastores",
+      "pastorsDescription": "Marca todos los pastores, algunos o solo uno. El buscador y el distrito solo filtran la lista; lo marcado se mantiene.",
+      "search": "Buscar pastor",
+      "district": "Distrito",
+      "allDistricts": "Todos los distritos",
+      "selectAll": "Seleccionar todos ({{count}})",
+      "selectAllFiltered": "Seleccionar los de la lista ({{count}})",
+      "selectedCount": "{{count}} seleccionados",
+      "clearSelection": "Quitar selección",
+      "loadingPastors": "Cargando pastores...",
+      "noPastors": "No hay pastores con este filtro.",
+      "pastor": "Pastor",
+      "continueWith": "Continuar con {{count}} pastores",
+      "title": "Salida por lote",
+      "pastorCount": "{{count}} pastores",
+      "headerHint": "Estos datos y el cobro valen igual para todos los pastores del lote.",
+      "description": "Observación del lote",
+      "sendToAccountsReceivable": "Enviar a Cuentas por Cobrar (cada pastor queda con su propia cuenta)",
+      "sheetTitle": "Materiales y cantidad por pastor",
+      "addMaterial": "Agregar material",
+      "sheetHint": "Cada columna es un material. \"Igual para todos\" llena la columna entera; después corriges solo a quien saca otra cantidad. Enter baja al pastor siguiente. Vacío o 0: ese pastor no saca ese material.",
+      "searchInSheet": "Buscar pastor en la tabla",
+      "searchInSheetPlaceholder": "Apellido, nombre o distrito",
+      "showing": "Mostrando {{shown}} de {{total}} pastores",
+      "noPastorMatch": "Ningún pastor coincide con la búsqueda.",
+      "sameForAll": "Igual para todos",
+      "allPlaceholder": "Cant.",
+      "removeMaterial": "Quitar material",
+      "removePastor": "Quitar pastor del lote",
+      "cost": "Costo (Bs.)",
+      "total": "Total",
+      "available": "Disponible:",
+      "exceeds": "El total del lote pasa el stock disponible de:",
+      "noMaterials": "Agrega el primer material del lote.",
+      "emptyPastors": "{{count}} pastores no tienen ninguna cantidad: no se les registra salida.",
+      "willCreate": "Se registrarán {{count}} salidas, una por pastor.",
+      "save": "Guardar lote",
+      "saving": "Guardando...",
+      "saved": "Lote registrado.",
+      "error": "No se pudo registrar el lote.",
+      "loading": "Cargando lote...",
+      "viewTitle": "Lote {{number}}",
+      "issueNumber": "N°",
+      "toHistory": "Historial de Salidas",
+      "downloadExcel": "Descargar Excel",
+      "excelError": "No se pudo descargar el Excel del lote.",
+      "viewHint": "La hoja de firmas se imprime para que cada pastor firme a mano al recibir. Cada pastor tiene además su propia salida: ábrela con su número."
+    },
+    "correction": {
+      "title": "Corregir N° {{note}}",
+      "issueDateHint": "Solo dentro del mes de la salida, hasta hoy.",
+      "notFound": "No se encontró la salida a corregir.",
+      "hint": "La corrección no se guarda directamente: va al Contador con el motivo. Si la salida tiene cuenta por cobrar con pagos o devoluciones, no se puede corregir.",
+      "reason": "Motivo de la corrección",
+      "send": "Enviar corrección",
+      "sent": "Corrección enviada. El Contador debe aprobarla.",
+      "error": "No se pudo enviar la corrección."
+    },
+    "view": {
+      "loading": "Cargando salida...",
+      "title": "N°",
+      "registeredBy": "Registrada por {{name}}",
+      "cost": "Costo",
+      "total": "Total",
+      "signatures": "Firmas"
+    },
+    "history": {
+      "title": "Historial de Salidas",
+      "description": "Todas las salidas registradas: ver con fotos, imprimir, firmar, pedir corrección o anulación."
+    },
+    "motives": {
+      "batch": {
+        "title": "Salida por lote",
+        "description": "Material para varios pastores a la vez: todos, algunos o uno."
+      },
+      "question": "¿Por qué sale el material? Elige el tipo de salida.",
+      "loading": "Cargando...",
+      "typeDescription": "Registrar una salida de tipo {{type}}.",
+      "transfers": {
+        "title": "Transferencia",
+        "description": "Enviar productos a otro almacén."
+      }
+    },
+    "correctHint": {
+      "title": "¿Cómo se corrige una salida?",
+      "body": "Una salida no se edita: se solicita su anulación (la aprueba el Contador y el stock vuelve al almacén) y se registra de nuevo bien. Así no se desordenan las cuentas por cobrar ni los pagos."
+    },
+    "title": "Salidas",
+    "new": "Nueva salida",
+    "clientPicker": {
+      "title": "Seleccionar cliente",
+      "description": "Busca al cliente por nombre para continuar con el registro de la salida.",
+      "search": "Nombre",
+      "taxId": "NIT",
+      "fullName": "Apellidos y Nombres",
+      "email": "Correo",
+      "createClient": "Crear cliente"
+    },
+    "filters": {
+      "noteNumber": "N°",
+      "warehouse": "Almacén",
+      "client": "Cliente",
+      "issueType": "Tipo de salida"
+    },
+    "columns": {
+      "statusCorrectionPending": "Corrección pendiente",
+      "rowNumber": "N°",
+      "voucherNumber": "Número de Comprobante",
+      "issueDate": "Fecha Emisión",
+      "createdAt": "Fecha Registro",
+      "warehouse": "Almacén",
+      "client": "Cliente",
+      "description": "Descripción",
+      "total": "Total (Bs.)",
+      "createdBy": "Usuario",
+      "status": "Estado",
+      "statusNormal": "Normal",
+      "statusVoided": "Anulada",
+      "statusVoidPending": "Anulación pendiente",
+      "statusVoidedTooltip": "Motivo de la anulación: {{reason}}",
+      "statusVoidPendingTooltip": "Motivo de la solicitud: {{reason}}"
+    },
+    "actions": {
+      "notInBatch": "Esta salida no es de un lote",
+      "viewBatch": "Ver lote",
+      "correctionPending": "Ya hay una corrección pendiente para esta salida",
+      "requestCorrection": "Solicitar corrección",
+      "viewWithPhotos": "Ver con fotos",
+      "viewDetails": "Ver detalle",
+      "print": "Imprimir",
+      "requestVoid": "Solicitar anulación",
+      "requestVoidDisabledVoided": "Esta salida ya está anulada",
+      "requestVoidDisabledPending": "Ya hay una solicitud de anulación pendiente para esta salida"
+    },
+    "printError": "No se pudo generar el comprobante de impresión.",
+    "printDialog": {
+      "title": "Imprimir comprobante",
+      "printType": "Tipo de impresión",
+      "confirm": "Imprimir"
+    },
+    "form": {
+      "addProduct": "Agregar producto",
+      "keyboardHint": "Enter en el botón de producto abre la lista; elegido, pasa a la cantidad. Enter en la cantidad de la última línea abre la ventana para agregar otro producto.",
+      "issueDateHint": "Del mes anterior o del actual, hasta hoy.",
+      "title": "Nueva salida",
+      "print": "Imprimir",
+      "warehouse": "Almacén",
+      "warehousePeriod": "Periodo de Almacén",
+      "client": "Cliente",
+      "changeClient": "Cambiar",
+      "clientLocked": "Cliente seleccionado.",
+      "documentType": "Tipo Documento",
+      "clientTaxId": "Carnet de Identidad",
+      "email": "Correo",
+      "issueType": "Tipo de salida",
+      "printType": "Tipo de impresión",
+      "complement": "Complemento",
+      "issueDate": "Fecha de Emisión",
+      "description": "Descripción",
+      "sendToAccountsReceivable": "Enviar a cuentas por cobrar",
+      "clientRequiredForAr": "Debes seleccionar un cliente para enviar a cuentas por cobrar.",
+      "paymentType": "Forma de pago",
+      "paymentTypes": {
+        "cash": "Al contado",
+        "credit": "Crédito",
+        "installments": "A cuotas"
+      },
+      "paymentDetail": "Descripción (opcional)",
+      "dueDate": "Fecha de vencimiento",
+      "continue": "Continuar",
+      "editHeader": "Editar",
+      "lines": "Líneas",
+      "addLine": "Agregar línea",
+      "removeLine": "Quitar",
+      "noLines": "Agrega al menos una línea.",
+      "selectProduct": "Seleccionar producto",
+      "rowNumber": "Nro.",
+      "available": "Disponible",
+      "exceedsStock": "La cantidad supera el stock disponible.",
+      "exceedsNotice": "No hay stock suficiente para guardar. Revisa la cantidad de:",
+      "exceedsNoticeItem": "{{name}} (pides {{requested}}, hay {{available}})",
+      "reservedStock": "{{count}} unidades están apartadas por una anulación o corrección de entrada pendiente. No se pueden sacar hasta que el Contador la apruebe o la rechace. El número que ves ya las descuenta.",
+      "reservedStockTitle": "Stock apartado",
+      "reservedNotice": "Algunos productos tienen unidades apartadas por anulaciones o correcciones de entrada pendientes. El stock que ves ya las descuenta y no se pueden sacar hasta que el Contador las resuelva:",
+      "sector": "Departamento",
+      "stock": "Stock",
+      "code": "Código",
+      "unitCost": "Costo Unitario (Bs.)",
+      "totalCost": "Total (Bs.)",
+      "product": "Producto",
+      "quantity": "Cantidad",
+      "success": "Salida registrada correctamente.",
+      "error": "No se pudo registrar la salida."
+    },
+    "details": {
+      "title": "Detalle de la salida",
+      "loading": "Cargando...",
+      "empty": "Esta salida no tiene líneas.",
+      "rowNumber": "N°",
+      "product": "Producto",
+      "quantity": "Cantidad",
+      "unitCost": "Costo unitario (Bs.)",
+      "unitPrice": "Precio unitario (Bs.)",
+      "subtotal": "Subtotal (Bs.)",
+      "workOrder": "Orden de trabajo",
+      "detail": "Detalle",
+      "grandTotal": "Total general (Bs.)",
+      "totalQuantity": "Total de unidades",
+      "summary": "{{count}} productos"
+    }
+  },
+  "issueVoidRequests": {
+    "title": "Anulaciones de Salidas",
+    "info": {
+      "title": "¿Qué es una anulación de Salida?",
+      "body": "Permite dejar sin efecto una Salida ya registrada (por ejemplo, si se cobró o entregó algo por error). Cualquier usuario puede solicitarla indicando un motivo; el Contador o M-BOS debe aprobarla o rechazarla. Al aprobarse, la Salida queda marcada como anulada y el stock que se había descontado se devuelve automáticamente al almacén. Es una operación segura: nunca deja el inventario en negativo."
+    },
+    "filters": {
+      "status": "Estado",
+      "reason": "Motivo",
+      "requestedBy": "Solicitado por",
+      "dateFrom": "Solicitado desde",
+      "dateTo": "Solicitado hasta"
+    },
+    "status": {
+      "pending": "Pendiente",
+      "approved": "Aprobada",
+      "rejected": "Rechazada"
+    },
+    "columns": {
+      "issue": "N°",
+      "issueDate": "Fecha de la salida",
+      "client": "Cliente",
+      "reason": "Motivo",
+      "detail": "Detalle",
+      "requestedBy": "Solicitado por",
+      "requestedAt": "Fecha de solicitud",
+      "status": "Estado"
+    },
+    "actions": {
+      "viewIssue": "Ver salida",
+      "approve": "Aprobar",
+      "reject": "Rechazar"
+    },
+    "dialog": {
+      "title": "Solicitar anulación",
+      "reason": "Motivo",
+      "detail": "Detalle (opcional)",
+      "reasonRequired": "Elige un motivo para continuar.",
+      "success": "Solicitud de anulación enviada.",
+      "error": "No se pudo enviar la solicitud."
+    },
+    "review": {
+      "approveTitle": "Aprobar anulación",
+      "rejectTitle": "Rechazar anulación",
+      "approveHint": "Al aprobar, la salida queda marcada como anulada y se devuelve el stock que había descontado.",
+      "rejectHint": "Al rechazar, la salida sigue como está. Indica el motivo del rechazo.",
+      "notesRequired": "Motivo del rechazo",
+      "notesOptional": "Notas (opcional)",
+      "approveSuccess": "Anulación aprobada. El stock fue devuelto.",
+      "rejectSuccess": "Solicitud rechazada.",
+      "error": "No se pudo procesar la revisión."
+    }
+  },
+  "stockAdjustment": {
+    "addProduct": "Agregar producto",
+    "title": "Ajuste de Inventario",
+    "info": {
+      "title": "¿Qué es un Ajuste de Inventario?",
+      "body": "Sirve para corregir el stock del sistema cuando no coincide con lo que hay físicamente en el almacén (después de un conteo). Por cada producto comparas la cantidad actual contra la cantidad contada: si contaste más, el sistema genera automáticamente una Entrada por la diferencia; si contaste menos, genera automáticamente una Salida por la diferencia. Al guardar, el stock queda igual a lo contado."
+    },
+    "warehouse": "Almacén",
+    "reason": "Motivo",
+    "lines": "Líneas",
+    "addLine": "Agregar línea",
+    "removeLine": "Quitar",
+    "noLines": "Agrega al menos una línea.",
+    "selectProduct": "Seleccionar producto",
+    "product": "Producto",
+    "currentQuantity": "Cantidad actual",
+    "countedQuantity": "Cantidad contada",
+    "difference": "Diferencia",
+    "save": "Guardar ajuste",
+    "success": "Ajuste registrado correctamente.",
+    "error": "No se pudo registrar el ajuste."
+  },
+  "issueReturns": {
+    "returnDate": "Fecha de devolución",
+    "title": "Devoluciones",
+    "info": {
+      "title": "¿Qué es una Devolución?",
+      "body": "Permite devolver al almacén parte o todo de lo que se entregó en una Salida ya registrada (por ejemplo, si el cliente devuelve productos). Eliges la Salida original y, por cada producto, indicas cuánto se devuelve; el sistema no deja devolver más de lo que se entregó menos lo que ya se devolvió antes. Al guardar, esa cantidad se suma de nuevo al stock del almacén."
+    },
+    "select": "Seleccionar",
+    "selectDisabledVoided": "Esta salida ya está anulada",
+    "selectedIssue": "N°",
+    "changeIssue": "Cambiar salida",
+    "loading": "Cargando...",
+    "empty": "Esta salida no tiene líneas.",
+    "product": "Producto",
+    "quantityToReturn": "Cantidad a devolver",
+    "issuedContext": "Salieron {{quantity}} unidades en esta salida.",
+    "max": "Máximo a devolver: {{max}}.",
+    "maxWithHistory": "Máximo a devolver: {{max}} (ya devolviste {{returned}} antes).",
+    "exceedsReturnable": "No puedes devolver más de lo devolvible para {{product}}.",
+    "noLines": "Indica al menos una cantidad a devolver.",
+    "save": "Registrar devolución",
+    "success": "Devolución registrada correctamente.",
+    "error": "No se pudo registrar la devolución."
+  },
+  "receiptVoidRequests": {
+    "title": "Anulaciones de Entradas",
+    "info": {
+      "title": "¿Qué es una anulación de Entrada?",
+      "body": "Permite dejar sin efecto una Entrada ya registrada (por ejemplo, si se ingresó por error). Cualquier usuario puede solicitarla indicando un motivo; el Contador o M-BOS debe aprobarla o rechazarla. Al aprobarse, la Entrada queda marcada como anulada y el sistema descuenta del almacén el stock que esa entrada había agregado. Si parte de ese stock ya se usó en otra Salida o Transferencia y no alcanza para revertirlo, la anulación se rechaza automáticamente para no dejar el inventario en negativo."
+    },
+    "filters": {
+      "status": "Estado",
+      "reason": "Motivo",
+      "requestedBy": "Solicitado por",
+      "dateFrom": "Solicitado desde",
+      "dateTo": "Solicitado hasta"
+    },
+    "status": {
+      "pending": "Pendiente",
+      "approved": "Aprobada",
+      "rejected": "Rechazada"
+    },
+    "columns": {
+      "receipt": "Entrada",
+      "receiptDate": "Fecha de la entrada",
+      "supplier": "Proveedor",
+      "reason": "Motivo",
+      "detail": "Detalle",
+      "requestedBy": "Solicitado por",
+      "requestedAt": "Fecha de solicitud",
+      "status": "Estado"
+    },
+    "actions": {
+      "viewReceipt": "Ver entrada",
+      "approve": "Aprobar",
+      "reject": "Rechazar"
+    },
+    "dialog": {
+      "title": "Solicitar anulación",
+      "reason": "Motivo",
+      "detail": "Detalle (opcional)",
+      "reasonRequired": "Elige un motivo para continuar.",
+      "success": "Solicitud de anulación enviada.",
+      "error": "No se pudo enviar la solicitud."
+    },
+    "review": {
+      "approveTitle": "Aprobar anulación",
+      "rejectTitle": "Rechazar anulación",
+      "approveHint": "Al aprobar, la entrada queda marcada como anulada y se descuenta el stock que había agregado.",
+      "rejectHint": "Al rechazar, la entrada sigue como está. Indica el motivo del rechazo.",
+      "notesRequired": "Motivo del rechazo",
+      "notesOptional": "Notas (opcional)",
+      "approveSuccess": "Anulación aprobada. El stock fue descontado.",
+      "rejectSuccess": "Solicitud rechazada.",
+      "error": "No se pudo procesar la revisión."
+    }
+  },
+  "accountReceivables": {
+    "title": "Cuentas por Cobrar",
+    "filters": {
+      "client": "Cliente",
+      "status": "Estado"
+    },
+    "status": {
+      "pending": "Pendiente",
+      "late": "Pago retrasado",
+      "paid": "Pagada"
+    },
+    "paymentTypes": {
+      "cash": "Al contado",
+      "credit": "Crédito",
+      "installments": "A cuotas"
+    },
+    "columns": {
+      "issue": "N°",
+      "issueDate": "Fecha de la salida",
+      "client": "Cliente",
+      "paymentType": "Tipo de pago",
+      "paymentDetail": "Descripción",
+      "dueDate": "Fecha límite",
+      "total": "Total",
+      "paid": "Pagos",
+      "outstandingBalance": "Saldo pendiente",
+      "status": "Estado"
+    },
+    "actions": {
+      "viewDetails": "Ver detalle",
+      "registerPayment": "Registrar pago",
+      "alreadyPaid": "Esta cuenta ya está pagada",
+      "latePayment": "Pago retrasado: ya no se registran depósitos, se descontará del sueldo",
+      "readOnlyRole": "Tu rol es de solo lectura, no puede registrar pagos"
+    },
+    "payment": {
+      "title": "Registrar pago",
+      "loadingLines": "Cargando productos...",
+      "linesError": "No se pudieron cargar los productos de la cuenta.",
+      "byProductHint": "Escribe cuánto se deposita de cada producto. Deja en blanco los que no se pagan ahora.",
+      "product": "Producto",
+      "quantity": "Cant.",
+      "lineTotal": "Costo total (Bs.)",
+      "linePaid": "Pagado (Bs.)",
+      "lineRemaining": "Falta (Bs.)",
+      "lineAmount": "Monto a depositar (Bs.)",
+      "fillRemaining": "Todo",
+      "linePaidOff": "Pagado",
+      "depositTotal": "Total del depósito",
+      "lineExceeds": "{{name}}: solo faltan {{amount}} Bs.",
+      "noProductsHint": "Esta cuenta no tiene productos: se registra el monto total.",
+      "outstandingHint": "Saldo pendiente: {{amount}} Bs.",
+      "amount": "Monto",
+      "amountRequired": "Ingresa un monto válido.",
+      "method": "Método de pago",
+      "methodRequired": "Selecciona el método de pago.",
+      "methodTransfer": "Transacción",
+      "methodCash": "Efectivo",
+      "notes": "Notas",
+      "success": "Pago registrado.",
+      "error": "No se pudo registrar el pago."
+    },
+    "detailError": "No se pudo generar el comprobante de la cuenta por cobrar.",
+    "views": {
+      "pastor": "Por pastor",
+      "issue": "Por número de salida"
+    },
+    "pastor": {
+      "search": "Buscar pastor",
+      "prompt": "Elige un pastor para ver todo lo que debe, de todas sus salidas.",
+      "empty": "Este pastor no tiene cuentas por cobrar.",
+      "showPaid": "Ver también las salidas pagadas",
+      "total": "Total",
+      "totalPaid": "Total pagado",
+      "totalPending": "Total pendiente",
+      "pay": "Registrar pago",
+      "allPaid": "No debe nada.",
+      "nothingPayable": "Lo pendiente está retrasado: se descuenta del sueldo.",
+      "lateNote": "{{count}} salidas están retrasadas: no se cobran por Caja, se descuentan del sueldo.",
+      "issue": "Salida",
+      "linePaid": "Pagado",
+      "linePartial": "Pago parcial",
+      "linePending": "Pendiente",
+      "noProducts": "Cuenta sin productos. Pendiente: {{amount}} Bs.",
+      "payTitle": "Pago del pastor",
+      "payHint": "Pendiente de todas sus salidas: {{amount}} Bs. Escribe cuánto paga de cada material.",
+      "payAll": "Pagar todo",
+      "paid": "Pago registrado en {{count}} salidas.",
+      "loadError": "No se pudieron cargar las cuentas del pastor."
+    }
+  },
+  "portal": {
+    "myAccount": {
+      "title": "Mi Cuenta",
+      "intro": "Aquí ves lo que recibiste a crédito, cuánto pagaste de cada producto y cuánto te falta pagar.",
+      "loading": "Cargando tu cuenta...",
+      "summary": {
+        "totalOwed": "Total que debes",
+        "totalPaid": "Total que pagaste",
+        "openAccounts": "Cuentas por pagar"
+      },
+      "lateNotice": "Tienes {{count}} cuenta(s) con pago retrasado. Ya no se reciben depósitos para ellas: el saldo se descontará de tu sueldo.",
+      "filter": {
+        "open": "Por pagar",
+        "paid": "Pagadas",
+        "all": "Todas"
+      },
+      "empty": {
+        "open": "No tienes cuentas por pagar. Estás al día.",
+        "paid": "Todavía no tienes cuentas pagadas.",
+        "all": "No tienes cuentas registradas."
+      },
+      "account": {
+        "title": "N° {{number}}",
+        "issueDate": "Recibida el {{date}}",
+        "dueDate": "pagar hasta el {{date}}",
+        "noDueDate": "sin fecha límite",
+        "total": "Total"
+      },
+      "columns": {
+        "product": "Producto",
+        "quantity": "Cant.",
+        "value": "Costo total (Bs.)",
+        "paid": "Pagaste (Bs.)",
+        "owed": "Debes (Bs.)"
+      },
+      "payments": {
+        "title": "Pagos registrados",
+        "none": "Todavía no hay pagos registrados en esta cuenta."
+      }
+    }
+  },
+  "reports": {
+    "txt": {
+      "download": "Descargar TXT",
+      "downloading": "Descargando...",
+      "error": "No se pudo generar el TXT."
+    },
+    "receiptsAccounting": {
+      "title": "Ingresos para Contabilidad",
+      "description": "Una fila por producto de cada entrada, en el formato que se importa en el sistema contable, con el valor en positivo. Las anuladas no se incluyen.",
+      "infoBody": "AccountCode 1146002, SubAccountCode = código contable del departamento del producto, FundCode 10, FunctionCode 0000, RestrictionCode 0A, EntityValue = total de la línea en positivo, SendMemo False y Description \"Fact. N° (si tiene) - cantidad Uds. producto\" (el N° de nota va en su propia columna).",
+      "receiptType": "Tipo de entrada",
+      "allTypes": "Todos los tipos",
+      "summary": "{{rows}} filas de {{documents}} notas de ingreso.",
+      "empty": "No hay entradas en ese rango.",
+      "error": "No se pudo cargar el informe."
+    },
+    "issuesAccounting": {
+      "title": "Salidas para Contabilidad",
+      "description": "Una fila por producto de cada salida, en el formato que se importa en el sistema contable. Las anuladas no se incluyen.",
+      "infoTitle": "Cómo se arma cada fila",
+      "infoBody": "AccountCode 1146002, SubAccountCode = código contable del departamento del producto, FundCode 10, FunctionCode 0000, RestrictionCode 0A, EntityValue = total de la línea en negativo, SendMemo False y Description \"N° de salida - cantidad Uds. producto\" (ej. S 3-10-26 - 58 Uds. producto).",
+      "missingCode": "Hay productos de departamentos sin código contable; en el archivo saldrán sin SubAccountCode. Cárgalo en Configuración del Sistema / Departamentos:",
+      "summary": "{{rows}} filas de {{documents}} salidas.",
+      "total": "Total:",
+      "empty": "No hay salidas en ese rango.",
+      "error": "No se pudo cargar el informe.",
+      "noDepartment": "Productos sin departamento"
+    },
+    "transfers": {
+      "title": "Transferencias de Almacén",
+      "description": "Transferencias entre almacenes propios: cantidad, producto y costo, agrupadas por transferencia.",
+      "source": "Almacén de origen",
+      "destination": "Almacén de destino",
+      "selectPrompt": "Elige los filtros para generar el reporte.",
+      "error": "No se pudo generar el reporte de transferencias."
+    },
+    "pdf": {
+      "download": "Descargar PDF"
+    },
+    "excel": {
+      "download": "Descargar Excel",
+      "downloading": "Generando Excel...",
+      "error": "No se pudo generar el Excel."
+    },
+    "title": "Reportes",
+    "filters": {
+      "warehouse": "Almacén",
+      "allWarehouses": "General (todos los almacenes)"
+    },
+    "stock": {
+      "title": "Stock - Almacén",
+      "description": "Saldo de cada producto a la fecha fin, valorizado al costo promedio. Con fecha inicio salen solo los que se movieron desde esa fecha. Los productos sin saldo no salen.",
+      "hint": "Entradas menos Salidas más Transferencias, agrupado por Categoría y Subcategoría.",
+      "warehouse": "Almacén",
+      "dateFrom": "Fecha inicio",
+      "dateTo": "Fecha fin",
+      "selectPrompt": "Selecciona un almacén para generar el reporte.",
+      "error": "No se pudo generar el reporte. Intenta de nuevo."
+    },
+    "stockByDepartment": {
+      "view": "Vista",
+      "viewDetail": "Detalle por producto",
+      "viewSummary": "Resumen por departamento",
+      "title": "Stock - Departamento",
+      "description": "Saldo de cada producto a la fecha fin, valorizado al costo promedio. Con fecha inicio salen solo los que se movieron desde esa fecha. Los productos sin saldo no salen.",
+      "hint": "Entradas menos Salidas más Transferencias, agrupado por Subcategoría y filtrable por Categoría.",
+      "warehouse": "Almacén",
+      "department": "Categoría",
+      "dateFrom": "Fecha inicio",
+      "dateTo": "Saldo al",
+      "selectPrompt": "Selecciona un almacén para generar el reporte.",
+      "error": "No se pudo generar el reporte. Intenta de nuevo."
+    },
+    "kardex": {
+      "title": "Kardex Físico Valorado",
+      "description": "Saldo inicial, Entradas, Salidas y Saldo final por producto en el período.",
+      "hint": "Valorizado al costo promedio ponderado, agrupado por Subcategoría.",
+      "warehouse": "Almacén",
+      "dateFrom": "Fecha inicio",
+      "dateTo": "Fecha fin",
+      "selectPrompt": "Selecciona un almacén para generar el reporte.",
+      "error": "No se pudo generar el reporte. Intenta de nuevo."
+    },
+    "inventoryCount": {
+      "title": "Levantamiento de Inventario",
+      "mode": "Tipo de reporte",
+      "modeTemplate": "Plantilla en blanco (para contar)",
+      "modeResult": "Resultado del conteo",
+      "descriptionTemplate": "Plantilla en blanco para contar físicamente en papel.",
+      "hintTemplate": "Código, Descripción y Cantidad de sistema ya llenos. Cantidad Física y Diferencia se llenan a mano; todavía no crea ningún levantamiento.",
+      "descriptionResult": "Cantidad de sistema vs. física y diferencia del levantamiento vigente.",
+      "hintResult": "Agrupado por Categoría y Subcategoría, en el almacén y período filtrado.",
+      "warehouse": "Almacén",
+      "dateFrom": "Fecha inicio",
+      "dateTo": "Saldo al",
+      "selectPrompt": "Selecciona un almacén para generar el reporte.",
+      "error": "No se pudo generar el reporte. Intenta de nuevo."
+    },
+    "issues": {
+      "title": "Salidas de Almacén",
+      "description": "Detalle de cada línea de Salida en el período.",
+      "hint": "No se agrupa por producto: cada fila es un movimiento individual, agrupado por Categoría y Subcategoría.",
+      "warehouse": "Almacén",
+      "dateFrom": "Fecha inicio",
+      "dateTo": "Fecha fin",
+      "selectPrompt": "Selecciona un almacén para generar el reporte.",
+      "error": "No se pudo generar el reporte. Intenta de nuevo."
+    },
+    "receipts": {
+      "title": "Ingresos de Almacén",
+      "description": "Detalle de cada línea de Entrada en el período.",
+      "hint": "No se agrupa por producto: cada fila es un movimiento individual, agrupado por Categoría y Subcategoría.",
+      "warehouse": "Almacén",
+      "dateFrom": "Fecha inicio",
+      "dateTo": "Fecha fin",
+      "selectPrompt": "Selecciona un almacén para generar el reporte.",
+      "error": "No se pudo generar el reporte. Intenta de nuevo."
+    },
+    "kardexByProduct": {
+      "allProducts": "Todos los productos",
+      "title": "Kardex por Material",
+      "description": "Ficha kardex de un producto: cada Entrada y Salida con su saldo acumulado.",
+      "hint": "No incluye Transferencias. El saldo inicial y cada fila se explican solo por Entradas y Salidas del producto en el almacén seleccionado.",
+      "product": "Producto",
+      "selectProduct": "Seleccionar producto",
+      "changeProduct": "Cambiar",
+      "warehouse": "Almacén",
+      "dateFrom": "Fecha inicio",
+      "dateTo": "Fecha fin",
+      "selectPrompt": "Selecciona un producto y un almacén para generar el kardex.",
+      "error": "No se pudo generar el reporte. Intenta de nuevo."
+    },
+    "pastorField": {
+      "title": "Campo Pastor",
+      "description": "Ficha imprimible de un pastor/cliente: sus cuentas por cobrar y su historial de entregas y depósitos.",
+      "hint": "\"Depósito\" aquí es un Pago contra una Cuenta por Cobrar, igual que en la pantalla de autoservicio del Pastor. El filtro de fecha solo afecta las tablas de Entregas y Depósitos; las Cuentas por Cobrar siempre se muestran completas.",
+      "client": "Pastor / Cliente",
+      "changeClient": "Cambiar",
+      "dateFrom": "Fecha inicio",
+      "dateTo": "Fecha fin",
+      "selectPrompt": "Selecciona un pastor o cliente para generar el reporte.",
+      "error": "No se pudo generar el reporte. Intenta de nuevo."
+    },
+    "accountReceivables": {
+      "title": "Cartera de Cuentas por Cobrar",
+      "general": "Reporte general",
+      "generatePrompt": "Elige un cliente o enciende \"Reporte general\" para ver a todos.",
+      "description": "Cartera completa de cuentas por cobrar de todos los clientes, con filtros de cliente, estado y fecha límite.",
+      "client": "Cliente",
+      "allClients": "Todos los clientes",
+      "changeClient": "Cambiar",
+      "status": "Estado",
+      "openStatuses": "Por cobrar (pendientes y retrasadas)",
+      "allStatuses": "Todos los estados",
+      "dateFrom": "Desde",
+      "dateTo": "Corte al",
+      "error": "No se pudo generar el reporte. Intenta de nuevo."
+    }
+  },
+  "transfers": {
+    "correctHint": {
+      "title": "¿Cómo se corrige una transferencia?",
+      "body": "Una transferencia no se edita: se solicita su anulación (la aprueba el Contador y los productos vuelven al almacén de origen) y se registra de nuevo bien."
+    },
+    "titleSent": "Transferencias Realizadas",
+    "titleReceived": "Transferencias Recibidas",
+    "new": "Nueva transferencia",
+    "receiverPicker": {
+      "title": "Seleccionar receptor",
+      "description": "Busca al cliente por nombre para continuar con el registro de la transferencia.",
+      "search": "Nombre",
+      "taxId": "NIT",
+      "fullName": "Nombre completo",
+      "email": "Correo",
+      "createClient": "Crear cliente"
+    },
+    "filters": {
+      "sourceWarehouse": "Almacén origen",
+      "destinationWarehouse": "Almacén destino",
+      "allWarehouses": "Todos",
+      "status": "Estado",
+      "dateFrom": "Desde",
+      "dateTo": "Hasta"
+    },
+    "columns": {
+      "statusNormal": "Normal",
+      "statusVoidPending": "Anulación pendiente",
+      "statusVoided": "Anulada",
+      "rowNumber": "No.",
+      "voucherNumber": "N° Transferencia",
+      "sourceWarehouse": "Almacén origen",
+      "destinationWarehouse": "Almacén destino",
+      "sender": "Enviado por",
+      "receiver": "Recibido por",
+      "transferDate": "Fecha",
+      "notes": "Notas",
+      "status": "Estado",
+      "statusApproved": "Aprobado",
+      "statusPending": "Pendiente de aprobación"
+    },
+    "actions": {
+      "requestVoidDisabledPending": "Ya hay una solicitud de anulación pendiente",
+      "requestVoidDisabledVoided": "Esta transferencia ya está anulada",
+      "requestVoid": "Solicitar anulación",
+      "viewDetails": "Ver detalle",
+      "print": "Imprimir",
+      "approve": "Aprobar",
+      "approveConfirmTitle": "Aprobar registro",
+      "approveConfirmMessage": "Al aprobar confirmas que revisaste este registro. Esto no modifica el stock ni el costo del producto, solo queda marcado como revisado.",
+      "approveSuccess": "Registro aprobado.",
+      "approveError": "No se pudo aprobar la transferencia."
+    },
+    "printError": "No se pudo generar el comprobante de impresión.",
+    "form": {
+      "addProduct": "Agregar producto",
+      "unitCost": "Costo Unit. (Bs.)",
+      "title": "Nueva transferencia",
+      "print": "Imprimir",
+      "sourceWarehouse": "Almacén origen",
+      "destinationWarehouse": "Almacén destino",
+      "receiver": "Receptor",
+      "changeReceiver": "Cambiar",
+      "receiverLocked": "Receptor seleccionado.",
+      "sentBy": "Enviado por",
+      "notes": "Notas",
+      "continue": "Continuar",
+      "editHeader": "Editar",
+      "lines": "Líneas",
+      "addLine": "Agregar línea",
+      "removeLine": "Eliminar",
+      "noLines": "Agrega al menos una línea.",
+      "selectProduct": "Seleccionar producto",
+      "rowNumber": "No.",
+      "available": "Disponible",
+      "product": "Producto",
+      "quantity": "Cantidad",
+      "exceedsStock": "La cantidad supera el stock disponible.",
+      "exceedsNotice": "No hay stock suficiente para guardar. Revisa la cantidad de:",
+      "exceedsNoticeItem": "{{name}} (pides {{requested}}, hay {{available}})",
+      "reservedStock": "{{count}} unidades están apartadas por una anulación o corrección de entrada pendiente. No se pueden sacar hasta que el Contador la apruebe o la rechace. El número que ves ya las descuenta.",
+      "reservedStockTitle": "Stock apartado",
+      "reservedNotice": "Algunos productos tienen unidades apartadas por anulaciones o correcciones de entrada pendientes. El stock que ves ya las descuenta y no se pueden sacar hasta que el Contador las resuelva:",
+      "unitPrice": "Precio Unit. (Bs.)",
+      "total": "Total (Bs.)",
+      "success": "Transferencia registrada correctamente.",
+      "error": "No se pudo registrar la transferencia."
+    },
+    "receiveForm": {
+      "new": "Registrar recepción",
+      "title": "Registrar transferencia recibida",
+      "destinationWarehouse": "Almacén destino",
+      "sender": "Enviado por",
+      "senderHint": "Describe quién envió esta mercadería (no forma parte de este sistema).",
+      "success": "Recepción registrada correctamente.",
+      "error": "No se pudo registrar la recepción."
+    },
+    "details": {
+      "title": "Detalle de transferencia",
+      "loading": "Cargando...",
+      "empty": "Esta transferencia no tiene líneas.",
+      "rowNumber": "N°",
+      "product": "Producto",
+      "quantity": "Cantidad",
+      "unitCost": "Costo unitario (Bs.)",
+      "unitPrice": "Costo unitario (Bs.)",
+      "subtotal": "Subtotal (Bs.)",
+      "workOrder": "Orden de trabajo",
+      "detail": "Detalle",
+      "grandTotal": "Total general (Bs.)",
+      "totalQuantity": "Total de unidades",
+      "summary": "{{count}} productos",
+      "pendingNotice": "Este registro todavía no fue revisado. Esta transferencia recibida es solo un registro informativo: nunca modifica el stock ni el costo del producto."
+    }
+  },
+  "clients": {
+    "title": "Clientes",
+    "new": "Nuevo cliente",
+    "portalAccess": {
+      "grant": "Otorgar acceso al portal",
+      "error": "No se pudo otorgar el acceso.",
+      "grantedTitle": "Acceso otorgado",
+      "grantedMessage": "Se otorgó acceso al portal a \"{{name}}\".",
+      "username": "Usuario",
+      "temporaryPassword": "Contraseña temporal",
+      "manualDeliveryNote": "Todavía no enviamos esto por correo automáticamente. Cópiala y entrégasela al pastor de forma manual.",
+      "reusedAccountNote": "Ya existía una cuenta con este correo, se vinculó directamente sin crear una nueva."
+    },
+    "filters": {
+      "search": "Buscar por nombre",
+      "district": "Distrito",
+      "status": "Estado",
+      "active": "Activo",
+      "inactive": "Inactivo"
+    },
+    "columns": {
+      "taxId": "Carnet de Identidad",
+      "name": "Apellidos y Nombres",
+      "email": "Correo",
+      "mobilePhone": "Celular",
+      "status": "Estado"
+    },
+    "actions": {
+      "edit": "Editar",
+      "delete": "Eliminar"
+    },
+    "form": {
+      "churchTaken": "Ya tiene pastor: {{name}}",
+      "districtTaken": "Ya tiene pastor: {{name}}",
+      "taxIdTaken": "Ya registrado: {{name}}",
+      "newTitle": "Nuevo cliente",
+      "editTitle": "Editar cliente",
+      "name": "Apellidos y Nombres",
+      "documentType": "Tipo Documento",
+      "taxId": "Carnet de Identidad",
+      "complement": "Complemento",
+      "complementHint": "Solo aplica si el tipo de documento es NIT.",
+      "specialCase": "Casos Especiales",
+      "specialCaseNone": "Ninguna",
+      "specialCasePlaceholder": "Elige un caso especial",
+      "specialCaseEmpty": "No hay casos especiales registrados en el sistema. Pide al administrador que los cargue, o vuelve atrás y registra un cliente nuevo.",
+      "email": "Correo",
+      "mobilePhone": "Celular",
+      "mobilePhoneInvalid": "El celular no puede contener letras.",
+      "district": "Distrito",
+      "church": "Iglesia",
+      "isActive": "Activo",
+      "isPastor": "Es Pastor",
+      "success": "Cliente guardado correctamente.",
+      "successWithSupplier": "Cliente guardado correctamente. También se registró como Proveedor.",
+      "error": "No se pudo guardar el cliente.",
+      "continue": "Continuar",
+      "editDecisions": "Editar",
+      "choiceNew": "Cliente nuevo",
+      "choiceLink": "Ya existe como Proveedor",
+      "choiceSpecial": "Caso especial",
+      "back": "Atrás",
+      "linkSectionTitle": "¿Es también Proveedor?",
+      "linkSectionHint": "Un Proveedor y un Cliente pueden ser la misma persona o empresa. Si los vinculas o registras aquí, comparten el mismo Nombre, NIT, Correo y Teléfono: al editarlos en un lado, se actualizan también en el otro.",
+      "linkExistingSupplier": "¿Ya existe como Proveedor? Selecciona para vincular",
+      "linkedToSupplier": "Se vinculará con el Proveedor \"{{name}}\": mismo Nombre, NIT, Correo y Teléfono.",
+      "unlink": "Quitar vínculo",
+      "alsoSupplier": "También registrado como Proveedor: \"{{name}}\"",
+      "alsoRegisterAsSupplier": "También registrar como Proveedor",
+      "supplierCountry": "País (Proveedor)",
+      "supplierLegalName": "Razón Social (Proveedor)"
+    },
+    "delete": {
+      "title": "Eliminar cliente",
+      "message": "¿Seguro que deseas eliminar a \"{{name}}\"? Esta acción no se puede deshacer.",
+      "success": "Cliente eliminado correctamente.",
+      "error": "No se pudo eliminar el cliente."
+    }
+  },
+  "pastors": {
+    "title": "Pastores",
+    "description": "Clientes marcados como Pastor: edítalos, otorga su acceso al portal o resetea su contraseña.",
+    "empty": "No hay pastores registrados.",
+    "filters": {
+      "access": "Acceso al portal"
+    },
+    "columns": {
+      "access": "Acceso al portal",
+      "accessGranted": "Con acceso",
+      "accessPending": "Sin acceso"
+    },
+    "actions": {
+      "resetPassword": "Resetear contraseña"
+    },
+    "resetConfirm": {
+      "title": "Resetear contraseña",
+      "message": "Se generará una nueva contraseña temporal para \"{{name}}\" y la anterior dejará de funcionar. ¿Continuar?"
+    },
+    "resetSuccess": {
+      "title": "Contraseña reseteada",
+      "message": "Se generó una nueva contraseña temporal para \"{{name}}\"."
+    },
+    "resetError": "No se pudo resetear la contraseña."
+  },
+  "suppliers": {
+    "title": "Proveedores",
+    "new": "Nuevo proveedor",
+    "filters": {
+      "search": "Buscar por nombre",
+      "country": "País",
+      "status": "Estado",
+      "active": "Activo",
+      "inactive": "Inactivo"
+    },
+    "columns": {
+      "code": "Código",
+      "legalName": "Razón Social",
+      "taxId": "NIT",
+      "country": "País",
+      "email": "Email",
+      "status": "Estado",
+      "name": "Nombre"
+    },
+    "actions": {
+      "edit": "Editar",
+      "delete": "Eliminar"
+    },
+    "form": {
+      "alreadyClientHint": "Ya está registrado en Clientes como \"{{name}}\".",
+      "clientHint": "Si eliges Sí, también se registra en Clientes con los mismos datos.",
+      "clientQuestion": "¿También es cliente?",
+      "clientSectionTitle": "Cliente",
+      "churchHint": "Solo indica a qué distrito e iglesia pertenece este proveedor. No lo registra como cliente.",
+      "churchQuestion": "¿Es miembro de la Iglesia Adventista?",
+      "churchSectionTitle": "Iglesia",
+      "alreadyClient": "Ya está registrado como Cliente",
+      "alsoClientHint": "Se registra además como Cliente con el mismo Nombre, NIT, Correo, Teléfono e iglesia.",
+      "alsoClientQuestion": "¿También es cliente?",
+      "isAdventistHint": "Se guarda su distrito e iglesia como proveedor.",
+      "no": "No",
+      "yes": "Sí",
+      "isAdventist": "¿Es adventista?",
+      "newTitle": "Nuevo proveedor",
+      "editTitle": "Editar proveedor",
+      "name": "Nombre del contacto",
+      "code": "Código",
+      "legalName": "Razón social",
+      "taxId": "NIT",
+      "taxIdTaken": "Este NIT ya está registrado con otro proveedor o cliente.",
+      "country": "País",
+      "mobilePhone": "Celular",
+      "mobilePhoneInvalid": "El celular no puede contener letras.",
+      "email": "Correo",
+      "address": "Dirección",
+      "notes": "Notas",
+      "isActive": "Activo",
+      "success": "Proveedor guardado correctamente.",
+      "successWithClient": "Proveedor guardado correctamente. También se registró como Cliente.",
+      "error": "No se pudo guardar el proveedor.",
+      "continue": "Continuar",
+      "editDecisions": "Editar",
+      "choiceNew": "Proveedor nuevo",
+      "choiceLink": "Copiar datos de un Cliente",
+      "back": "Atrás",
+      "linkSectionTitle": "Iglesia y cliente",
+      "linkSectionHint": "Si es adventista se registra su distrito e iglesia. Queda también como Cliente con el mismo Nombre, NIT, Correo y Teléfono.",
+      "linkExistingClient": "¿Ya existe como Cliente? Selecciona para vincular",
+      "linkedToClient": "Se vinculará con el Cliente \"{{name}}\": mismo Nombre, NIT, Correo y Teléfono.",
+      "unlink": "Quitar vínculo",
+      "alsoClient": "También registrado como Cliente: \"{{name}}\"",
+      "alsoRegisterAsClient": "También registrar como Cliente",
+      "clientDistrict": "Distrito",
+      "clientChurch": "Iglesia"
+    },
+    "delete": {
+      "title": "Eliminar proveedor",
+      "message": "¿Seguro que deseas eliminar a \"{{name}}\"? Esta acción no se puede deshacer.",
+      "success": "Proveedor eliminado correctamente.",
+      "error": "No se pudo eliminar el proveedor."
+    }
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "welcomeTitle": "Bienvenido de nuevo",
+    "welcomeDescription": "Registra la asistencia escaneando el QR del carnet, rápido y sin duplicados.",
+    "usernameOrEmail": "Usuario o correo",
+    "password": "Contraseña",
+    "submit": "Entrar",
+    "error": "No se pudo iniciar sesión."
+  },
+  "pendingReceipts": {
+    "title": "Ingresos pendientes de factura",
+    "subtitle": "Material que llegó antes que su factura. No cuenta en el stock hasta que registres su factura: ahí se vuelve una entrada normal.",
+    "new": "Registrar material sin factura",
+    "print": "Imprimir lista",
+    "printNote": "Imprimir nota",
+    "joinInvoice": "Registrar factura",
+    "selectHint": "Marca las notas que cubre la factura (del mismo almacén) y pulsa Unir factura.",
+    "selectNote": "Marcar la nota {{note}}",
+    "empty": "No hay notas con estos filtros.",
+    "loadError": "No se pudieron cargar las notas",
+    "actionError": "No se pudo completar",
+    "notFound": "No se encontró la nota.",
+    "receivedOn": "Recibido el {{date}}",
+    "createdBy": "registró {{name}}",
+    "validatedAs": "Entrada {{receipt}} · Factura {{invoice}}",
+    "issueAs": "Salida {{issue}}",
+    "deliveries": "Material que ya salió",
+    "deliver": "Sacar material",
+    "void": "Anular nota",
+    "voidDelivery": "Anular esta salida",
+    "voidTitle": "Anular nota",
+    "voidMessage": "¿Anular la nota {{note}}? No se podrá unir a una factura.",
+    "voidDeliveryTitle": "Anular salida",
+    "voidDeliveryMessage": "¿Anular esta salida de la nota {{note}}? El material vuelve a quedar en la nota.",
+    "voided": "Nota anulada",
+    "deliveryVoided": "Salida anulada",
+    "filters": {
+      "warehouse": "Almacén",
+      "allWarehouses": "Todos",
+      "status": "Estado",
+      "noteNumber": "N° de nota",
+      "search": "Buscar"
+    },
+    "status": {
+      "pendiente": "Esperando factura",
+      "validado": "Factura registrada",
+      "anulado": "Anulada",
+      "all": "Todas"
+    },
+    "columns": {
+      "code": "Código",
+      "material": "Material",
+      "received": "Llegó",
+      "delivered": "Ya salió",
+      "remaining": "Queda"
+    },
+    "form": {
+      "title": "Material sin factura",
+      "hint": "Anota lo que llegó. No cuenta en el stock ni en los reportes hasta unirle la factura.",
+      "warehouse": "Almacén",
+      "receivedDate": "Fecha de recepción",
+      "receivedDateHint": "El día que llegó el material: con esta fecha entra al unir la factura.",
+      "supplier": "Quién lo envió",
+      "supplierHint": "Opcional: el proveedor definitivo es el de la factura.",
+      "changeSupplier": "Cambiar",
+      "description": "Observación",
+      "descriptionPlaceholder": "Ej. llegaron 60 de 70, el resto llega después",
+      "lines": "Materiales recibidos",
+      "addProduct": "Agregar material",
+      "noLines": "Agrega los materiales que llegaron y su cantidad.",
+      "removeLine": "Quitar material",
+      "save": "Guardar",
+      "saving": "Guardando…",
+      "saveAndPrint": "Guardar e imprimir",
+      "success": "Nota registrada",
+      "error": "No se pudo guardar la nota"
+    },
+    "delivery": {
+      "title": "Sacar material de la nota {{note}}",
+      "hint": "Para entregar a un pastor o cliente material que todavía no tiene factura. Se descuenta del stock cuando registres la factura de la nota.",
+      "date": "Fecha de salida",
+      "issueType": "Tipo de salida",
+      "client": "Cliente o pastor",
+      "lines": "Qué material sale",
+      "quantity": "Cantidad que sale",
+      "all": "Todo",
+      "exceeds": "Una cantidad supera lo que queda de la nota.",
+      "noClient": "Salida",
+      "save": "Guardar salida",
+      "success": "Salida registrada",
+      "error": "No se pudo guardar la salida",
+      "notPending": "La nota ya no está pendiente."
+    },
+    "validate": {
+      "title": "Registrar factura de",
+      "hint": "Llena los datos de la factura y el costo de cada material. Al guardar, la nota se vuelve una entrada normal.",
+      "purchaseType": "Tipo de compra",
+      "supplier": "Proveedor de la factura",
+      "nit": "NIT",
+      "ci": "CI",
+      "invoiceNumber": "N° de factura",
+      "documentNumber": "N° de documento",
+      "purchaseDate": "Fecha de compra",
+      "invoiceTotal": "Valor total de la compra",
+      "lines": "Costo de cada material",
+      "linesHint": "Escribe el costo unitario de la factura. Si la factura dice otra cantidad, corrígela.",
+      "note": "Nota",
+      "quantity": "Cantidad (factura)",
+      "unitPrice": "Costo unitario",
+      "subtotal": "Total",
+      "sum": "Total",
+      "mismatch": "La suma de los productos ({{lines}}) no coincide con el valor total de la compra ({{invoice}}).",
+      "linesMissing": "Falta el precio de algún material, o una cantidad es menor a lo ya entregado.",
+      "save": "Guardar factura",
+      "success": "Factura registrada: la nota ya es una entrada",
+      "error": "No se pudo registrar la factura",
+      "nothing": "No hay notas pendientes para unir.",
+      "otherNotes": "¿Esta factura también cubre otras notas?",
+      "otherNotesHint": "Si la misma factura trae material de otras notas de este almacén, márcalas aquí."
+    },
+    "pendingDays": "Pendiente hace {{count}} días",
+    "pendingOneDay": "Pendiente hace 1 día"
+  },
+  "profile": {
+    "title": "Mi perfil",
+    "fullName": "Nombre",
+    "username": "Usuario",
+    "email": "Correo",
+    "roles": "Roles"
+  },
+  "scanner": {
+    "title": "Escanear asistencia",
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "flashOn": "Linterna",
+    "flashOff": "Apagar luz",
+    "switchCamera": "Cambiar cámara",
+    "lastRead": "Última lectura",
+    "waiting": "Apunta la cámara a un código QR.",
+    "recent": "Lecturas anteriores",
+    "retry": "Reintentar",
+    "state": {
+      "starting": "Encendiendo la cámara…",
+      "scanning": "",
+      "paused": "Escaneo en pausa.",
+      "denied": "No hay permiso para usar la cámara. Permítelo en la configuración del navegador y reintenta.",
+      "no-camera": "Este dispositivo no tiene cámara disponible.",
+      "insecure": "La cámara solo funciona con conexión segura (HTTPS).",
+      "error": "No se pudo encender la cámara."
+    },
+    "session": "Sesión",
+    "chooseSession": "Elige la sesión",
+    "chooseSessionFirst": "Elige la sesión para empezar a registrar.",
+    "noOpenSessions": "No hay sesiones abiertas. Crea o abre una en Eventos.",
+    "checking": "Verificando…",
+    "count": "{{count}} asistentes",
+    "registeredAt": "Registrado a las {{time}}",
+    "alreadyAt": "Ya había marcado a las {{time}}. No se duplicó.",
+    "outcome": {
+      "Registered": "Asistencia registrada",
+      "AlreadyRegistered": "Ya registrado",
+      "UnknownCard": "Carnet no encontrado",
+      "InvalidCode": "No es un carnet válido",
+      "Error": "No se pudo registrar"
+    },
+    "hint": {
+      "UnknownCard": "El código es válido pero no pertenece a ninguna persona del sistema.",
+      "InvalidCode": "Este QR no es un carnet de AttendScan.",
+      "Error": "Sin conexión con el servidor. Vuelve a escanear el carnet."
+    }
+  },
+  "attendance": {
+    "title": "Asistencia",
+    "refresh": "Actualizar",
+    "session": "Sesión",
+    "chooseSession": "Elige la sesión",
+    "total": "Asistentes",
+    "noSessions": "Todavía no hay sesiones. Créalas en Eventos.",
+    "empty": "Nadie registrado en esta sesión todavía.",
+    "filters": {
+      "search": "Buscar por nombre o código"
+    },
+    "columns": {
+      "time": "Hora",
+      "name": "Nombre",
+      "cardCode": "Código del carnet",
+      "district": "Distrito",
+      "delegateType": "Tipo"
+    }
+  },
+  "persons": {
+    "title": "Personas",
+    "new": "Nueva persona",
+    "filters": {
+      "search": "Buscar por nombre, distrito o código",
+      "delegateType": "Tipo de delegado"
+    },
+    "columns": {
+      "cardCode": "Código del carnet",
+      "paternal": "Ap. paterno",
+      "maternal": "Ap. materno",
+      "givenNames": "Nombres",
+      "district": "Distrito",
+      "delegateType": "Tipo"
+    },
+    "actions": {
+      "edit": "Editar",
+      "qr": "Ver QR"
+    },
+    "form": {
+      "newTitle": "Nueva persona",
+      "editTitle": "Editar persona",
+      "cardCode": "Código del carnet",
+      "cardCodeHint": "Es permanente: está impreso en el carnet y nunca cambia.",
+      "newCardHint": "El código del carnet se genera al guardar y no se puede cambiar después.",
+      "success": "Persona guardada.",
+      "error": "No se pudo guardar la persona.",
+      "paternal": "Apellido paterno",
+      "maternal": "Apellido materno",
+      "givenNames": "Nombres",
+      "region": "Región",
+      "district": "Distrito",
+      "church": "Iglesia",
+      "position": "Función",
+      "delegateType": "Tipo de delegado",
+      "listNumber": "N° en la lista",
+      "age": "Edad",
+      "gender": "Género",
+      "male": "M",
+      "female": "F"
+    },
+    "count": "{{count}} personas",
+    "import": "Importar Excel",
+    "qrZip": "Descargar todos los QR",
+    "qrZipDownloading": "Preparando…",
+    "qrZipError": "No se pudieron descargar los QR."
+  },
+  "events": {
+    "title": "Eventos",
+    "new": "Nuevo evento",
+    "filters": {
+      "search": "Buscar evento",
+      "status": "Estado",
+      "active": "Activo",
+      "inactive": "Inactivo"
+    },
+    "columns": {
+      "name": "Evento",
+      "startDate": "Desde",
+      "endDate": "Hasta",
+      "status": "Estado"
+    },
+    "actions": {
+      "sessions": "Sesiones",
+      "edit": "Editar",
+      "delete": "Eliminar"
+    },
+    "form": {
+      "newTitle": "Nuevo evento",
+      "editTitle": "Editar evento",
+      "name": "Nombre",
+      "description": "Descripción",
+      "startDate": "Fecha de inicio",
+      "endDate": "Fecha de fin",
+      "isActive": "Activo",
+      "success": "Evento guardado.",
+      "error": "No se pudo guardar el evento."
+    },
+    "delete": {
+      "title": "Eliminar evento",
+      "message": "¿Eliminar el evento {{name}}?",
+      "success": "Evento eliminado.",
+      "error": "No se pudo eliminar el evento."
+    }
+  },
+  "sessions": {
+    "title": "Sesiones de {{event}}",
+    "hint": "Cada persona marca asistencia una sola vez por sesión.",
+    "new": "Nueva sesión",
+    "empty": "Este evento no tiene sesiones.",
+    "open": "Abierta",
+    "closed": "Cerrada",
+    "columns": {
+      "name": "Sesión",
+      "date": "Fecha",
+      "status": "Estado",
+      "attendance": "Asistentes"
+    },
+    "actions": {
+      "edit": "Editar",
+      "delete": "Eliminar"
+    },
+    "form": {
+      "newTitle": "Nueva sesión",
+      "editTitle": "Editar sesión",
+      "name": "Nombre",
+      "namePlaceholder": "Ej. Día 1 - Mañana",
+      "date": "Fecha",
+      "isOpen": "Abierta (acepta escaneos)",
+      "success": "Sesión guardada.",
+      "error": "No se pudo guardar la sesión."
+    },
+    "delete": {
+      "title": "Eliminar sesión",
+      "message": "¿Eliminar la sesión {{name}}?",
+      "success": "Sesión eliminada.",
+      "error": "No se pudo eliminar la sesión."
+    }
+  },
+  "personImport": {
+    "title": "Importar lista de personas",
+    "hint": "Sube el Excel de la lista (names_revisado.xlsx). Primero se muestra una vista previa; no se guarda nada hasta que confirmes.",
+    "choose": "Elegir el archivo Excel (.xlsx)",
+    "change": "elegir otro",
+    "reading": "Leyendo el Excel…",
+    "commit": "Importar y generar carnets",
+    "ready": "Todo correcto: se crearán {{count}} personas, cada una con su código de carnet.",
+    "hasErrors": "Hay {{count}} filas con error. Corrige el Excel y vuelve a subirlo: no se importa nada mientras haya errores.",
+    "nothingNew": "Todas las personas de este Excel ya están cargadas. No hay nada nuevo que importar.",
+    "done": "Listo: se importaron {{count}} personas con su código de carnet.",
+    "success": "{{count}} personas importadas.",
+    "error": "No se pudo importar el Excel.",
+    "total": "Filas",
+    "status": {
+      "New": "Nuevas",
+      "Existing": "Ya existen",
+      "Error": "Con error"
+    },
+    "columns": {
+      "row": "Fila",
+      "status": "Estado",
+      "name": "Nombre",
+      "district": "Distrito",
+      "detail": "Código / detalle"
+    }
+  },
+  "personQr": {
+    "title": "QR del carnet",
+    "download": "Descargar PNG",
+    "error": "No se pudo cargar el QR.",
+    "hint": "El QR contiene solo el código del carnet. Es permanente: no vence y no cambia."
+  }
+}

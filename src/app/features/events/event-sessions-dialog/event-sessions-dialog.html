@@ -1,0 +1,38 @@
+<app-dialog
+  [title]="'sessions.title' | translate: { event: data.event.name }"
+  size="large"
+  [saveDisabled]="false"
+  [showCancel]="false"
+  [saveLabel]="'dialog.close' | translate"
+  (save)="close()"
+  (cancel)="close()"
+>
+  <div class="flex flex-col gap-4">
+    <div class="flex items-center justify-between gap-2">
+      <p class="text-sm text-muted-foreground">{{ 'sessions.hint' | translate }}</p>
+      <button
+        type="button"
+        class="shrink-0 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90"
+        (click)="openForm(null)"
+      >
+        {{ 'sessions.new' | translate }}
+      </button>
+    </div>
+
+    @if (errorCode()) {
+      <div class="rounded-lg border border-border">
+        <app-error-state [code]="errorCode()!" />
+      </div>
+    } @else {
+      <app-table
+        [columns]="columns()"
+        [rows]="rows()"
+        [actions]="actions()"
+        [totalRecords]="rows().length"
+        [pageSize]="50"
+        [emptyMessage]="'sessions.empty' | translate"
+        [loading]="loading()"
+      />
+    }
+  </div>
+</app-dialog>
