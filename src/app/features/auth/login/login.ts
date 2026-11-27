@@ -8,10 +8,11 @@ import { LanguageService } from '../../../core/i18n/language.service';
 import { ToastService } from '../../../core/toast/toast.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 import { Input as AppInput } from '../../../shared/components/input/input';
+import { InstallApp } from '../../../shared/components/install-app/install-app';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, AppInput, TranslatePipe],
+  imports: [ReactiveFormsModule, AppInput, TranslatePipe, InstallApp],
   templateUrl: './login.html',
 })
 export class Login {

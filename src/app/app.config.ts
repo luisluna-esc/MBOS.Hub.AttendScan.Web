@@ -22,7 +22,8 @@ export const appConfig: ApplicationConfig = {
     // PWA: el service worker solo corre en el build de producción (en `ng serve` estorba al recargar).
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),
-      registrationStrategy: 'registerWhenStable:30000',
+      // De inmediato: sin service worker registrado, Chrome no ofrece instalar la app.
+      registrationStrategy: 'registerImmediately',
     }),
   ]
 };

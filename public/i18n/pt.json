@@ -2454,5 +2454,19 @@
     "download": "Baixar PNG",
     "error": "Não foi possível carregar o QR.",
     "hint": "O QR contém apenas o código da carteirinha. É permanente: não vence e não muda."
+  },
+  "install": {
+    "title": "Instale o AttendScan",
+    "subtitle": "Abra como um app, na sua tela inicial.",
+    "button": "Instalar app",
+    "ios": {
+      "step1": "Abra esta página no Safari.",
+      "step2": "Toque no botão Compartilhar (o quadrado com a seta para cima).",
+      "step3": "Escolha «Adicionar à Tela de Início» e toque em «Adicionar»."
+    },
+    "android": {
+      "step1": "Se abriu o link pelo WhatsApp ou outro app: menu ⋮ → «Abrir no Chrome».",
+      "step2": "No Chrome: menu ⋮ → «Instalar app» (ou «Adicionar à tela inicial»)."
+    }
   }
 }

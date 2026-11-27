@@ -2454,5 +2454,19 @@
     "download": "Download PNG",
     "error": "Could not load the QR.",
     "hint": "The QR contains only the card code. It is permanent: it never expires or changes."
+  },
+  "install": {
+    "title": "Install AttendScan",
+    "subtitle": "Open it like an app, from your home screen.",
+    "button": "Install app",
+    "ios": {
+      "step1": "Open this page in Safari.",
+      "step2": "Tap the Share button (the square with the up arrow).",
+      "step3": "Choose “Add to Home Screen” and tap “Add”."
+    },
+    "android": {
+      "step1": "If you opened the link from WhatsApp or another app: menu ⋮ → “Open in Chrome”.",
+      "step2": "In Chrome: menu ⋮ → “Install app” (or “Add to Home screen”)."
+    }
   }
 }

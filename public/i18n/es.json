@@ -2454,5 +2454,19 @@
     "download": "Descargar PNG",
     "error": "No se pudo cargar el QR.",
     "hint": "El QR contiene solo el código del carnet. Es permanente: no vence y no cambia."
+  },
+  "install": {
+    "title": "Instala AttendScan",
+    "subtitle": "Ábrela como una app, desde tu pantalla de inicio.",
+    "button": "Instalar app",
+    "ios": {
+      "step1": "Abre esta página en Safari.",
+      "step2": "Toca el botón Compartir (el cuadrado con la flecha hacia arriba).",
+      "step3": "Elige «Agregar a inicio» y toca «Agregar»."
+    },
+    "android": {
+      "step1": "Si abriste el enlace desde WhatsApp u otra app: menú ⋮ → «Abrir en Chrome».",
+      "step2": "En Chrome: menú ⋮ → «Instalar aplicación» (o «Agregar a pantalla principal»)."
+    }
   }
 }

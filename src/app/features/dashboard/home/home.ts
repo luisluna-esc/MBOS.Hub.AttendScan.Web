@@ -2,11 +2,12 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
 import { Icon } from '../../../shared/components/icon/icon';
+import { InstallApp } from '../../../shared/components/install-app/install-app';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-home',
-  imports: [TranslatePipe, Icon, RouterLink],
+  imports: [TranslatePipe, Icon, RouterLink, InstallApp],
   templateUrl: './home.html',
 })
 export class Home {
