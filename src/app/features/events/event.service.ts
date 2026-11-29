@@ -81,6 +81,9 @@ export class EventService {
       .map((session) => ({
         eventSessionId: session.eventSessionId,
         isOpen: session.isOpen,
+        eventName: eventNames.get(session.eventId)!,
+        sessionName: session.name,
+        sessionDate: session.sessionDate,
         label: `${eventNames.get(session.eventId)} · ${session.name} (${formatCalendarDate(session.sessionDate)})`,
       }));
   }

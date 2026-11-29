@@ -1,13 +1,9 @@
-import { NgTemplateOutlet } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, computed, effect, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
-import { AuthService } from '../../../core/auth/auth.service';
+import { formatCalendarDate } from '../../../core/dates/calendar-date';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { ErrorState } from '../../../shared/components/error-state/error-state';
-import { Icon } from '../../../shared/components/icon/icon';
-import { InstallApp } from '../../../shared/components/install-app/install-app';
 import { Select, SelectOption } from '../../../shared/components/select/select';
 import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
@@ -16,80 +12,165 @@ import { EventService } from '../../events/event.service';
 import { DashboardData, DashboardGroup } from '../dashboard.models';
 import { DashboardService } from '../dashboard.service';
 
-/** Misma sesión que se eligió en el escáner, así el resumen muestra lo que se está tomando. */
+/** Misma sesión que se eligió en el escáner, así el tablero muestra lo que se está tomando. */
 const SESSION_STORAGE_KEY = 'scanSessionId';
-/** Con una sesión elegida, el resumen se actualiza solo mientras la pantalla está a la vista. */
-const REFRESH_MS = 30_000;
-/** Valor de la opción "Solo personas" en el select de sesión. */
+/** Cada cuánto se vuelven a pedir las cifras mientras hay una sesión elegida. */
+const REFRESH_MS = 10_000;
+/** Valor de la opción "Solo inscritos" en el select de sesión. */
 const NO_SESSION = 'none';
+/**
+ * En pantalla completa todo el tablero (que está en rem) se escala con la pantalla: entra sin
+ * barra de desplazamiento en un proyector 16:9, sea 1280×720 o 1920×1080.
+ */
+const SCREEN_FONT_SIZE = 'max(9px, min(1.111vw, 1.975vh))';
+/** Circunferencia del anillo de avance (radio 52 en un viewBox de 120). */
+const RING_LENGTH = 2 * Math.PI * 52;
 
-export interface BarRow {
+export interface Meter {
+  key: string;
   label: string;
   total: number;
   attended: number | null;
-  /** Ancho de la barra, 0-100. */
-  percent: number;
-  /** Texto a la derecha: "12 de 147 · 8%" o "147". */
-  value: string;
+  /** 0-100: con sesión, llegaron/esperados; sin sesión, tamaño frente al grupo mayor. */
+  fill: number;
 }
 
 @Component({
   selector: 'app-home',
-  imports: [FormsModule, NgTemplateOutlet, RouterLink, TranslatePipe, Icon, InstallApp, Select, Skeleton, ErrorState],
+  imports: [FormsModule, TranslatePipe, Select, Skeleton, ErrorState],
   templateUrl: './home.html',
+  host: { '(document:keydown.escape)': 'exitScreen()' },
 })
 export class Home {
-  private readonly authService = inject(AuthService);
   private readonly dashboardService = inject(DashboardService);
   private readonly eventService = inject(EventService);
   private readonly languageService = inject(LanguageService);
 
-  /** Se saluda con el nombre real: el username muchas veces es el mismo correo. */
-  protected readonly username = computed(() => {
-    const session = this.authService.session();
-    return session?.fullName || session?.username || '';
-  });
+  /** `/?pantalla=1` abre directamente en modo proyección. */
+  readonly pantalla = input<string>();
 
+  protected readonly ringLength = RING_LENGTH;
+  protected readonly presenting = signal(false);
   protected readonly sessions = signal<SessionOption[]>([]);
   protected readonly sessionId = signal<string | null>(null);
   protected readonly data = signal<DashboardData | null>(null);
-  protected readonly loading = signal(true);
   protected readonly errorCode = signal<number | null>(null);
+  /** La última actualización falló: se siguen mostrando las cifras anteriores. */
+  protected readonly offline = signal(false);
+  protected readonly updatedAt = signal('');
+  protected readonly clock = signal(time(false));
 
-  /** Primera opción: volver al resumen sin asistencia (el select no tiene "limpiar"). */
+  private request = 0;
+  private wakeLock: { release(): Promise<void> } | null = null;
+
   protected readonly sessionOptions = computed<SelectOption[]>(() => [
     { value: NO_SESSION, label: this.languageService.t('home.dashboard.noSession') },
     ...this.sessions().map((s) => ({ value: String(s.eventSessionId), label: s.label })),
   ]);
-  protected readonly hasSession = computed(() => this.data()?.attended != null);
-
-  protected readonly attendedPercent = computed(() => {
-    const d = this.data();
-    return d && d.attended != null && d.totalPersons ? Math.round((d.attended / d.totalPersons) * 100) : 0;
+  protected readonly session = computed(
+    () => this.sessions().find((s) => String(s.eventSessionId) === this.sessionId()) ?? null
+  );
+  protected readonly title = computed(() => this.session()?.eventName ?? this.sessions()[0]?.eventName ?? 'AttendScan');
+  protected readonly subtitle = computed(() => {
+    const s = this.session();
+    return s
+      ? `${s.sessionName} · ${formatCalendarDate(s.sessionDate)}`
+      : this.languageService.t('home.dashboard.registered');
   });
+  protected readonly hasSession = computed(() => this.data()?.attended != null);
+  protected readonly percent = computed(() => percentOf(this.data()?.attended ?? 0, this.data()?.totalPersons ?? 0));
+  protected readonly percentLabel = computed(() => formatPercent(this.percent()));
 
-  protected readonly men = computed(() => this.group(this.data()?.byGender, 'M'));
-  protected readonly women = computed(() => this.group(this.data()?.byGender, 'F'));
-  protected readonly noGender = computed(() => this.group(this.data()?.byGender, ''));
-
-  protected readonly genderRows = computed(() =>
-    this.rows(this.data()?.byGender ?? [], (key) =>
-      this.languageService.t(key === 'M' ? 'home.dashboard.men' : key === 'F' ? 'home.dashboard.women' : 'home.dashboard.noGender')
+  protected readonly genders = computed(() =>
+    this.meters(this.data()?.byGender.filter((g) => g.key !== '') ?? [], (key) =>
+      this.languageService.t(key === 'M' ? 'home.dashboard.men' : 'home.dashboard.women')
     )
   );
-  protected readonly typeRows = computed(() => this.rows(this.data()?.byDelegateType ?? [], (key) => key || this.languageService.t('home.dashboard.noType')));
-  protected readonly regionRows = computed(() =>
-    this.rows(this.data()?.byRegion ?? [], (key) => key || this.languageService.t('home.dashboard.noRegion'))
+  protected readonly noGender = computed(() => this.data()?.byGender.find((g) => g.key === '') ?? null);
+  protected readonly types = computed(() =>
+    this.meters(this.data()?.byDelegateType ?? [], (key) => key || this.languageService.t('home.dashboard.noType'))
   );
+  /** Columnas por región; la altura de cada columna es proporcional a sus inscritos. */
+  protected readonly regions = computed(() => {
+    const groups = this.data()?.byRegion ?? [];
+    const max = Math.max(1, ...groups.map((g) => g.total));
+    return groups.map((g) => ({
+      key: g.key,
+      label: g.key
+        ? g.key.replace('REGIÓN', this.languageService.t('home.dashboard.region'))
+        : this.languageService.t('home.dashboard.others'),
+      total: g.total,
+      attended: g.attended,
+      height: (g.total / max) * 100,
+      fill: g.attended == null ? 100 : percentOf(g.attended, g.total),
+    }));
+  });
 
   constructor() {
     void this.init();
-    const timer = setInterval(() => {
-      if (this.sessionId() && document.visibilityState === 'visible') {
-        void this.load(false);
+
+    const clockTimer = setInterval(() => this.clock.set(time(false)), 1000);
+    const dataTimer = setInterval(() => {
+      if (document.visibilityState === 'visible' && (this.sessionId() || this.offline())) {
+        void this.load();
       }
     }, REFRESH_MS);
-    inject(DestroyRef).onDestroy(() => clearInterval(timer));
+
+    // Salir de la pantalla completa (Esc, F11) también sale del modo proyección.
+    const onFullscreenChange = () => {
+      if (!document.fullscreenElement) {
+        this.exitScreen();
+      }
+    };
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+
+    effect(() => {
+      if (this.pantalla() === '1') {
+        this.presenting.set(true);
+      }
+    });
+    effect(() => {
+      document.documentElement.style.fontSize = this.presenting() ? SCREEN_FONT_SIZE : '';
+    });
+
+    inject(DestroyRef).onDestroy(() => {
+      clearInterval(clockTimer);
+      clearInterval(dataTimer);
+      document.removeEventListener('fullscreenchange', onFullscreenChange);
+      document.documentElement.style.fontSize = '';
+      void this.wakeLock?.release().catch(() => undefined);
+    });
+  }
+
+  protected enterScreen(): void {
+    this.presenting.set(true);
+    // Ambos son opcionales: sin pantalla completa (iPhone) igual se oculta el menú.
+    void document.documentElement.requestFullscreen?.().catch(() => undefined);
+    void this.keepAwake();
+  }
+
+  protected exitScreen(): void {
+    if (!this.presenting()) {
+      return;
+    }
+    this.presenting.set(false);
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => undefined);
+    }
+    void this.wakeLock?.release().catch(() => undefined);
+    this.wakeLock = null;
+  }
+
+  /** Que la computadora del proyector no apague la pantalla durante el evento. */
+  private async keepAwake(): Promise<void> {
+    try {
+      const nav = navigator as Navigator & {
+        wakeLock?: { request(type: 'screen'): Promise<{ release(): Promise<void> }> };
+      };
+      this.wakeLock = (await nav.wakeLock?.request('screen')) ?? null;
+    } catch {
+      this.wakeLock = null;
+    }
   }
 
   private async init(): Promise<void> {
@@ -97,57 +178,73 @@ export class Home {
       const sessions = await this.eventService.sessionOptions(false);
       this.sessions.set(sessions);
       const stored = readStorage(SESSION_STORAGE_KEY);
-      const initial = sessions.find((s) => String(s.eventSessionId) === stored) ?? sessions.find((s) => s.isOpen) ?? null;
+      const initial =
+        sessions.find((s) => String(s.eventSessionId) === stored) ?? sessions.find((s) => s.isOpen) ?? null;
       this.sessionId.set(initial ? String(initial.eventSessionId) : null);
     } catch {
-      // Sin sesiones igual se muestra el resumen de personas.
+      // Sin sesiones igual se muestra el padrón.
     }
-    await this.load(true);
+    await this.load();
   }
 
   protected onSessionChange(value: string | null): void {
     this.sessionId.set(value && value !== NO_SESSION ? value : null);
-    void this.load(true);
+    // No dejar en pantalla las cifras de otra sesión mientras llegan las nuevas.
+    this.data.set(null);
+    void this.load();
   }
 
-  protected async load(showLoading: boolean): Promise<void> {
-    if (showLoading) {
-      this.loading.set(true);
-    }
-    this.errorCode.set(null);
+  private async load(): Promise<void> {
+    const request = ++this.request;
     try {
-      this.data.set(await this.dashboardService.summary(this.sessionId() ? Number(this.sessionId()) : null));
+      const data = await this.dashboardService.summary(this.sessionId() ? Number(this.sessionId()) : null);
+      if (request !== this.request) {
+        return; // llegó tarde: ya se pidió otra cosa
+      }
+      this.data.set(data);
+      this.errorCode.set(null);
+      this.offline.set(false);
+      this.updatedAt.set(time(true));
     } catch (error) {
-      this.errorCode.set(error instanceof HttpErrorResponse ? error.status : 500);
-    } finally {
-      this.loading.set(false);
+      if (request !== this.request) {
+        return;
+      }
+      // Con cifras en pantalla no se reemplazan por un error: solo se avisa "sin conexión".
+      if (!this.data()) {
+        this.errorCode.set(error instanceof HttpErrorResponse ? error.status : 500);
+      }
+      this.offline.set(true);
     }
   }
 
-  private group(groups: DashboardGroup[] | undefined, key: string): DashboardGroup {
-    return groups?.find((g) => g.key === key) ?? { key, total: 0, attended: this.hasSession() ? 0 : null };
-  }
-
-  /**
-   * Con sesión: la barra es el avance del grupo (llegaron / esperados).
-   * Sin sesión: la barra compara el tamaño de los grupos entre sí (el mayor llena la barra).
-   */
-  private rows(groups: DashboardGroup[], label: (key: string) => string): BarRow[] {
+  private meters(groups: DashboardGroup[], label: (key: string) => string): Meter[] {
     const max = Math.max(1, ...groups.map((g) => g.total));
-    return groups.map((g) => {
-      if (g.attended == null) {
-        return { label: label(g.key), total: g.total, attended: null, percent: (g.total / max) * 100, value: String(g.total) };
-      }
-      const pct = g.total ? Math.round((g.attended / g.total) * 100) : 0;
-      return {
-        label: label(g.key),
-        total: g.total,
-        attended: g.attended,
-        percent: g.total ? (g.attended / g.total) * 100 : 0,
-        value: this.languageService.t('home.dashboard.ofTotal', { attended: g.attended, total: g.total, percent: pct }),
-      };
-    });
+    return groups.map((g) => ({
+      key: g.key,
+      label: label(g.key),
+      total: g.total,
+      attended: g.attended,
+      fill: g.attended == null ? (g.total / max) * 100 : percentOf(g.attended, g.total),
+    }));
   }
+}
+
+function percentOf(part: number, total: number): number {
+  return total ? (part / total) * 100 : 0;
+}
+
+/** Entero, salvo cuando hay alguien pero es menos del 10%: "1,7%" en vez de "2%". */
+function formatPercent(value: number): string {
+  return `${value > 0 && value < 10 ? value.toFixed(1).replace('.', ',') : Math.round(value)}%`;
+}
+
+function time(seconds: boolean): string {
+  return new Date().toLocaleTimeString('es-BO', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: seconds ? '2-digit' : undefined,
+    hour12: false,
+  });
 }
 
 function readStorage(key: string): string | null {

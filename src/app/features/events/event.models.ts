@@ -39,4 +39,7 @@ export interface SessionOption {
   eventSessionId: number;
   label: string;
   isOpen: boolean;
+  eventName: string;
+  sessionName: string;
+  sessionDate: string;
 }
