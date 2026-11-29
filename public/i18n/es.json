@@ -2135,7 +2135,8 @@
     "usernameOrEmail": "Usuario o correo",
     "password": "Contraseña",
     "submit": "Entrar",
-    "error": "No se pudo iniciar sesión."
+    "error": "No se pudo iniciar sesión.",
+    "passwordHint": "Distingue mayúsculas y minúsculas."
   },
   "pendingReceipts": {
     "title": "Ingresos pendientes de factura",

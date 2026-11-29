@@ -48,12 +48,16 @@
           formControlName="usernameOrEmail"
           [label]="'login.usernameOrEmail' | translate"
           [required]="true"
+          autocomplete="username"
+          [noAutocorrect]="true"
         />
         <app-input
           formControlName="password"
           type="password"
           [label]="'login.password' | translate"
           [required]="true"
+          autocomplete="current-password"
+          [hint]="'login.passwordHint' | translate"
         />
 
         <button

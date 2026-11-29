@@ -40,6 +40,10 @@ export class Input implements ControlValueAccessor {
   // es un componente propio — coincide por nombre de atributo, no por selector de componente.
   /** Patrón adicional a validar (ej. requerir un "@" en un campo type="text" sin las restricciones de type="email"). */
   readonly patternRule = input<string | RegExp | null>(null);
+  /** Para el gestor de contraseñas del navegador (ej. "username", "current-password"). */
+  readonly autocomplete = input('off');
+  /** Usuarios y códigos: el teclado del celular no debe poner mayúsculas ni "corregir". */
+  readonly noAutocorrect = input(false);
 
   protected readonly stepAttr = computed<string | null>(() =>
     this.decimals() !== null ? (1 / Math.pow(10, this.decimals()!)).toString() : null
@@ -65,6 +69,9 @@ export class Input implements ControlValueAccessor {
     }
     return this.type();
   });
+
+  /** Las contraseñas nunca se autocorrigen, tampoco cuando se muestran como texto. */
+  protected readonly literal = computed(() => this.noAutocorrect() || this.type() === 'password');
 
   protected readonly inputMode = computed<'decimal' | 'email' | null>(() =>
     this.type() === 'number' ? 'decimal' : this.type() === 'email' ? 'email' : null

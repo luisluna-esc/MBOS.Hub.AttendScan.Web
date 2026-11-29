@@ -2135,7 +2135,8 @@
     "usernameOrEmail": "Usuário ou e-mail",
     "password": "Senha",
     "submit": "Entrar",
-    "error": "Não foi possível entrar."
+    "error": "Não foi possível entrar.",
+    "passwordHint": "Diferencia maiúsculas e minúsculas."
   },
   "pendingReceipts": {
     "title": "Entradas pendentes de fatura",

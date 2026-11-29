@@ -2135,7 +2135,8 @@
     "usernameOrEmail": "Username or email",
     "password": "Password",
     "submit": "Sign in",
-    "error": "Sign-in failed."
+    "error": "Sign-in failed.",
+    "passwordHint": "Case sensitive."
   },
   "pendingReceipts": {
     "title": "Receipts pending invoice",
