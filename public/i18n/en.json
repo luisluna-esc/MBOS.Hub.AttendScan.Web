@@ -2136,7 +2136,9 @@
     "password": "Password",
     "submit": "Sign in",
     "error": "Sign-in failed.",
-    "passwordHint": "Case sensitive."
+    "passwordHint": "Case sensitive.",
+    "noConnection": "This phone cannot reach the server. Check the internet or try mobile data. (code {{code}})",
+    "serverError": "The server returned an error. (code {{code}})"
   },
   "pendingReceipts": {
     "title": "Receipts pending invoice",

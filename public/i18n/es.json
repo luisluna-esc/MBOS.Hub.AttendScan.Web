@@ -2136,7 +2136,9 @@
     "password": "Contraseña",
     "submit": "Entrar",
     "error": "No se pudo iniciar sesión.",
-    "passwordHint": "Distingue mayúsculas y minúsculas."
+    "passwordHint": "Distingue mayúsculas y minúsculas.",
+    "noConnection": "Este teléfono no logra comunicarse con el servidor. Revisa el internet o prueba con datos móviles. (código {{code}})",
+    "serverError": "El servidor respondió con un error. (código {{code}})"
   },
   "pendingReceipts": {
     "title": "Ingresos pendientes de factura",

@@ -2136,7 +2136,9 @@
     "password": "Senha",
     "submit": "Entrar",
     "error": "Não foi possível entrar.",
-    "passwordHint": "Diferencia maiúsculas e minúsculas."
+    "passwordHint": "Diferencia maiúsculas e minúsculas.",
+    "noConnection": "Este telefone não consegue se comunicar com o servidor. Verifique a internet ou use os dados móveis. (código {{code}})",
+    "serverError": "O servidor retornou um erro. (código {{code}})"
   },
   "pendingReceipts": {
     "title": "Entradas pendentes de fatura",

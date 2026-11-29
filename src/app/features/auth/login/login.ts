@@ -52,11 +52,20 @@ export class Login {
         const returnUrl = this.router.parseUrl(this.router.url).queryParams['returnUrl'] as string | undefined;
         this.router.navigateByUrl(returnUrl?.startsWith('/') && !returnUrl.startsWith('//') ? returnUrl : '/');
       },
-      error: (error: { error?: { messages?: { description: string }[] } }) => {
+      error: (error: { status?: number; error?: { messages?: { description: string }[] } }) => {
         this.loading.set(false);
-        const message = error.error?.messages?.[0]?.description;
-        this.toastService.error(this.languageService.t('login.error'), message);
+        this.toastService.error(this.languageService.t('login.error'), this.loginErrorReason(error));
       },
     });
+  }
+
+  /** La causa exacta, para poder resolverlo con una foto de la pantalla del teléfono. */
+  private loginErrorReason(error: { status?: number; error?: { messages?: { description: string }[] } }): string {
+    // 0 = la petición nunca llegó al servidor (sin internet, red que bloquea o app desactualizada).
+    // El service worker responde 504 cuando no logra salir a la red.
+    if (!error.status || error.status === 504) {
+      return this.languageService.t('login.noConnection', { code: error.status ?? 0 });
+    }
+    return error.error?.messages?.[0]?.description ?? this.languageService.t('login.serverError', { code: error.status });
   }
 }
