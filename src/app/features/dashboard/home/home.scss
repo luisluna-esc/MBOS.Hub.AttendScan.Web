@@ -1,100 +1,84 @@
-// Pantalla del evento: un solo aspecto (escenario azul MBOS con acento dorado), igual en tema
-// claro y oscuro, pensado para proyectar.
+// Pantalla del evento: colores fuertes y cálidos, fondo claro, lectura directa desde lejos.
+// Un solo aspecto (igual en tema claro y oscuro), pensado para proyectar.
 :host {
   display: block;
-  --stage-ink: #ffffff;
-  --stage-muted: rgb(255 255 255 / 0.62);
-  --stage-line: rgb(255 255 255 / 0.14);
-  --stage-gold: #f2c14e;
-  --stage-dim: rgb(255 255 255 / 0.12);
+  --paper: #fbf3e4; // fondo crema
+  --ink: #2b1810; // texto marrón muy oscuro
+  --muted: #7a5a45;
+  --line: #e6d3b8;
+  --track: #ecdcc4; // lo que falta
+  --red: #b3261e; // llegaron
+  --orange: #c85a0c; // faltan
+  --brown: #3e2418; // encabezado e inscritos
+  --gold: #f2b705;
 }
 
 .stage {
-  color: var(--stage-ink);
-  background:
-    radial-gradient(120% 90% at 15% 0%, #1c3f70 0%, transparent 60%),
-    radial-gradient(90% 80% at 100% 100%, #12305a 0%, transparent 55%),
-    #071427;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.band {
+  background: var(--brown);
+  color: #fff8ec;
 }
 
 .display {
   // Directo: la variable de Tailwind solo existe si alguna clase la usa.
   font-family: 'Bebas Neue', 'Open Sans', ui-sans-serif, system-ui, sans-serif;
   letter-spacing: 0.02em;
-  line-height: 0.85;
+  line-height: 0.9;
   font-variant-numeric: tabular-nums;
 }
 
-.eyebrow {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
+.label {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--stage-muted);
 }
 
-// Un punto por persona inscrita: se enciende en dorado cuando llega.
-.dots {
-  display: grid;
-  // 30 × 8 = 240: más ancha que alta, entra en una pantalla 16:9.
-  grid-template-columns: repeat(30, minmax(0, 1fr));
-  gap: 0.38rem;
+.block {
+  color: #ffffff;
+  border-radius: 1rem;
 }
 
-.dot {
-  aspect-ratio: 1;
+.block-red { background: var(--red); }
+.block-orange { background: var(--orange); }
+.block-brown { background: var(--brown); }
+
+.bar {
   border-radius: 999px;
-  background: var(--stage-dim);
-  transition: background-color 600ms ease, box-shadow 600ms ease;
-
-  &.on {
-    background: var(--stage-gold);
-  }
-
-  &.fresh {
-    animation: arrive 1.4s ease-out 2;
-  }
-}
-
-@keyframes arrive {
-  0% { transform: scale(0.4); box-shadow: 0 0 0 0 rgb(242 193 78 / 0.9); }
-  40% { transform: scale(1.35); box-shadow: 0 0 1.2rem 0.3rem rgb(242 193 78 / 0.55); }
-  100% { transform: scale(1); box-shadow: 0 0 0 0 rgb(242 193 78 / 0); }
-}
-
-.track {
-  height: 0.45rem;
-  border-radius: 999px;
-  background: var(--stage-dim);
+  background: var(--track);
   overflow: hidden;
 }
 
-.fill {
+.bar-fill {
   height: 100%;
   border-radius: 999px;
-  background: var(--stage-gold);
+  background: var(--red);
   transition: width 900ms ease;
 }
 
 .live {
-  width: 0.6rem;
-  height: 0.6rem;
+  width: 0.65rem;
+  height: 0.65rem;
   border-radius: 999px;
-  background: #4ade80;
+  background: #5ad16b;
   animation: pulse 2s ease-in-out infinite;
 
   &.off {
-    background: #fbbf24;
+    background: var(--gold);
     animation: none;
   }
 }
 
 @keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(74 222 128 / 0.6); }
-  50% { box-shadow: 0 0 0 0.4rem rgb(74 222 128 / 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgb(90 209 107 / 0.6); }
+  50% { box-shadow: 0 0 0 0.4rem rgb(90 209 107 / 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dot.fresh, .live { animation: none; }
-  .fill, .dot { transition: none; }
+  .live { animation: none; }
+  .bar-fill { transition: none; }
 }
