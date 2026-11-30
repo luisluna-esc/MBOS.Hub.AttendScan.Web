@@ -1,29 +1,30 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, DestroyRef, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import { Component, DestroyRef, computed, effect, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { formatCalendarDate } from '../../../core/dates/calendar-date';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { ErrorState } from '../../../shared/components/error-state/error-state';
 import { Select, SelectOption } from '../../../shared/components/select/select';
+import { Skeleton } from '../../../shared/components/skeleton/skeleton';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 import { SessionOption } from '../../events/event.models';
 import { EventService } from '../../events/event.service';
 import { DashboardData, DashboardGroup } from '../dashboard.models';
 import { DashboardService } from '../dashboard.service';
 
-/** Misma sesión que se eligió en el escáner, así la pantalla muestra lo que se está tomando. */
+/** Misma sesión que se eligió en el escáner, así el tablero muestra lo que se está tomando. */
 const SESSION_STORAGE_KEY = 'scanSessionId';
 /** Cada cuánto se vuelven a pedir las cifras mientras hay una sesión elegida. */
 const REFRESH_MS = 10_000;
 /** Valor de la opción "Solo inscritos" en el select de sesión. */
 const NO_SESSION = 'none';
 /**
- * En pantalla completa todo (que está en rem) se escala con la pantalla: entra sin barra de
- * desplazamiento en un proyector 16:9, sea 1280×720 o 1920×1080.
+ * En pantalla completa todo el tablero (que está en rem) se escala con la pantalla: entra sin
+ * barra de desplazamiento en un proyector 16:9, sea 1280×720 o 1920×1080.
  */
 const SCREEN_FONT_SIZE = 'max(9px, min(1.111vw, 1.975vh))';
-/** Cuánto dura el destello de los puntos recién encendidos. */
-const FRESH_MS = 3_000;
+/** Circunferencia del anillo de avance (radio 52 en un viewBox de 120). */
+const RING_LENGTH = 2 * Math.PI * 52;
 
 export interface Meter {
   key: string;
@@ -36,9 +37,8 @@ export interface Meter {
 
 @Component({
   selector: 'app-home',
-  imports: [FormsModule, TranslatePipe, Select, ErrorState],
+  imports: [FormsModule, TranslatePipe, Select, Skeleton, ErrorState],
   templateUrl: './home.html',
-  styleUrl: './home.scss',
   host: { '(document:keydown.escape)': 'exitScreen()' },
 })
 export class Home {
@@ -49,6 +49,7 @@ export class Home {
   /** `/?pantalla=1` abre directamente en modo proyección. */
   readonly pantalla = input<string>();
 
+  protected readonly ringLength = RING_LENGTH;
   protected readonly presenting = signal(false);
   protected readonly sessions = signal<SessionOption[]>([]);
   protected readonly sessionId = signal<string | null>(null);
@@ -56,17 +57,11 @@ export class Home {
   protected readonly errorCode = signal<number | null>(null);
   /** La última actualización falló: se siguen mostrando las cifras anteriores. */
   protected readonly offline = signal(false);
-  protected readonly clock = signal(time());
-
-  /** Cifra grande, animada: sube contando hasta el valor real. */
-  protected readonly shown = signal(0);
-  /** Puntos que se acaban de encender (destellan un momento): [desde, hasta). */
-  protected readonly fresh = signal<[number, number]>([0, 0]);
+  protected readonly updatedAt = signal('');
+  protected readonly clock = signal(time(false));
 
   private request = 0;
   private wakeLock: { release(): Promise<void> } | null = null;
-  private freshTimer: ReturnType<typeof setTimeout> | undefined;
-  private frame = 0;
 
   protected readonly sessionOptions = computed<SelectOption[]>(() => [
     { value: NO_SESSION, label: this.languageService.t('home.dashboard.noSession') },
@@ -83,12 +78,8 @@ export class Home {
       : this.languageService.t('home.dashboard.registered');
   });
   protected readonly hasSession = computed(() => this.data()?.attended != null);
-  protected readonly total = computed(() => this.data()?.totalPersons ?? 0);
-  /** Encendidos: con sesión, los presentes; sin sesión, todos los inscritos. */
-  protected readonly lit = computed(() => (this.hasSession() ? (this.data()?.attended ?? 0) : this.total()));
-  protected readonly percentLabel = computed(() => formatPercent(percentOf(this.lit(), this.total())));
-  /** Un punto por persona inscrita. */
-  protected readonly dots = computed(() => Array.from({ length: this.total() }, (_, i) => i));
+  protected readonly percent = computed(() => percentOf(this.data()?.attended ?? 0, this.data()?.totalPersons ?? 0));
+  protected readonly percentLabel = computed(() => formatPercent(this.percent()));
 
   protected readonly genders = computed(() =>
     this.meters(this.data()?.byGender.filter((g) => g.key !== '') ?? [], (key) =>
@@ -99,16 +90,26 @@ export class Home {
   protected readonly types = computed(() =>
     this.meters(this.data()?.byDelegateType ?? [], (key) => key || this.languageService.t('home.dashboard.noType'))
   );
-  protected readonly regions = computed(() =>
-    this.meters(this.data()?.byRegion ?? [], (key) =>
-      key ? key.replace('REGIÓN', this.languageService.t('home.dashboard.regionShort')) : this.languageService.t('home.dashboard.others')
-    )
-  );
+  /** Columnas por región; la altura de cada columna es proporcional a sus inscritos. */
+  protected readonly regions = computed(() => {
+    const groups = this.data()?.byRegion ?? [];
+    const max = Math.max(1, ...groups.map((g) => g.total));
+    return groups.map((g) => ({
+      key: g.key,
+      label: g.key
+        ? g.key.replace('REGIÓN', this.languageService.t('home.dashboard.region'))
+        : this.languageService.t('home.dashboard.others'),
+      total: g.total,
+      attended: g.attended,
+      height: (g.total / max) * 100,
+      fill: g.attended == null ? 100 : percentOf(g.attended, g.total),
+    }));
+  });
 
   constructor() {
     void this.init();
 
-    const clockTimer = setInterval(() => this.clock.set(time()), 1000);
+    const clockTimer = setInterval(() => this.clock.set(time(false)), 1000);
     const dataTimer = setInterval(() => {
       if (document.visibilityState === 'visible' && (this.sessionId() || this.offline())) {
         void this.load();
@@ -131,26 +132,14 @@ export class Home {
     effect(() => {
       document.documentElement.style.fontSize = this.presenting() ? SCREEN_FONT_SIZE : '';
     });
-    // Cuando cambia la cifra: contar hasta ella y hacer destellar los puntos nuevos.
-    effect(() => {
-      const target = this.lit();
-      untracked(() => this.animateTo(target));
-    });
 
     inject(DestroyRef).onDestroy(() => {
       clearInterval(clockTimer);
       clearInterval(dataTimer);
-      clearTimeout(this.freshTimer);
-      cancelAnimationFrame(this.frame);
       document.removeEventListener('fullscreenchange', onFullscreenChange);
       document.documentElement.style.fontSize = '';
       void this.wakeLock?.release().catch(() => undefined);
     });
-  }
-
-  protected isFresh(index: number): boolean {
-    const [from, to] = this.fresh();
-    return index >= from && index < to;
   }
 
   protected enterScreen(): void {
@@ -170,33 +159,6 @@ export class Home {
     }
     void this.wakeLock?.release().catch(() => undefined);
     this.wakeLock = null;
-  }
-
-  private animateTo(target: number): void {
-    const start = this.shown();
-    cancelAnimationFrame(this.frame);
-    // Al abrir la pantalla (start 0) se muestra el número final; solo se cuenta cuando llega alguien.
-    if (start === 0 || start === target || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      this.shown.set(target);
-      return;
-    }
-    // Solo destellan los que llegaron ahora (no en la primera carga ni al cambiar de sesión).
-    if (target > start && start > 0) {
-      this.fresh.set([start, target]);
-      clearTimeout(this.freshTimer);
-      this.freshTimer = setTimeout(() => this.fresh.set([0, 0]), FRESH_MS);
-    }
-    const began = performance.now();
-    const duration = 900;
-    const step = (now: number) => {
-      const t = Math.min(1, (now - began) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      this.shown.set(Math.round(start + (target - start) * eased));
-      if (t < 1) {
-        this.frame = requestAnimationFrame(step);
-      }
-    };
-    this.frame = requestAnimationFrame(step);
   }
 
   /** Que la computadora del proyector no apague la pantalla durante el evento. */
@@ -229,7 +191,6 @@ export class Home {
     this.sessionId.set(value && value !== NO_SESSION ? value : null);
     // No dejar en pantalla las cifras de otra sesión mientras llegan las nuevas.
     this.data.set(null);
-    this.shown.set(0);
     void this.load();
   }
 
@@ -243,6 +204,7 @@ export class Home {
       this.data.set(data);
       this.errorCode.set(null);
       this.offline.set(false);
+      this.updatedAt.set(time(true));
     } catch (error) {
       if (request !== this.request) {
         return;
@@ -276,8 +238,13 @@ function formatPercent(value: number): string {
   return `${value > 0 && value < 10 ? value.toFixed(1).replace('.', ',') : Math.round(value)}%`;
 }
 
-function time(): string {
-  return new Date().toLocaleTimeString('es-BO', { hour: '2-digit', minute: '2-digit', hour12: false });
+function time(seconds: boolean): string {
+  return new Date().toLocaleTimeString('es-BO', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: seconds ? '2-digit' : undefined,
+    hour12: false,
+  });
 }
 
 function readStorage(key: string): string | null {

@@ -1,4 +1,7 @@
-<div [class]="presenting() ? 'fixed inset-0 z-40 overflow-auto bg-[#071427]' : 'mx-auto flex w-full max-w-7xl flex-col gap-4'">
+<div
+  class="flex flex-col gap-4"
+  [class]="presenting() ? 'fixed inset-0 z-40 overflow-auto bg-background p-[1.25rem]' : 'mx-auto w-full max-w-7xl'"
+>
   <!-- Controles: solo fuera del modo proyección. -->
   @if (!presenting()) {
     <div class="flex flex-wrap items-end justify-between gap-3">
@@ -19,143 +22,178 @@
     </div>
   }
 
-  <!-- La pantalla del evento. -->
-  <section
-    class="stage flex flex-col gap-[1.5rem] px-[2.5rem] py-[1.75rem]"
-    [class.rounded-2xl]="!presenting()"
-    [class.min-h-full]="presenting()"
-  >
-    <header class="flex flex-wrap items-center gap-x-[2rem] gap-y-3">
-      <img src="img/MBOS-BLANCO.png" alt="MBOS" class="h-[3rem] w-auto shrink-0" />
-      <div class="hidden h-[3rem] w-px bg-[var(--stage-line)] sm:block"></div>
-      <div class="flex min-w-0 flex-1 flex-col gap-1">
-        <h1 class="display text-[3.2rem] text-white">{{ title() }}</h1>
-        <p class="text-[1rem] text-[var(--stage-muted)]">{{ subtitle() }}</p>
-      </div>
-      <div class="flex items-center gap-4">
-        <span class="flex items-center gap-2 text-[0.8rem] font-semibold tracking-[0.2em] text-[var(--stage-muted)] uppercase">
-          <span class="live" [class.off]="offline()"></span>
-          {{ (offline() ? 'home.dashboard.offline' : 'home.dashboard.live') | translate }}
-        </span>
-        <span class="display text-[3rem] text-white">{{ clock() }}</span>
-      </div>
-    </header>
+  <!-- Encabezado institucional. -->
+  <header class="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl bg-brand-800 px-6 py-4 text-white">
+    <img src="img/MBOS-BLANCO.png" alt="MBOS" class="h-12 w-auto shrink-0" />
+    <div class="hidden h-12 w-px bg-white/25 sm:block"></div>
+    <div class="flex min-w-0 flex-1 flex-col">
+      <h1 class="text-2xl leading-tight font-bold md:text-3xl">{{ title() }}</h1>
+      <p class="text-base text-white/75">{{ subtitle() }}</p>
+    </div>
+    <div class="flex flex-col items-end">
+      <span class="text-3xl leading-tight font-bold tabular-nums">{{ clock() }}</span>
+      <span class="flex items-center gap-2 text-xs text-white/75">
+        <span class="size-2 rounded-full" [class]="offline() ? 'bg-amber-400' : 'bg-emerald-400'"></span>
+        @if (offline()) {
+          {{ 'home.dashboard.offline' | translate }}
+        } @else {
+          {{ 'home.dashboard.updated' | translate: { time: updatedAt() } }}
+        }
+      </span>
+    </div>
+  </header>
 
-    @if (data(); as d) {
-      <!-- Lado a lado en pantalla completa (o en pantallas muy anchas); apilado dentro del menú. -->
-      <div
-        class="grid grid-cols-1 gap-[2.5rem]"
-        [class.lg:grid-cols-[minmax(0,29rem)_minmax(0,1fr)]]="presenting()"
-        [class.2xl:grid-cols-[minmax(0,29rem)_minmax(0,1fr)]]="!presenting()"
-      >
-        <!-- La cifra del momento. -->
-        <div class="flex flex-col justify-between gap-[1.5rem]">
-          <div class="flex flex-col gap-2">
-            <span class="eyebrow">{{ (hasSession() ? 'home.dashboard.attendees' : 'home.dashboard.registered') | translate }}</span>
-            <span class="display text-[11rem] text-white">{{ shown() }}</span>
-            @if (hasSession()) {
-              <div class="flex items-baseline gap-4">
-                <span class="display text-[3.6rem] text-[var(--stage-gold)]">{{ percentLabel() }}</span>
-                <span class="text-[1.1rem] text-[var(--stage-muted)]">{{ 'home.dashboard.ofExpected' | translate: { total: d.totalPersons } }}</span>
-              </div>
-            }
-          </div>
-
-          <div class="flex flex-col gap-3">
-            <div class="grid grid-cols-2 gap-[1.5rem]">
-              @for (g of genders(); track g.key) {
-                <div class="flex flex-col gap-2">
-                  <span class="eyebrow">{{ g.label }}</span>
-                  <span class="display text-[3.4rem] whitespace-nowrap text-white">
-                    {{ hasSession() ? g.attended : g.total }}
-                    @if (hasSession()) {
-                      <span class="text-[1.8rem] text-[var(--stage-muted)]">/ {{ g.total }}</span>
-                    }
-                  </span>
-                  <div class="track"><div class="fill" [style.width.%]="g.fill"></div></div>
-                </div>
-              }
+  @if (data(); as d) {
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
+      <!-- Cifra principal. -->
+      <section class="flex flex-col items-center gap-3 rounded-2xl border border-border bg-surface p-6 lg:col-span-4">
+        <h2 class="self-start text-sm font-semibold tracking-widest text-muted-foreground uppercase">
+          {{ (hasSession() ? 'home.dashboard.attendance' : 'home.dashboard.registered') | translate }}
+        </h2>
+        @if (hasSession()) {
+          <div class="relative size-[14rem] max-w-full">
+            <svg viewBox="0 0 120 120" class="size-full -rotate-90" role="img" [attr.aria-label]="percentLabel()">
+              <circle cx="60" cy="60" r="52" fill="none" stroke-width="11" class="stroke-accent/25" />
+              <circle
+                cx="60"
+                cy="60"
+                r="52"
+                fill="none"
+                stroke-width="11"
+                class="stroke-accent transition-[stroke-dashoffset] duration-700"
+                [attr.stroke-dasharray]="ringLength"
+                [attr.stroke-dashoffset]="ringLength * (1 - percent() / 100)"
+              />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span class="text-7xl leading-none font-bold text-foreground tabular-nums">{{ d.attended }}</span>
+              <span class="mt-1 text-sm text-muted-foreground tabular-nums">
+                {{ 'home.dashboard.ofExpected' | translate: { total: d.totalPersons } }}
+              </span>
             </div>
-            @if (noGender(); as none) {
-              <span class="text-[0.85rem] text-[var(--stage-muted)]">
-                {{ 'home.dashboard.noGender' | translate }}: {{ hasSession() ? none.attended + ' / ' + none.total : none.total }}
-              </span>
-            }
           </div>
+          <p class="text-3xl leading-none font-bold text-foreground tabular-nums">{{ percentLabel() }}</p>
+        } @else {
+          <div class="flex flex-1 flex-col items-center justify-center py-8">
+            <span class="text-8xl leading-none font-bold text-foreground tabular-nums">{{ d.totalPersons }}</span>
+            <span class="mt-2 text-base text-muted-foreground">{{ 'home.dashboard.persons' | translate }}</span>
+          </div>
+        }
+      </section>
+
+      <!-- Hombres y mujeres. -->
+      <section class="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-6 lg:col-span-3">
+        <h2 class="text-sm font-semibold tracking-widest text-muted-foreground uppercase">
+          {{ 'home.dashboard.byGender' | translate }}
+        </h2>
+        <div class="flex flex-1 flex-col justify-center gap-6">
+          @for (g of genders(); track g.key) {
+            <div class="flex flex-col gap-2">
+              <span class="text-base font-semibold text-foreground">{{ g.label }}</span>
+              <span class="text-5xl leading-none font-bold text-foreground tabular-nums">
+                {{ hasSession() ? g.attended : g.total }}
+                @if (hasSession()) {
+                  <span class="text-xl font-semibold text-muted-foreground">/ {{ g.total }}</span>
+                }
+              </span>
+              <div class="h-3 overflow-hidden rounded bg-accent/25">
+                <div class="h-full rounded-r bg-accent transition-[width] duration-700" [style.width.%]="g.fill"></div>
+              </div>
+            </div>
+          }
         </div>
+        @if (noGender(); as none) {
+          <p class="text-sm text-muted-foreground tabular-nums">
+            {{ 'home.dashboard.noGender' | translate }}:
+            {{ hasSession() ? none.attended + ' / ' + none.total : none.total }}
+          </p>
+        }
+      </section>
 
-        <!-- Un punto por delegado. -->
-        <div class="flex min-w-0 flex-col gap-[1.25rem]">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <span class="eyebrow">{{ 'home.dashboard.eachDot' | translate }}</span>
-            @if (hasSession()) {
-              <span class="flex items-center gap-4 text-[0.85rem] text-[var(--stage-muted)]">
-                <span class="flex items-center gap-2"><span class="dot on inline-block size-[0.8rem]"></span>{{ 'home.dashboard.arrived' | translate }}</span>
-                <span class="flex items-center gap-2"><span class="dot inline-block size-[0.8rem]"></span>{{ 'home.dashboard.pending' | translate }}</span>
-              </span>
-            }
-          </div>
-          <div class="dots" role="img" [attr.aria-label]="lit() + ' / ' + total()">
-            @for (i of dots(); track i) {
-              <span class="dot" [class.on]="i < lit()" [class.fresh]="isFresh(i)"></span>
-            }
-          </div>
-
-          <div class="grid grid-cols-2 gap-[1.5rem] border-t border-[var(--stage-line)] pt-[1.25rem] md:grid-cols-4">
-            @for (t of types(); track t.key) {
-              <div class="flex min-w-0 flex-col gap-2">
-                <span class="display text-[2.6rem] whitespace-nowrap text-white">
+      <!-- Tipo de delegado. -->
+      <section class="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-6 lg:col-span-5">
+        <h2 class="text-sm font-semibold tracking-widest text-muted-foreground uppercase">
+          {{ 'home.dashboard.byType' | translate }}
+        </h2>
+        <ul class="flex flex-1 flex-col justify-around gap-3">
+          @for (t of types(); track t.key) {
+            <li class="flex flex-col gap-1.5">
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="min-w-0 text-base font-semibold text-foreground">{{ t.label }}</span>
+                <span class="shrink-0 text-2xl font-bold text-foreground tabular-nums">
                   {{ hasSession() ? t.attended : t.total }}
                   @if (hasSession()) {
-                    <span class="text-[1.4rem] text-[var(--stage-muted)]">/ {{ t.total }}</span>
+                    <span class="text-base font-semibold text-muted-foreground">/ {{ t.total }}</span>
                   }
                 </span>
-                <div class="track"><div class="fill" [style.width.%]="t.fill"></div></div>
-                <span class="text-[0.9rem] leading-tight text-[var(--stage-muted)]">{{ t.label }}</span>
               </div>
-            }
+              <div class="h-3 overflow-hidden rounded bg-accent/25">
+                <div class="h-full rounded-r bg-accent transition-[width] duration-700" [style.width.%]="t.fill"></div>
+              </div>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+
+    <!-- Regiones. -->
+    <section class="flex flex-col gap-3 rounded-2xl border border-border bg-surface px-6 py-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-sm font-semibold tracking-widest text-muted-foreground uppercase">
+          {{ 'home.dashboard.byRegion' | translate }}
+        </h2>
+        @if (hasSession()) {
+          <div class="flex items-center gap-4 text-sm text-muted-foreground">
+            <span class="flex items-center gap-2"><span class="size-3 rounded-sm bg-accent"></span>{{ 'home.dashboard.arrived' | translate }}</span>
+            <span class="flex items-center gap-2"><span class="size-3 rounded-sm bg-accent/25"></span>{{ 'home.dashboard.pending' | translate }}</span>
           </div>
-        </div>
-      </div>
-
-      <!-- Regiones. -->
-      <div class="flex flex-col gap-3 border-t border-[var(--stage-line)] pt-[1.25rem]">
-        <span class="eyebrow">{{ 'home.dashboard.byRegion' | translate }}</span>
-        <div class="overflow-x-auto">
-          <ol class="grid min-w-[44rem] grid-cols-11 gap-[1rem]">
-            @for (r of regions(); track r.key) {
-              <li class="flex min-w-0 flex-col gap-1.5" [title]="r.label + ': ' + (hasSession() ? r.attended + ' / ' + r.total : r.total)">
-                <span class="display text-[2.2rem] whitespace-nowrap text-white">
-                  {{ hasSession() ? r.attended : r.total }}
-                  @if (hasSession()) {
-                    <span class="text-[1.1rem] text-[var(--stage-muted)]">/ {{ r.total }}</span>
-                  }
-                </span>
-                <div class="track"><div class="fill" [style.width.%]="r.fill"></div></div>
-                <span class="truncate text-[0.85rem] text-[var(--stage-muted)]">{{ r.label }}</span>
-              </li>
-            }
-          </ol>
-        </div>
-      </div>
-
-      <footer class="mt-auto flex flex-wrap items-center justify-between gap-3 text-[0.85rem] text-[var(--stage-muted)]">
-        <span class="font-semibold tracking-[0.15em] uppercase">{{ 'home.dashboard.organization' | translate }}</span>
-        <span>{{ 'home.dashboard.othersNote' | translate }}</span>
-        @if (presenting()) {
-          <button type="button" class="rounded-md px-2 py-1 underline-offset-4 hover:underline" (click)="exitScreen()">
-            {{ 'home.dashboard.exit' | translate }}
-          </button>
         }
-      </footer>
-    } @else if (errorCode()) {
-      <div class="rounded-xl bg-white/5">
-        <app-error-state [code]="errorCode()!" />
       </div>
-    } @else {
-      <div class="flex min-h-[24rem] items-center justify-center text-[var(--stage-muted)]">
-        <span class="eyebrow">{{ 'common.loading' | translate }}</span>
+      <div class="overflow-x-auto">
+        <ol class="flex min-w-[40rem] items-stretch gap-3">
+          @for (r of regions(); track r.key) {
+            <li
+              class="flex min-w-0 flex-1 flex-col items-center gap-2"
+              [title]="r.label + ': ' + (hasSession() ? r.attended + ' / ' + r.total : r.total)"
+            >
+              <span class="text-xl font-bold whitespace-nowrap text-foreground tabular-nums">
+                {{ hasSession() ? r.attended : r.total }}
+                @if (hasSession()) {
+                  <span class="text-sm font-semibold text-muted-foreground">/ {{ r.total }}</span>
+                }
+              </span>
+              <div class="flex h-[7.5rem] w-full items-end justify-center">
+                <div class="flex w-full max-w-[3.5rem] items-end overflow-hidden rounded-t bg-accent/25" [style.height.%]="r.height">
+                  <div class="w-full bg-accent transition-[height] duration-700" [style.height.%]="r.fill"></div>
+                </div>
+              </div>
+              <span class="w-full border-t border-border pt-2 text-center text-sm whitespace-nowrap text-muted-foreground">
+                {{ r.label }}
+              </span>
+            </li>
+          }
+        </ol>
       </div>
-    }
-  </section>
+    </section>
+
+    <footer class="flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
+      <span class="font-semibold">{{ 'home.dashboard.organization' | translate }}</span>
+      <span>{{ 'home.dashboard.othersNote' | translate }}</span>
+      @if (presenting()) {
+        <button type="button" class="rounded-md px-2 py-1 underline-offset-4 hover:underline" (click)="exitScreen()">
+          {{ 'home.dashboard.exit' | translate }}
+        </button>
+      }
+    </footer>
+  } @else if (errorCode()) {
+    <div class="rounded-2xl border border-border bg-surface">
+      <app-error-state [code]="errorCode()!" />
+    </div>
+  } @else {
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      @for (i of [1, 2, 3]; track i) {
+        <div class="rounded-2xl border border-border bg-surface p-6"><app-skeleton height="14rem" /></div>
+      }
+    </div>
+  }
 </div>
