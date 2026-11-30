@@ -856,12 +856,7 @@
       "attendees": "Attendees",
       "eachDot": "Each dot is one delegate",
       "live": "Live",
-      "regionShort": "Region",
-      "arrivedTitle": "Arrived",
-      "missingTitle": "Missing",
-      "registeredTitle": "Registered",
-      "progressText": "of those registered are here",
-      "ofTotal": "{{attended}} of {{total}}"
+      "regionShort": "Region"
     },
     "yourRole": "Your role: {{role}}",
     "whatYouDo": "What you are in charge of",

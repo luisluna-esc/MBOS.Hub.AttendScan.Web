@@ -22,6 +22,8 @@ const NO_SESSION = 'none';
  * desplazamiento en un proyector 16:9, sea 1280×720 o 1920×1080.
  */
 const SCREEN_FONT_SIZE = 'max(9px, min(1.111vw, 1.975vh))';
+/** Cuánto dura el destello de los puntos recién encendidos. */
+const FRESH_MS = 3_000;
 
 export interface Meter {
   key: string;
@@ -56,11 +58,14 @@ export class Home {
   protected readonly offline = signal(false);
   protected readonly clock = signal(time());
 
-  /** "Llegaron", animado: sube contando cuando llega alguien. */
+  /** Cifra grande, animada: sube contando hasta el valor real. */
   protected readonly shown = signal(0);
+  /** Puntos que se acaban de encender (destellan un momento): [desde, hasta). */
+  protected readonly fresh = signal<[number, number]>([0, 0]);
 
   private request = 0;
   private wakeLock: { release(): Promise<void> } | null = null;
+  private freshTimer: ReturnType<typeof setTimeout> | undefined;
   private frame = 0;
 
   protected readonly sessionOptions = computed<SelectOption[]>(() => [
@@ -79,10 +84,11 @@ export class Home {
   });
   protected readonly hasSession = computed(() => this.data()?.attended != null);
   protected readonly total = computed(() => this.data()?.totalPersons ?? 0);
-  protected readonly attended = computed(() => this.data()?.attended ?? 0);
-  protected readonly missing = computed(() => Math.max(0, this.total() - this.attended()));
-  protected readonly percent = computed(() => percentOf(this.attended(), this.total()));
-  protected readonly percentLabel = computed(() => formatPercent(this.percent()));
+  /** Encendidos: con sesión, los presentes; sin sesión, todos los inscritos. */
+  protected readonly lit = computed(() => (this.hasSession() ? (this.data()?.attended ?? 0) : this.total()));
+  protected readonly percentLabel = computed(() => formatPercent(percentOf(this.lit(), this.total())));
+  /** Un punto por persona inscrita. */
+  protected readonly dots = computed(() => Array.from({ length: this.total() }, (_, i) => i));
 
   protected readonly genders = computed(() =>
     this.meters(this.data()?.byGender.filter((g) => g.key !== '') ?? [], (key) =>
@@ -95,9 +101,7 @@ export class Home {
   );
   protected readonly regions = computed(() =>
     this.meters(this.data()?.byRegion ?? [], (key) =>
-      key
-        ? key.replace('REGIÓN', this.languageService.t('home.dashboard.regionShort'))
-        : this.languageService.t('home.dashboard.others')
+      key ? key.replace('REGIÓN', this.languageService.t('home.dashboard.regionShort')) : this.languageService.t('home.dashboard.others')
     )
   );
 
@@ -127,19 +131,26 @@ export class Home {
     effect(() => {
       document.documentElement.style.fontSize = this.presenting() ? SCREEN_FONT_SIZE : '';
     });
+    // Cuando cambia la cifra: contar hasta ella y hacer destellar los puntos nuevos.
     effect(() => {
-      const target = this.attended();
+      const target = this.lit();
       untracked(() => this.animateTo(target));
     });
 
     inject(DestroyRef).onDestroy(() => {
       clearInterval(clockTimer);
       clearInterval(dataTimer);
+      clearTimeout(this.freshTimer);
       cancelAnimationFrame(this.frame);
       document.removeEventListener('fullscreenchange', onFullscreenChange);
       document.documentElement.style.fontSize = '';
       void this.wakeLock?.release().catch(() => undefined);
     });
+  }
+
+  protected isFresh(index: number): boolean {
+    const [from, to] = this.fresh();
+    return index >= from && index < to;
   }
 
   protected enterScreen(): void {
@@ -169,11 +180,18 @@ export class Home {
       this.shown.set(target);
       return;
     }
+    // Solo destellan los que llegaron ahora (no en la primera carga ni al cambiar de sesión).
+    if (target > start && start > 0) {
+      this.fresh.set([start, target]);
+      clearTimeout(this.freshTimer);
+      this.freshTimer = setTimeout(() => this.fresh.set([0, 0]), FRESH_MS);
+    }
     const began = performance.now();
     const duration = 900;
     const step = (now: number) => {
       const t = Math.min(1, (now - began) / duration);
-      this.shown.set(Math.round(start + (target - start) * (1 - Math.pow(1 - t, 3))));
+      const eased = 1 - Math.pow(1 - t, 3);
+      this.shown.set(Math.round(start + (target - start) * eased));
       if (t < 1) {
         this.frame = requestAnimationFrame(step);
       }

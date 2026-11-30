@@ -856,12 +856,7 @@
       "attendees": "Asistentes",
       "eachDot": "Cada punto es un delegado",
       "live": "En vivo",
-      "regionShort": "Región",
-      "arrivedTitle": "Llegaron",
-      "missingTitle": "Faltan",
-      "registeredTitle": "Inscritos",
-      "progressText": "de los inscritos ya están aquí",
-      "ofTotal": "{{attended}} de {{total}}"
+      "regionShort": "Región"
     },
     "yourRole": "Tu rol: {{role}}",
     "whatYouDo": "De qué te encargas",
