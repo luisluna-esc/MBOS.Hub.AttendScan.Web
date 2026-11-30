@@ -852,7 +852,11 @@
       "updated": "Atualizado {{time}}",
       "offline": "Sem conexão, tentando novamente",
       "organization": "Missão Boliviana Ocidental Sul",
-      "othersNote": "Outros: MBOS, União, instituições e convidados"
+      "othersNote": "Outros: MBOS, União, instituições e convidados",
+      "attendees": "Presentes",
+      "eachDot": "Cada ponto é um delegado",
+      "live": "Ao vivo",
+      "regionShort": "Região"
     },
     "yourRole": "Seu papel: {{role}}",
     "whatYouDo": "Do que você cuida",

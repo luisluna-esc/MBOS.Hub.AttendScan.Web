@@ -852,7 +852,11 @@
       "updated": "Updated {{time}}",
       "offline": "No connection, retrying",
       "organization": "Bolivian West South Mission",
-      "othersNote": "Others: MBOS, Union, institutions and guests"
+      "othersNote": "Others: MBOS, Union, institutions and guests",
+      "attendees": "Attendees",
+      "eachDot": "Each dot is one delegate",
+      "live": "Live",
+      "regionShort": "Region"
     },
     "yourRole": "Your role: {{role}}",
     "whatYouDo": "What you are in charge of",

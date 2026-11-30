@@ -1,6 +1,8 @@
 @theme {
   /* Tipografía del sistema — se controla solo desde aquí, no hay toggle de UI */
   --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  /* Solo para la pantalla del evento (cifras grandes, tipo afiche). */
+  --font-display: 'Bebas Neue', 'Open Sans', ui-sans-serif, system-ui, sans-serif;
 
   /* Escala de marca, de más claro (100) a más oscuro (900) */
   --color-brand-100: #dedee6;
