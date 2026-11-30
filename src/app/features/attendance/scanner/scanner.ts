@@ -55,6 +55,8 @@ export class Scanner implements OnDestroy {
 
   protected readonly sessions = signal<SessionOption[]>([]);
   protected readonly sessionsLoaded = signal(false);
+  /** Eventos activos sin sesiones: se avisa para que no parezca que "desaparecieron". */
+  protected readonly eventsWithoutSessions = signal<string[]>([]);
   protected readonly sessionId = signal<string | null>(null);
   protected readonly sessionOptions = computed<SelectOption[]>(() =>
     this.sessions().map((session) => ({ value: String(session.eventSessionId), label: session.label }))
@@ -82,8 +84,12 @@ export class Scanner implements OnDestroy {
 
   private async loadSessions(): Promise<void> {
     try {
-      const sessions = await this.eventService.sessionOptions(true);
+      const [sessions, withoutSessions] = await Promise.all([
+        this.eventService.sessionOptions(true),
+        this.eventService.activeEventsWithoutSessions(),
+      ]);
       this.sessions.set(sessions);
+      this.eventsWithoutSessions.set(withoutSessions);
       const stored = readStorage(SESSION_STORAGE_KEY);
       // Se recuerda la última sesión usada en este celular, mientras siga abierta.
       const initial = sessions.find((s) => String(s.eventSessionId) === stored) ?? (sessions.length === 1 ? sessions[0] : null);

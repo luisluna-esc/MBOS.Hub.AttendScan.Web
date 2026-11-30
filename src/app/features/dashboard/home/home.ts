@@ -52,6 +52,8 @@ export class Home {
   protected readonly ringLength = RING_LENGTH;
   protected readonly presenting = signal(false);
   protected readonly sessions = signal<SessionOption[]>([]);
+  /** Eventos activos sin sesiones: se avisa para que no parezca que "desaparecieron". */
+  protected readonly eventsWithoutSessions = signal<string[]>([]);
   protected readonly sessionId = signal<string | null>(null);
   protected readonly data = signal<DashboardData | null>(null);
   protected readonly errorCode = signal<number | null>(null);
@@ -175,8 +177,12 @@ export class Home {
 
   private async init(): Promise<void> {
     try {
-      const sessions = await this.eventService.sessionOptions(false);
+      const [sessions, withoutSessions] = await Promise.all([
+        this.eventService.sessionOptions(false),
+        this.eventService.activeEventsWithoutSessions(),
+      ]);
       this.sessions.set(sessions);
+      this.eventsWithoutSessions.set(withoutSessions);
       const stored = readStorage(SESSION_STORAGE_KEY);
       const initial =
         sessions.find((s) => String(s.eventSessionId) === stored) ?? sessions.find((s) => s.isOpen) ?? null;

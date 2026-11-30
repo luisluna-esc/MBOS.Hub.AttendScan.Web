@@ -2408,7 +2408,8 @@
       "message": "Delete the event {{name}}?",
       "success": "Event deleted.",
       "error": "Could not delete the event."
-    }
+    },
+    "withoutSessions": "The event “{{name}}” has no sessions yet: create them in Events → Sessions to start scanning."
   },
   "sessions": {
     "title": "Sessions of {{event}}",

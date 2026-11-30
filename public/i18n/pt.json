@@ -2408,7 +2408,8 @@
       "message": "Excluir o evento {{name}}?",
       "success": "Evento excluído.",
       "error": "Não foi possível excluir o evento."
-    }
+    },
+    "withoutSessions": "O evento «{{name}}» ainda não tem sessões: crie-as em Eventos → Sessões para poder escanear."
   },
   "sessions": {
     "title": "Sessões de {{event}}",

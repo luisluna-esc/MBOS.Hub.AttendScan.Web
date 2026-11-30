@@ -19,6 +19,9 @@
   @if (sessionsLoaded() && sessionOptions().length === 0) {
     <p class="-mt-2 text-sm text-danger">{{ 'scanner.noOpenSessions' | translate }}</p>
   }
+  @for (name of eventsWithoutSessions(); track name) {
+    <p class="-mt-2 text-sm text-warning">{{ 'events.withoutSessions' | translate: { name: name } }}</p>
+  }
 
   <!-- Visor: cuadrado, ocupa todo el ancho en el celular. El borde se pinta según el resultado. -->
   <div

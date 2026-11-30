@@ -2408,7 +2408,8 @@
       "message": "¿Eliminar el evento {{name}}?",
       "success": "Evento eliminado.",
       "error": "No se pudo eliminar el evento."
-    }
+    },
+    "withoutSessions": "El evento «{{name}}» todavía no tiene sesiones: créalas en Eventos → Sesiones para poder escanear."
   },
   "sessions": {
     "title": "Sesiones de {{event}}",

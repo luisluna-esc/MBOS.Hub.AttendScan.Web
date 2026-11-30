@@ -20,6 +20,11 @@
         {{ 'home.dashboard.fullscreen' | translate }}
       </button>
     </div>
+    @for (name of eventsWithoutSessions(); track name) {
+      <p class="rounded-lg border border-warning/40 bg-warning/10 px-4 py-2 text-sm text-foreground">
+        {{ 'events.withoutSessions' | translate: { name: name } }}
+      </p>
+    }
   }
 
   <!-- Encabezado institucional. -->

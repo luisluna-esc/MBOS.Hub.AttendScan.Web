@@ -70,6 +70,16 @@ export class EventService {
    * Sesiones de los eventos activos, con el nombre del evento delante, para elegir dónde se toma
    * (o se consulta) la asistencia. Con onlyOpen solo las que aceptan escaneos.
    */
+  /** Nombres de los eventos activos que todavía no tienen ninguna sesión (no aparecen al escanear). */
+  async activeEventsWithoutSessions(): Promise<string[]> {
+    const [events, sessions] = await Promise.all([
+      this.listEvents(1, OPTIONS_PAGE_SIZE, { isActive: true }),
+      this.listSessions({}),
+    ]);
+    const withSessions = new Set(sessions.map((s) => s.eventId));
+    return events.items.filter((e) => !withSessions.has(e.eventId)).map((e) => e.name);
+  }
+
   async sessionOptions(onlyOpen: boolean): Promise<SessionOption[]> {
     const [events, sessions] = await Promise.all([
       this.listEvents(1, OPTIONS_PAGE_SIZE, { isActive: true }),
